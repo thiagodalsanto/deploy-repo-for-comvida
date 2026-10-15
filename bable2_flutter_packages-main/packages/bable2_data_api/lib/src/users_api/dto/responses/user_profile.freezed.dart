@@ -1,0 +1,268 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'user_profile.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#custom-getters-and-methods');
+
+UserProfile _$UserProfileFromJson(Map<String, dynamic> json) {
+  return _UserProfile.fromJson(json);
+}
+
+/// @nodoc
+mixin _$UserProfile {
+  String get id => throw _privateConstructorUsedError;
+  UserType get type => throw _privateConstructorUsedError;
+  String get email => throw _privateConstructorUsedError;
+  bool get acceptedMarketing => throw _privateConstructorUsedError;
+  String get name => throw _privateConstructorUsedError;
+  UserProfileSurvivor? get survivor => throw _privateConstructorUsedError;
+
+  @JsonKey(ignore: true)
+  $UserProfileCopyWith<UserProfile> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $UserProfileCopyWith<$Res> {
+  factory $UserProfileCopyWith(
+          UserProfile value, $Res Function(UserProfile) then) =
+      _$UserProfileCopyWithImpl<$Res, UserProfile>;
+  @useResult
+  $Res call(
+      {String id,
+      UserType type,
+      String email,
+      bool acceptedMarketing,
+      String name,
+      UserProfileSurvivor? survivor});
+
+  $UserProfileSurvivorCopyWith<$Res>? get survivor;
+}
+
+/// @nodoc
+class _$UserProfileCopyWithImpl<$Res, $Val extends UserProfile>
+    implements $UserProfileCopyWith<$Res> {
+  _$UserProfileCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? type = null,
+    Object? email = null,
+    Object? acceptedMarketing = null,
+    Object? name = null,
+    Object? survivor = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as UserType,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String,
+      acceptedMarketing: null == acceptedMarketing
+          ? _value.acceptedMarketing
+          : acceptedMarketing // ignore: cast_nullable_to_non_nullable
+              as bool,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      survivor: freezed == survivor
+          ? _value.survivor
+          : survivor // ignore: cast_nullable_to_non_nullable
+              as UserProfileSurvivor?,
+    ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $UserProfileSurvivorCopyWith<$Res>? get survivor {
+    if (_value.survivor == null) {
+      return null;
+    }
+
+    return $UserProfileSurvivorCopyWith<$Res>(_value.survivor!, (value) {
+      return _then(_value.copyWith(survivor: value) as $Val);
+    });
+  }
+}
+
+/// @nodoc
+abstract class _$$UserProfileImplCopyWith<$Res>
+    implements $UserProfileCopyWith<$Res> {
+  factory _$$UserProfileImplCopyWith(
+          _$UserProfileImpl value, $Res Function(_$UserProfileImpl) then) =
+      __$$UserProfileImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String id,
+      UserType type,
+      String email,
+      bool acceptedMarketing,
+      String name,
+      UserProfileSurvivor? survivor});
+
+  @override
+  $UserProfileSurvivorCopyWith<$Res>? get survivor;
+}
+
+/// @nodoc
+class __$$UserProfileImplCopyWithImpl<$Res>
+    extends _$UserProfileCopyWithImpl<$Res, _$UserProfileImpl>
+    implements _$$UserProfileImplCopyWith<$Res> {
+  __$$UserProfileImplCopyWithImpl(
+      _$UserProfileImpl _value, $Res Function(_$UserProfileImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? type = null,
+    Object? email = null,
+    Object? acceptedMarketing = null,
+    Object? name = null,
+    Object? survivor = freezed,
+  }) {
+    return _then(_$UserProfileImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as UserType,
+      email: null == email
+          ? _value.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String,
+      acceptedMarketing: null == acceptedMarketing
+          ? _value.acceptedMarketing
+          : acceptedMarketing // ignore: cast_nullable_to_non_nullable
+              as bool,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      survivor: freezed == survivor
+          ? _value.survivor
+          : survivor // ignore: cast_nullable_to_non_nullable
+              as UserProfileSurvivor?,
+    ));
+  }
+}
+
+/// @nodoc
+
+@JsonSerializable(fieldRename: FieldRename.snake, createToJson: false)
+class _$UserProfileImpl implements _UserProfile {
+  const _$UserProfileImpl(
+      {required this.id,
+      required this.type,
+      required this.email,
+      required this.acceptedMarketing,
+      required this.name,
+      this.survivor});
+
+  factory _$UserProfileImpl.fromJson(Map<String, dynamic> json) =>
+      _$$UserProfileImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final UserType type;
+  @override
+  final String email;
+  @override
+  final bool acceptedMarketing;
+  @override
+  final String name;
+  @override
+  final UserProfileSurvivor? survivor;
+
+  @override
+  String toString() {
+    return 'UserProfile(id: $id, type: $type, email: $email, acceptedMarketing: $acceptedMarketing, name: $name, survivor: $survivor)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UserProfileImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.type, type) || other.type == type) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.acceptedMarketing, acceptedMarketing) ||
+                other.acceptedMarketing == acceptedMarketing) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.survivor, survivor) ||
+                other.survivor == survivor));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, id, type, email, acceptedMarketing, name, survivor);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UserProfileImplCopyWith<_$UserProfileImpl> get copyWith =>
+      __$$UserProfileImplCopyWithImpl<_$UserProfileImpl>(this, _$identity);
+}
+
+abstract class _UserProfile implements UserProfile {
+  const factory _UserProfile(
+      {required final String id,
+      required final UserType type,
+      required final String email,
+      required final bool acceptedMarketing,
+      required final String name,
+      final UserProfileSurvivor? survivor}) = _$UserProfileImpl;
+
+  factory _UserProfile.fromJson(Map<String, dynamic> json) =
+      _$UserProfileImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  UserType get type;
+  @override
+  String get email;
+  @override
+  bool get acceptedMarketing;
+  @override
+  String get name;
+  @override
+  UserProfileSurvivor? get survivor;
+  @override
+  @JsonKey(ignore: true)
+  _$$UserProfileImplCopyWith<_$UserProfileImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}

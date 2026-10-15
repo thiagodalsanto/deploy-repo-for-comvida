@@ -1,0 +1,1 @@
+Esta aplicação tem por objetivo ajudar as pessoas que tiveram um AVC a partilhar as suas experiências e estratégias com a intenção de lhe dar motivação, confiança e dicas para viver a sua vida como deseja.

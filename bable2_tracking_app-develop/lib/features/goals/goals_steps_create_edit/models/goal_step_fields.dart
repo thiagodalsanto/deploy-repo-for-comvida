@@ -1,0 +1,3 @@
+class GoalStepFields {
+  String? description;
+}

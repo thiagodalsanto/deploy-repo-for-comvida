@@ -1,0 +1,9 @@
+export 'goals_create_edit/goals_create_edit.dart';
+export 'goals_details/goals_details.dart';
+export 'goals_list/goals_list.dart';
+export 'goals_motivations_create_edit/goals_motivations_create_edit.dart';
+export 'goals_motivations_details/goals_motivations_details.dart';
+export 'goals_motivations_list/goals_motivations_list.dart';
+export 'goals_steps_create_edit/goals_steps_create_edit.dart';
+export 'goals_steps_details/goals_steps_details.dart';
+export 'goals_steps_list/goals_steps_list.dart';

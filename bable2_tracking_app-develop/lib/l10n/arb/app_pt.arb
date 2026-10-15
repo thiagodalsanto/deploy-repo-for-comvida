@@ -1,0 +1,556 @@
+{
+    "@@locale": "pt",
+
+    "@_APP": {},
+    "appOfflineModeInfo": "Sem conexão à Internet!",
+
+    "@_ERRORS": {},
+    "errorUnknown": "Ocorreu um erro desconhecido! Por favor, tente novamente.",
+    "errorCouldNotOpenExternalResource": "Não foi possível abrir o recurso externo.",
+    "errorStartDateAfterEndDate": "Data de início posterior à data de fim.",
+    "errorCouldNotOpenAttachment": "Não foi possível abrir o anexo.",
+    "errorCouldNotLoadData": "Não foi possível carregar os dados.",
+    "errorCouldNotLoadVideo": "Não foi possível carregar o vídeo.",
+    "errorCouldNotLoadAudio": "Não foi possível carregar o aúdio.",
+    
+    "@_LABELS": {},
+    "labelWelcome": "Bem-vindo",
+    "labelYes": "Sim",
+    "labelNo": "Não",
+    "labelMenu": "Menu",
+    "labelClose": "Fechar",
+    "labelPrevious": "Anterior",
+    "labelNext": "Próximo",
+    "labelNoAnswer": "Não responder",
+    "labelSubmit": "Submeter",
+    "labelActions": "Ações",
+    "labelAdd": "Adicionar",
+    "labelEdit": "Editar",
+    "labelDelete": "Eliminar",
+    "labelSave": "Guardar",
+    "labelClean": "Limpar",
+    "labelApply": "Aplicar",
+    "labelCancel": "Cancelar",
+    "labelDetails": "Detalhes",
+    "labelDismiss": "Dispensar",
+    "labelConfirm": "Confirmar",
+    "labelCreate": "Criar",
+    "labelOpenExternalResource": "Abrir recurso externo",
+    "labelPressForDetails": "Pressione para mais detalhes",
+    "labelPressForAnswer": "Pressione para ver a resposta",
+    "labelPressToVisitWebsite": "Pressione para visitar o site",
+    "labelUnnamed": "Sem nome",
+    "labelNotApplicable": "N/A",
+    "labelAnswer": "Resposta",
+    "labelOptions": "Opções",
+    "labelProblemNumber": "Problema {number}",
+    "@labelQuestionNumber": {
+        "placeholders": {
+            "number": {
+                "type": "int",
+                "example": "1"
+            }
+        }
+    },
+    "labelCreatedAgo": "Criado {timeAgo}",
+    "@labelCreatedAgo": {
+        "placeholders": {
+            "timeAgo": {
+                "type": "String"
+            }
+        }
+    },
+    "labelAddedAgo": "Adicionado {timeAgo}",
+    "@labelAddedAgo": {
+        "placeholders": {
+            "timeAgo": {
+                "type": "String"
+            }
+        }
+    },
+    "labelStartedAgo": "Iniciado {timeAgo}",
+    "@labelStartedAgo": {
+        "placeholders": {
+            "timeAgo": {
+                "type": "String"
+            }
+        }
+    },
+    "labelFinishedAgo": "Finalizado {timeAgo}",
+    "@labelFinishedAgo": {
+        "placeholders": {
+            "timeAgo": {
+                "type": "String"
+            }
+        }
+    },
+    "labelCurrentOfN": "{current} de {n}",
+    "@labelCurrentOfN": {
+        "placeholders": {
+            "current": {
+                "type": "int",
+                "example": "1"
+            },
+            "n": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+
+    "@_DATETIME_INTERVALS": {},
+    "datetimeIntervalToday": "Hoje",
+    "datetimeIntervalYesterday": "Ontem",
+    "datetimeIntervalLastWeek": "Última semana",
+    "datetimeIntervalLastMonth": "Último mês",
+    "datetimeIntervalCustom": "Personalizado",
+
+    "@_LIST_FILTERS": {},
+    "listFilters": "Filtros",
+    "listFilterInterval": "Intervalo",
+    "listFilterStartDate": "Data de início",
+    "listFilterEndDate": "Data de fim",
+
+    "@_NAVIGATION": {},
+    "navigationProgressLabel": "Progresso",
+    "navigationGoalsLabel": "Metas",
+    "navigationDiaryLabel": "Diário",
+    "navigationRemindersLabel": "Lembretes",
+
+    "@_DRAWER_OPTIONS": {},
+    "drawerOptionTestimonialsSurvivors": "Testemunhos de sobreviventes",
+    "drawerOptionTestimonialsCaregivers": "Testemunhos de cuidadores",
+    "drawerOptionTestimonialsFavorites": "Testemunhos favoritos",
+    "drawerOptionGlossary": "Glossário",
+    "drawerOptionCommonQuestions": "Perguntas Frequentes",
+    "drawerOptionUsefulLinks": "Páginas web úteis",
+    "drawerOptionOnboarding": "Guia inicial",
+    "drawerOptionSettings": "Definições",
+    "drawerOptionLogout": "Terminar sessão",
+
+    "@_AUTH": {},
+    "authLogin": "Iniciar Sessão",
+    "authSignUp": "Criar Conta",
+    "authSelectUserType": "Eu sou um...",
+    "authUserTypeSurvivor": "Sobrevivente",
+    "authUserTypeCaregiver": "Familiar / Cuidador",
+    "authUserFieldEmail": "Endereço de e-mail",
+    "authUserFieldPassword": "Palavra-passe",
+    "authSuccess": "Sessão iniciada com sucesso!",
+    "authInvalidCredentials": "Credenciais inválidas!",
+    "authExpired": "Sessão expirada!",
+    "authUserTypeNotSupporter": "Tipo de utilizador não suportado!",
+
+    "@_USER_TYPES": {},
+    "userTypeSurvivor": "Sobrevivente",
+    "userTypeCaregiver": "Cuidador",
+    "userTypeHealthcareProfessional": "Profissional de saúde",
+    "userTypeAdmin": "Administrador",
+
+    "@_USER_GENDERS": {},
+    "userGenderMale": "Masculino",
+    "userGenderFemale": "Feminino",
+    "userGenderOther": "Outro",
+
+    "@_SIGNUP_PASSWORD_HINTS": {},
+    "signUpPasswordHintHasMinLengthEight": "Contém pelo menos 8 caracteres",
+    "signUpPasswordHintHasOneLowercase": "Contém pelo menos 1 carácter minúsculo",
+    "signUpPasswordHintHasOneUppercase": "Contém pelo menos 1 carácter maiúsculo",
+    "signUpPasswordHintHasOneNumber": "Contém pelo menos 1 número",
+    "signUpPasswordHintHasOneSymbol": "Contém pelo menos 1 carácter especial",
+    "signUpPasswordErrorPasswordRequirementsNotMeet": "A palavra-passe não cumpre os requisitos.",
+
+    "@_SIGNUP_AGE_GROUPS": {},
+    "signUpAgeGroupLessThan21": "Menos de 21 anos",
+    "signUpAgeGroupBetween21And30": "Entre os 21 e os 30 anos",
+    "signUpAgeGroupBetween31And40": "Entre os 31 e os 40 anos",
+    "signUpAgeGroupBetween41And50": "Entre os 41 e os 50 anos",
+    "signUpAgeGroupBetween51And60": "Entre os 51 e os 60 anos",
+    "signUpAgeGroupBetween61And70": "Entre os 61 e os 70 anos",
+    "signUpAgeGroupBetween71And80": "Entre os 71 e os 80 anos",
+    "signUpAgeGroupMoreThan80": "Mais de 80 anos",
+    
+    "@_SIGNUP_STEPS": {},
+    "signUpStepEmailTitle": "Indique o seu e-mail",
+    "signUpStepEmailLabel": "Endereço de e-mail",
+    "signUpStepPasswordTitle": "Indique a sua palavra-passe",
+    "signUpStepPasswordSubtitle": "Por favor, crie uma palavra-passe segura respeitando os critérios abaixo.",
+    "signUpStepPasswordLabel": "Palavra-passe",
+    "signUpStepPrivacyTitle": "Política de privacidade",
+    "signUpStepNameTitle": "Indique o seu nome",
+    "signUpStepNameLabel": "Primeiro e último nome",
+    "signUpStepAgeGroupTitle": "Indique a sua faixa etária",
+    "signUpStepGenderTitle": "Indique o seu género",
+    "signUpStepLastStrokeTitle": "Indique quando teve o seu último AVC",
+    "signUpStepMoreThanOneStrokeTitle": "Indique se já teve mais de 1 AVC",
+    "signUpStepAutonomyLevelTitle": "Indique o seu nível de autonomia",
+    "signUpStepReviewTitle": "Confirme os seus dados",
+    "signUpEmailConflict": "Endereço de e-mail já está a ser utilizado!",
+    "signUpSurvivorSuccess": "Sobrevivente criado com sucesso!",
+    "signUpCaregiverSuccess": "Cuidador criado com sucesso!",
+    "signUpStepLabel": "Etapa {current} de {n}",
+    "@signUpStepLabel": {
+        "placeholders": {
+            "current": {
+                "type": "int",
+                "example": "1"
+            },
+            "n": {
+                "type": "int",
+                "example": "3"
+            }
+        }
+    },
+
+    "@_SURVIVOR_STROKE": {},
+    "survivorLastStroke": "Data do último AVC",
+    "survivorMoreThanOneStroke": "Já teve mais do que um AVC?",
+    "survivorAutonomyLevel": "Nível de autonomia",
+
+    "@_SURVIVOR_LAST_STROKE": {},
+    "survivorLastStrokeLessThan1Month": "Há menos de 1 mês",
+    "survivorLastStrokeLessThan3Months": "Há menos de 3 meses",
+    "survivorLastStrokeLessThan6Months": "Há menos de 6 meses",
+    "survivorLastStrokeLessThan1Year": "Há menos de 1 ano",
+    "survivorLastStrokeLessThan2Years": "Há menos de 2 anos",
+    "survivorLastStrokeMoreThan2Years": "Há mais de 2 anos",
+
+    "@_SURVIVOR_AUTONOMY_LEVELS": {},
+    "survivorAutonomyLevelNoSymptoms": "Sem sintomas",
+    "survivorAutonomyLevelNoSymptomsDescription": "Não apresenta sintomas de AVC.",
+    "survivorAutonomyLevelSymptomsWithoutSignificantDisability": "Sintomas sem incapacidade significativa",
+    "survivorAutonomyLevelSymptomsWithoutSignificantDisabilityDescription": "É capaz de realizar todas as atividades apesar de apresentar sintomas.",
+    "survivorAutonomyLevelMildDisability": "Incapacidade leve",
+    "survivorAutonomyLevelMildDisabilityDescription": "Tem dificuldade em realizar algumas atividades, porém, é independente no auto-cuidado.",
+    "survivorAutonomyLevelModerateDisability": "Incapacidade moderada",
+    "survivorAutonomyLevelModerateDisabilityDescription": "Requer alguma ajuda, porém, é capaz de andar sem ajuda (pode usar auxiliar como bengala ou andarilho).",
+    "survivorAutonomyLevelMajorDisability": "Incapacidade grave",
+    "survivorAutonomyLevelMajorDisabilityDescription": "Não consegue andar e realizar atividades de auto-cuidado.",
+    "survivorAutonomyLevelSevereDisability": "Incapacidade severa",
+    "survivorAutonomyLevelSevereDisabilityDescription": "Imobilizado/a na cama.",
+
+    "@_ONBOARDING": {},
+    "onboardingTitle": "Introdução",
+    "onboardingView": "Visualizar introdução",
+    "onboardingWhatIsAStrokeTitle": "O que é um AVC?",
+    "onboardingWhatIsEssentialAboutStrokeTitle": "O que é essencial sobre o AVC",
+    "onboardingAccessibilityTitle": "Acessibilidade",
+    "onboardingAccessibilityHint": "Personalize as definições de acessibilidade do seu dispositivo para que este melhor se adapte aos seus desafios atuais.",
+    "onboardingOpenSettingsLabel": "Abrir definições",
+    "onboardingPlatformNotSupported": "A plataforma não é suportada.",
+
+    "@_FIELDS": {},
+    "fieldMarketingLabel": "E-mails de marketing",
+    "fieldEmailLabel": "E-mail",
+    "fieldNameLabel": "Nome",
+    "fieldAgeGroupLabel": "Faixa etária",
+    "fieldGenderLabel": "Género",
+    "fieldLastStrokeLabel": "Último AVC",
+    "fieldMoreThanOneStrokeLabel": "Mais de 1 AVC",
+    "fieldAutonomyLevelLabel": "Nível de autonomia",
+    "fieldCreatedAtLabel": "Registado em",
+    "fieldUpdatedAtLabel": "Atualizado em",
+
+    "@_PROGRESS": {},
+    "progressTitle": "Progresso",
+    "progressHeader": "Acompanhe o seu progresso!",
+    "progressCardActiveGoalsTitle": "{count, plural, =0{Metas ativas} =1{Meta ativa} other{Metas ativas}}",
+    "@progressCardActiveGoalsTitle": {
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "1"
+            }
+        }
+    },
+    "progressCardAchievedGoalsTitle": "{count, plural, =0{Metas atingidas} =1{Meta atingida} other{Metas atingidas}}",
+    "@progressCardAchievedGoalsTitle": {
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "1"
+            }
+        }
+    },
+    "progressCardAchievedGoalsSubtitle": "De um total de {total}",
+    "@progressCardAchievedGoalsSubtitle": {
+        "placeholders": {
+            "total": {
+                "type": "int",
+                "example": "1"
+            }
+        }
+    },
+    "progressCardTotalRemindersTitle": "{count, plural, =0{Lembretes registados} =1{Lembrete registado} other{Lembretes registados}}",
+    "@progressCardTotalRemindersTitle": {
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "1"
+            }
+        }
+    },
+    "progressCardDiaryEntriesTitle": "{count, plural, =0{Entradas no diário} =1{Entrada no diário} other{Entradas no diário}}",
+    "@progressCardDiaryEntriesTitle": {
+        "placeholders": {
+            "count": {
+                "type": "int",
+                "example": "1"
+            }
+        }
+    },
+    "progressCardDiaryEntriesSubtitle": "Este mês",
+
+    "@_GOALS": {},
+    "goalsTitle": "Metas",
+    "goalsShowOnlyAchieved": "Mostrar apenas metas atingidas",
+    "goalsNewLabel": "Nova meta",
+    "goalsEditLabel": "Editar meta",
+    "goalsCreateEntryHeader": "Defina a sua próxima meta...",
+    "goalsCreateSuccessMessage": "Meta registada com sucesso!",
+    "goalsEditSuccessMessage": "Meta editada com sucesso!",
+    "goalsEdit": "Editar meta",
+    "goalsDelete": "Eliminar meta",
+    "goalsDeleteConfirm": "Tem a certeza que pretende eliminar esta meta?",
+    "goalsDeleteSuccessMessage": "Meta eliminada com sucesso!",
+    "goalsNextStep": "Avançar etapa",
+    "goalsNextStepConfirm": "Tem a certeza que pretende avançar para a próxima etapa?",
+    "goalsNextStepSuccessMessage": "Etapa avançads com sucesso!",
+    "goalsNoNextStep": "Não há mais etapas para avançar!",
+
+    "@_GOALS_TABS": {},
+    "goalsTabDetails": "Meta",
+    "goalsTabMotivations": "Motivações",
+    "goalsTabSteps": "Etapas",
+
+    "@_GOALS_FIELDS": {},
+    "goalsFieldGoalLabel": "Meta",
+    "goalsFieldStartedAtLabel": "Data de início",
+    "goalsFieldFinishedAtLabel": "Data de fim",
+    "goalsFieldCurrentStep": "Etapa atual",
+    "goalsFieldFinishedSteps": "Etapas atingidos",
+    "goalsFieldDescriptionLabel": "Descrição",
+    "goalsFieldStepDescriptionLabel": "Descrição etapa",
+    "goalsFieldStepNumberLabel": "Etapa número",
+    "goalsFieldNotesLabel": "Notas",
+
+    "@_GOALS_MOTIVATIONS": {},
+    "goalsAddMotivation": "Adicionar motivação",
+    "goalsMotivationsTitle": "Motivações",
+    "goalsMotivationsNewLabel": "Nova motivação",
+    "goalsMotivationsEditLabel": "Editar motivação",
+    "goalsMotivationsCreateEntryHeader": "Defina o que o motiva...",
+    "goalsMotivationsCreateSuccessMessage": "Motivação registada com sucesso!",
+    "goalsMotivationsEditSuccessMessage": "Motivação editada com sucesso!",
+    "goalsMotivationsDelete": "Eliminar motivação",
+    "goalsMotivationsDeleteConfirm": "Tem a certeza que pretende eliminar esta motivação?",
+    "goalsMotivationsDeleteSuccessMessage": "Motivação eliminada com sucesso!",
+
+    "@_GOALS_STEPS": {},
+    "goalsAddStep": "Adicionar etapa",
+    "goalsStepsTitle": "Etapas",
+    "goalsStepsNewLabel": "Nova etapa",
+    "goalsStepsEditLabel": "Editar etapa",
+    "goalsStepsCreateEntryHeader": "Defina o seu próximo passo...",
+    "goalsStepsCreateSuccessMessage": "Etapa registada com sucesso!",
+    "goalsStepsEditSuccessMessage": "Etapa editada com sucesso!",
+    "goalsStepsDelete": "Eliminar etapa",
+    "goalsStepsDeleteConfirm": "Tem a certeza que pretende eliminar esta etapa?",
+    "goalsStepsDeleteSuccessMessage": "Etapa eliminada com sucesso!",
+    "goalsStepsMoveUpLabel": "Mover etapa para cima",
+    "goalsStepsMoveUpConfirm": "Tem a certeza que pretende mover esta etapa para cima?",
+    "goalsStepsMoveDownLabel": "Mover etapa para baixo",
+    "goalsStepsMoveDownConfirm": "Tem a certeza que pretende mover esta etapa para baixo?",
+    "goalsStepsMoveSuccessMessage": "Etapa movida com sucesso!",
+    "goalsStepCreateDiaryEntry": "Criar entrada no diário",
+    "goalsStepsCreateDiaryEntrySuccessMessage": "Entrada registada com sucesso!",
+
+    "@_DIARY": {},
+    "diaryTitle": "Diário",
+    "diaryEntryNewLabel": "Nova entrada",
+    "diaryEntryEditLabel": "Editar entrada",
+    "diaryCreateEntryHeader": "Registe aqui o seu dia...",
+    "diaryEntryCreateSuccessMessage": "Entrada registada com sucesso!",
+    "diaryEntryEditSuccessMessage": "Entrada editada com sucesso!",
+    "diaryEntryDelete": "Eliminar entrada",
+    "diaryEntryDeleteConfirm": "Tem a certeza que pretende eliminar esta entrada?",
+    "diaryEntryDeleteSuccessMessage": "Entrada eliminada com sucesso!",
+    "diaryAttachments": "Anexos",
+    "diaryAttachFile": "Anexar ficheiro",
+    "diaryAttachmentDelete": "Eliminar anexo",
+    "diaryAttachmentDeleteConfirm": "Tem a certeza que pretende eliminar este anexo?",
+    "diaryAttachmentDeleteSuccessMessage": "Anexo eliminado com sucesso!",
+    "diaryAttachmentAddSuccessMessage": "Anexo adicionado com sucesso!",
+
+    "@_DIARY_FIELDS": {},
+    "diaryFieldCategoryLabel": "Categoria",
+    "diaryFieldTypeLabel": "Tipo",
+    "diaryFieldNotesLabel": "Notas",
+    "diaryFieldEntryLabel": "Entrada",
+    
+    "@_DIARY_EXTRA_FIELDS": {},
+    "diaryExtraFieldSystolicBloodPressureLabel": "Pressão arterial sistólica",
+    "diaryExtraFieldDiastolicBloodPressureLabel": "Pressão arterial diastólica",
+    "diaryExtraFieldBloodPressureUnitLabel": "mmHg",
+    "diaryExtraFieldFatigueStateLabel": "Estado de fadiga",
+    "diaryExtraFieldConquestLabel": "Conquista",
+    "diaryExtraFieldFatigueStateLabel": "Estado de fadiga",
+    "diaryExtraFieldFeedingDifficultyLabel": "Dificuldade sentida",
+    "diaryExtraFieldDrugNameLabel": "Medicamento",
+    "diaryExtraFieldDrugTakenLabel": "Medicação tomada",
+    "diaryExtraFieldProgressLabel": "Progresso",
+    "diaryExtraFieldSymptomLabel": "Sintoma",
+    "diaryExtraFieldStartDateLabel": "Data de início",
+    "diaryExtraFieldHealthQuestionnaireHint": "Durante os últimos 14 dias, em quantos foi afetado/a por algum dos seguintes problemas?",
+    "diaryExtraFieldDepressionSeverityLabel": "Gravidade da depressão",
+    
+    "@_DIARY_CATEGORIES": {},
+    "diaryCategoryConquest": "Conquista alcançada",
+    "diaryCategorySymptom": "Registo de sintoma",
+    "diaryCategorySpeakingAbility": "Capacidade de fala",
+    "diaryCategoryMotorAbility": "Capacidade motora",
+    "diaryCategoryGoalStage": "Etapa de uma meta",
+    "diaryCategoryMedicationIntake": "Registo de medicação",
+    "diaryCategoryBloodPressureMeasurement": "Medição da pressão arterial",
+    "diaryCategoryFatigueState": "Estado de fadiga",
+    "diaryCategoryRecoveryProgress": "Registo de recuperação",
+    "diaryCategoryFeeding": "Dificuldade de alimentação",
+    "diaryCategoryHealthQuestionnaire": "Questionário de Saúde - Humor",
+
+    "@_DIARY_FATIGUE_STATES": {},
+    "diaryFatigueStateNotTired": "Nada cansado",
+    "diaryFatigueStateLittleTired": "Pouco cansado",
+    "diaryFatigueStateModeratelyTired": "Moderadamente cansado",
+    "diaryFatigueStateVeryTired": "Muito cansado",
+    "diaryFatigueStateDeadTired": "Extremamente cansado",
+
+    "@_DIARY_FEEDING_DIFFICULTIES": {},
+    "diaryFeedingDifficultyFoodType": "Tipo de comida",
+    "diaryFeedingDifficultyTypeTexture": "Textura da comida",
+    "diaryFeedingDifficultyPortionSize": "Tamanho da porção",
+    "diaryFeedingDifficultySwallowingPain": "Dor ao engolir",
+    "diaryFeedingDifficultyTimeToEat": "Tempo para comer",
+    "diaryFeedingDifficultyChoking": "Engasgamento",
+
+    "@_DIARY_HEALTH_QUESTIONNAIRE_QUESTIONS": {},
+    "diaryHealthQuestionnaireQuestionOne": "Tive pouco interesse ou prazer em fazer coisas",
+    "diaryHealthQuestionnaireQuestionTwo": "Senti desânimo, desalento ou falta de esperança",
+    "diaryHealthQuestionnaireQuestionThree": "Tive dificuldade em adormecer ou em dormir sem interrupções, ou dormi demais",
+    "diaryHealthQuestionnaireQuestionFour": "Senti cansaço ou falta de energia",
+    "diaryHealthQuestionnaireQuestionFive": "Tive falta ou excesso de apetite",
+    "diaryHealthQuestionnaireQuestionSix": "Senti que não gosto de mim próprio/a - ou que sou um(a) falhado/a ou me desiludi a mim próprio/a ou à minha família",
+    "diaryHealthQuestionnaireQuestionSeven": "Tive dificuldade em concentrar-me nas coisas, como ao ler o jornal ou ver televisão",
+    "diaryHealthQuestionnaireQuestionEight": "Movimentei-me ou falei tão lentamente que outras pessoas poderão ter notado. Ou o oposto: estive agitado/a a ponto de andar de um lado para o outro muito mais do que é habitual",
+    "diaryHealthQuestionnaireQuestionNine": "Pensei que seria melhor estar morto/a, ou em magoar-me a mim próprio/a de alguma forma",
+
+    "@_DIARY_HEALTH_QUESTIONNAIRE_OPTIONS": {},
+    "diaryHealthQuestionnaireOptionNotAtAll": "Nunca",
+    "diaryHealthQuestionnaireOptionSeveralDays": "Em vários dias",
+    "diaryHealthQuestionnaireOptionMoreThanHaldTheDays": "Em mais de metade dos dias",
+    "diaryHealthQuestionnaireOptionNearlyEveryDay": "Em quase todos os dias",
+
+    "@_DIARY_DEPRESSION_SEVERITY": {},
+    "diaryDepressionSeverityMinimal": "Depressão mínima",
+    "diaryDepressionSeverityMild": "Depressão leve",
+    "diaryDepressionSeverityModerate": "Depressão moderada",
+    "diaryDepressionSeverityModeratelySevere": "Depressão moderadamente grave",
+    "diaryDepressionSeveritySevere": "Depressão severa",
+
+    "@_REMINDERS": {},
+    "remindersTitle": "Lembretes",
+    "remindersNewLabel": "Novo lembrete",
+    "remindersEditLabel": "Editar lembrete",
+    "remindersCreateHeader": "Registe aqui aquilo que deseja lembrar-se...",
+    "remindersCreateSuccessMessage": "Lembrete registado com sucesso!",
+    "remindersEditSuccessMessage": "Lembrete editado com sucesso!",
+    "remindersDelete": "Eliminar lembrete",
+    "remindersDeleteConfirm": "Tem a certeza que pretende eliminar este lembrete?",
+    "remindersDeleteSuccessMessage": "Lembrete eliminada com sucesso!",
+
+    "@_REMINDERS_FIELDS": {},
+    "remindersFieldCategoryLabel": "Categoria",
+    "remindersFieldWeekdaysLabel": "Dias da semana",
+    "remindersFieldTimeLabel": "Horas",
+
+    "@_REMINDERS_EXTRA_FIELDS": {},
+    "remindersExtraFieldNotesLabel": "Notas",
+    "remindersExtraFieldDrugNameLabel": "Medicamento",
+
+    "@_REMINDERS_CATEGORIES": {},
+    "remindersCategoryMedicationIntake": "Registo de medicação",
+    "remindersCategoryBloodPressureMeasurement": "Medição da pressão arterial",
+    "remindersCategoryFatigueState": "Estado de fadiga",
+    "remindersCategoryRecoveryProgress": "Registo de recuperação",
+    "remindersCategoryFeeding": "Dificuldade de alimentação",
+    "remindersCategoryDoctorAppointment": "Consulta / Terapia",
+    "remindersCategoryHealthQuestionnaire": "Questionário de Saúde - Humor",
+
+    "@_REMINDERS_EVENTS": {},
+    "remindersEventCalendarSyncNoPermission": "A aplicação não tem permissões para aceder ao calendário do dispositivo!",
+    "remindersEventCalendarSyncPartiallyFailed": "A sincronização dos lembretes com o calendário está incompleta!",
+    "remindersEventCalendarSyncFailed": "A sincronização dos lembretes com o calendário falhou!",
+
+    "@_TESTIMONIALS": {},
+    "testimonialsTitle": "Testemunhos",
+    "testimonialsSurvivorsHeader": "Leia e ouça histórias de sobreviventes...",
+    "testimonialsCaregiversHeader": "Leia e ouça histórias de cuidadores....",
+    "testimonialsFavoritesHeader": "Leia e ouça as suas histórias favoritas....",
+    "testimonialsReadHistory": "Ler história",
+    "testimonialsListenHistory": "Ouvir esta história",
+
+    "@_GLOSSARY": {},
+    "glossaryTitle": "Glossário",
+    "glossaryFilterByTermLabel": "Filtrar por termo",
+    "glossaryUsefulExternalResources": "Mais informação em",
+    "glossaryDefinition": "Definição",
+
+    "@_FAQ": {},
+    "faqTitle": "Perguntas Frequentes",
+
+    "@_LINKS": {},
+    "linksTitle": "Páginas web úteis",
+
+    "@_USER_PROFILE": {},
+    "userProfileEditLabel": "Editar perfil",
+    "userProfileEditSuccessMessage": "Perfil editado com sucesso!",
+    "userProfileEmailConflict": "Endereço de e-mail já está a ser utilizado!",
+    "userProfileFieldEmailLabel": "Endereço de e-mail",
+    "userProfileFieldNameLabel": "Nome",
+    "userProfileFieldMarketingAcceptText1": "Ao selecionar esta caixa concorda que o IPS lhe poderá enviar e-mails contendo informação acerca do AVC e outros materiais que possam ser de interesse para si, conforme descrito na ",
+    "userProfileFieldMarketingAcceptText2": ", na secção \"Materiais de marketing\".",
+    "userProfileFieldAgeGroupLabel": "Faixa etária",
+    "userProfileFieldGenderTitle": "Género",
+    "userProfileFieldLastStrokeTitle": "Quando teve o seu último AVC",
+    "userProfileFieldMoreThanOneStrokeTitle": "Já teve mais de 1 AVC",
+    "userProfileFieldAutonomyLevelTitle": "Nível de autonomia",
+
+    "@_PRIVACY": {},
+    "privacyTitle": "Nota de privacidade",
+    "privacyNote": "Nota de Privacidade",
+    "privacyNoteAcceptError": "Necessário aceitar a nota de privacidade",
+    "privacyNoteAcceptText1": "Ao selecionar esta caixa concorda com a seguinte afirmação: Li e compreendi a informação incluída na ",
+    "privacyNoteAcceptText2": " e autorizo a recolha, armazenamento e utilização dos meus dados pessoais, conforme descrito.",
+    "privacyMarketingAcceptText1": "Ao selecionar esta caixa concorda que o IPS lhe poderá enviar e-mails contendo informação acerca do AVC e outros materiais que possam ser de interesse para si, conforme descrito na ",
+    "privacyMarketingAcceptText2": ", na secção \"Materiais de marketing\".",
+
+    "@_SETTINGS": {},
+    "settingsTitle": "Definições",
+    "settingsOptionUserProfile": "Editar dados pessoais",
+    "settingsOptionAccessibility": "Opções de acessibilidade",
+    "settingsOptionPrivacy": "Nota de privacidade",
+    "settingsOptionAbout": "Sobre",
+
+    "@_ABOUT": {},
+    "aboutTitle": "Sobre",
+
+    "@_CAREGIVER": {},
+    "caregiverTitle": "Cuidador",
+    "caregiverOptionTestimonials": "Testemunhos",
+    "caregiverOptionSurvivors": "Sobreviventes",
+    "caregiverOptionCaregivers": "Cuidadores",
+    "caregiverOptionFavorites": "Favoritos",
+    "caregiverOptionInformation": "Informações",
+    "caregiverOptionGlossary": "Glossário",
+    "caregiverOptionCommonQuestions": "Perguntas Frequentes",
+    "caregiverOptionUsefulLinks": "Páginas web úteis"
+}

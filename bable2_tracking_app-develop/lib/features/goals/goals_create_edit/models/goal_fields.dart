@@ -1,0 +1,3 @@
+class GoalFields {
+  String? goal;
+}
