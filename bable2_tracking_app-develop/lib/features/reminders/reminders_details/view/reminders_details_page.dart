@@ -12,7 +12,7 @@ import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
@@ -74,24 +74,24 @@ class _RemindersDetailsViewState extends State<RemindersDetailsView> {
     void onDeleteTap() {
       showDialog<void>(
         context: context,
-        builder: (_) => AssistiveUIAlertDialog(
-          title: l10n.remindersDelete,
-          content: l10n.remindersDeleteConfirm,
-          cancelText: l10n.labelCancel,
-          confirmText: l10n.labelDelete,
-          backgroundColor: currentTheme.colorScheme.surface,
-          titleColor: currentTheme.colorScheme.onSurface,
-          contentColor: currentTheme.colorScheme.onSurfaceVariant,
-          cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-          cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-          confirmBackgroundColor: currentTheme.colorScheme.error,
-          confirmTextColor: currentTheme.colorScheme.onError,
-          onConfirm: () {
-            context.read<RemindersActionsCubit>().deleteEntry(widget.reminderId);
-          },
-          enableHaptic: true,
-          showFeedback: true,
-          feedbackText: l10n.labelDelete,
+        builder: (_) => AlertDialog(
+          title: Text(l10n.remindersDelete),
+          content: Text(l10n.remindersDeleteConfirm),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).maybePop();
+              },
+              child: Text(l10n.labelCancel),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).maybePop();
+                context.read<RemindersActionsCubit>().deleteEntry(widget.reminderId);
+              },
+              child: Text(l10n.labelDelete),
+            ),
+          ],
         ),
       );
     }
@@ -110,39 +110,18 @@ class _RemindersDetailsViewState extends State<RemindersDetailsView> {
               child: Text(l10n.labelPrevious),
             ),
             centerTitle: false,
-            leading: AssistiveUIIconButton(
-              icon: Icons.arrow_back,
+            leading: IconButton(
+              icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface, size: 24),
               onPressed: () => Navigator.of(context).maybePop(),
-              iconColor: Theme.of(context).colorScheme.onSurface,
-              color: Colors.transparent,
-              size: const Size(48, 48),
-              iconSize: 24,
-              enableHaptic: false,
-              showFeedback: false,
             ),
           ),
-          floatingActionButton: AssistiveUIActionMenu(
-            label: l10n.labelActions,
-            activeLabel: l10n.labelClose,
-            color: Theme.of(context).colorScheme.secondaryContainer,
-            fontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-            itemColor: Theme.of(context).colorScheme.secondaryContainer,
-            itemFontColor: Theme.of(context).colorScheme.onSecondaryContainer,
+          floatingActionButton: SpeedDial(
+            icon: Icons.more_vert,
+            activeIcon: Icons.close,
+            tooltip: l10n.labelActions,
             children: [
-                AssistiveUIActionMenuItem(
-                  label: l10n.labelDelete,
-                  icon: Icons.delete,
-                  backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                  foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                  onPressed: onDeleteTap,
-                ),
-                AssistiveUIActionMenuItem(
-                  label: l10n.labelEdit,
-                  icon: Icons.edit,
-                  backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                  foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                  onPressed: onEditTap,
-                ),
+              SpeedDialChild(child: Icon(Icons.delete), label: l10n.labelDelete, onTap: onDeleteTap),
+              SpeedDialChild(child: Icon(Icons.edit), label: l10n.labelEdit, onTap: onEditTap),
             ],
           ),
           body: BlocListener<RemindersActionsCubit, RemindersActionsState>(

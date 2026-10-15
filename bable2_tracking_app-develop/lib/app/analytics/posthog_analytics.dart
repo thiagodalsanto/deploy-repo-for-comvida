@@ -6,6 +6,8 @@ import 'package:posthog_flutter/posthog_flutter.dart';
 class PostHogAnalytics {
   PostHogAnalytics._();
 
+  static const appVersion = 'no_adaption';
+
   static String _currentScreen = 'unknown';
   static String _currentScreenPath = '/unknown';
 

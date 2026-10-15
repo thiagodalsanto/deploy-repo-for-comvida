@@ -1,7 +1,6 @@
 import 'package:bable2_tracking_app/features/goals/goals_steps_details/goals_steps_details.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -49,12 +48,9 @@ class _GoalsStepsCreateDiaryEntryDialogState extends State<GoalsStepsCreateDiary
       Navigator.of(context).maybePop();
     }
 
-    return AssistiveUIAlertDialog(
-      title: l10n.goalsStepCreateDiaryEntry,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      titleColor: Theme.of(context).colorScheme.onSurface,
-      contentColor: Theme.of(context).colorScheme.onSurfaceVariant,
-      contentWidget: FormBuilder(
+    return AlertDialog(
+      title: Text(l10n.goalsStepCreateDiaryEntry),
+      content: FormBuilder(
         key: _formKey,
         autovalidateMode: _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
         child: Column(
@@ -75,13 +71,8 @@ class _GoalsStepsCreateDiaryEntryDialogState extends State<GoalsStepsCreateDiary
         ),
       ),
       actions: [
-        AssistiveUITextButton(
-          onPressed: onCancel,
-          label: l10n.labelCancel,
-          fontColor: Colors.blueGrey.shade300,
-          size: const Size(100, 48),
-        ),
-        AssistiveUITextButton(onPressed: onSubmit, label: l10n.labelCreate, size: const Size(100, 48)),
+        TextButton(onPressed: onCancel, child: Text(l10n.labelCancel)),
+        TextButton(onPressed: onSubmit, child: Text(l10n.labelCreate)),
       ],
     );
   }

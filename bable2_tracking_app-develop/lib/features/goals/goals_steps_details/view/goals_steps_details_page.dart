@@ -8,7 +8,7 @@ import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class GoalsStepsDetailsPage extends StatelessWidget {
@@ -89,24 +89,14 @@ class _GoalsStepsDetailsViewState extends State<GoalsStepsDetailsView> {
         context: context,
         builder: (_) => Theme(
           data: currentTheme,
-          child: AssistiveUIAlertDialog(
-            title: l10n.goalsStepsMoveUpLabel,
-            content: l10n.goalsStepsMoveUpConfirm,
-            cancelText: l10n.labelCancel,
-            confirmText: l10n.labelConfirm,
-            backgroundColor: currentTheme.colorScheme.surface,
-            titleColor: currentTheme.colorScheme.onSurface,
-            contentColor: currentTheme.colorScheme.onSurfaceVariant,
-            cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-            cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-            confirmBackgroundColor: currentTheme.colorScheme.primary,
-            confirmTextColor: currentTheme.colorScheme.onPrimary,
-            onConfirm: () {
-              context.read<GoalsStepsActionsCubit>().stepUp(widget.stepId);
-            },
-            enableHaptic: true,
-            showFeedback: true,
-          ),
+          child: AlertDialog(
+  title: Text(l10n.goalsStepsMoveUpLabel),
+  content: Text(l10n.goalsStepsMoveUpConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<GoalsStepsActionsCubit>().stepUp(widget.stepId); }, child: Text(l10n.labelConfirm)),
+],
+),
         ),
       );
     }
@@ -116,24 +106,14 @@ class _GoalsStepsDetailsViewState extends State<GoalsStepsDetailsView> {
         context: context,
         builder: (_) => Theme(
           data: currentTheme,
-          child: AssistiveUIAlertDialog(
-            title: l10n.goalsStepsMoveDownLabel,
-            content: l10n.goalsStepsMoveDownConfirm,
-            cancelText: l10n.labelCancel,
-            confirmText: l10n.labelConfirm,
-            backgroundColor: currentTheme.colorScheme.surface,
-            titleColor: currentTheme.colorScheme.onSurface,
-            contentColor: currentTheme.colorScheme.onSurfaceVariant,
-            cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-            cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-            confirmBackgroundColor: currentTheme.colorScheme.primary,
-            confirmTextColor: currentTheme.colorScheme.onPrimary,
-            onConfirm: () {
-              context.read<GoalsStepsActionsCubit>().stepDown(widget.stepId);
-            },
-            enableHaptic: true,
-            showFeedback: true,
-          ),
+          child: AlertDialog(
+  title: Text(l10n.goalsStepsMoveDownLabel),
+  content: Text(l10n.goalsStepsMoveDownConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<GoalsStepsActionsCubit>().stepDown(widget.stepId); }, child: Text(l10n.labelConfirm)),
+],
+),
         ),
       );
     }
@@ -149,24 +129,14 @@ class _GoalsStepsDetailsViewState extends State<GoalsStepsDetailsView> {
         context: context,
         builder: (_) => Theme(
           data: currentTheme,
-          child: AssistiveUIAlertDialog(
-            title: l10n.goalsStepsDelete,
-            content: l10n.goalsStepsDeleteConfirm,
-            cancelText: l10n.labelCancel,
-            confirmText: l10n.labelDelete,
-            backgroundColor: currentTheme.colorScheme.surface,
-            titleColor: currentTheme.colorScheme.onSurface,
-            contentColor: currentTheme.colorScheme.onSurfaceVariant,
-            cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-            cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-            confirmBackgroundColor: currentTheme.colorScheme.error,
-            confirmTextColor: currentTheme.colorScheme.onError,
-            onConfirm: () {
-              context.read<GoalsStepsActionsCubit>().deleteStep(widget.stepId);
-            },
-            enableHaptic: true,
-            showFeedback: true,
-          ),
+          child: AlertDialog(
+  title: Text(l10n.goalsStepsDelete),
+  content: Text(l10n.goalsStepsDeleteConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<GoalsStepsActionsCubit>().deleteStep(widget.stepId); }, child: Text(l10n.labelDelete)),
+],
+),
         ),
       );
     }
@@ -249,67 +219,45 @@ class _GoalsStepsDetailsViewState extends State<GoalsStepsDetailsView> {
                 child: Text(l10n.labelPrevious),
               ),
               centerTitle: false,
-              leading: AssistiveUIIconButton(
-                icon: Icons.arrow_back,
-                onPressed: () => Navigator.of(context).maybePop(),
-                iconColor: Theme.of(context).colorScheme.onSurface,
-                color: Colors.transparent,
-                size: const Size(48, 48),
-                iconSize: 24,
-                enableHaptic: false,
-                showFeedback: false,
-              ),
+              leading: IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface, size: 24), onPressed: () => Navigator.of(context).maybePop()),
             ),
             floatingActionButton:
                 BlocBuilder<GoalsStepsDetailsCubit, GoalsStepsDetailsState>(
               builder: (context, state) {
-                return AssistiveUIActionMenu(
-                  label: l10n.labelActions,
-                  activeLabel: l10n.labelClose,
-                  color: Theme.of(context).colorScheme.secondaryContainer,
-                  fontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                  itemColor: Theme.of(context).colorScheme.secondaryContainer,
-                  itemFontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                  children: [
-                      AssistiveUIActionMenuItem(
-                        label: l10n.labelDelete,
-                        icon: Icons.delete,
-                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                        onPressed: onDeleteTap,
-                      ),
-                      AssistiveUIActionMenuItem(
-                        label: l10n.labelEdit,
-                        icon: Icons.edit,
-                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                        onPressed: onEditTap,
-                      ),
+                return SpeedDial(
+  icon: Icons.more_vert,
+  activeIcon: Icons.close,
+  tooltip: l10n.labelActions,
+  children: [
+                      SpeedDialChild(
+  child: Icon(Icons.delete),
+  label: l10n.labelDelete,
+  onTap: onDeleteTap,
+),
+                      SpeedDialChild(
+  child: Icon(Icons.edit),
+  label: l10n.labelEdit,
+  onTap: onEditTap,
+),
                       if (!(state.data?.isLastStep ?? true))
-                        AssistiveUIActionMenuItem(
-                          label: l10n.goalsStepsMoveDownLabel,
-                          icon: Icons.arrow_downward,
-                          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                          onPressed: onStepMoveDownTap,
-                        ),
+                        SpeedDialChild(
+  child: Icon(Icons.arrow_downward),
+  label: l10n.goalsStepsMoveDownLabel,
+  onTap: onStepMoveDownTap,
+),
                       if (!(state.data?.isFirstStep ?? true))
-                        AssistiveUIActionMenuItem(
-                          label: l10n.goalsStepsMoveUpLabel,
-                          icon: Icons.arrow_upward,
-                          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                          onPressed: onStepMoveUpTap,
-                        ),
-                      AssistiveUIActionMenuItem(
-                        label: l10n.goalsStepCreateDiaryEntry,
-                        icon: Icons.menu_book,
-                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                        onPressed: onCreateDiaryEntryTap,
-                      ),
+                        SpeedDialChild(
+  child: Icon(Icons.arrow_upward),
+  label: l10n.goalsStepsMoveUpLabel,
+  onTap: onStepMoveUpTap,
+),
+                      SpeedDialChild(
+  child: Icon(Icons.menu_book),
+  label: l10n.goalsStepCreateDiaryEntry,
+  onTap: onCreateDiaryEntryTap,
+),
                   ],
-                );
+);
               },
             ),
             body: SafeArea(

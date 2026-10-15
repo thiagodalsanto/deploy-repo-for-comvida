@@ -10,7 +10,7 @@ class LogoScaffold extends StatelessWidget {
     this.bottomBarAlignment = MainAxisAlignment.spaceBetween,
   });
 
-  final Widget? appLogo;
+  final Image? appLogo;
   final Widget? body;
   final MainAxisAlignment bottomBarAlignment;
   final List<Widget>? bottomBarButtons;

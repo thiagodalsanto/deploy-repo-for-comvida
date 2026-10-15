@@ -1,6 +1,5 @@
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:timeago_flutter/timeago_flutter.dart';
 
 class DiaryAttachmentCard extends StatelessWidget {
@@ -70,14 +69,7 @@ class DiaryAttachmentCard extends StatelessWidget {
               locale: appLocale.languageCode,
             )
           : null,
-      trailing: AssistiveUIIconButton(
-        onPressed: onDeletePressed,
-        icon: Icons.delete_forever,
-        iconColor: Colors.red,
-        color: Colors.transparent,
-        size: const Size(40, 40),
-        iconSize: 24,
-      ),
+      trailing: IconButton(icon: Icon(Icons.delete_forever, color: Colors.red, size: 24), onPressed: onDeletePressed),
       onTap: onOpenPressed,
     );
   }

@@ -1,7 +1,7 @@
 import 'package:bable2_data_api/bable2_data_api.dart';
 import 'package:bable2_tracking_app/features/reminders/widgets/widgets.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
+import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:timeago_flutter/timeago_flutter.dart';
 
@@ -18,7 +18,7 @@ class ReminderCard extends StatelessWidget {
 
     final appLocale = Localizations.localeOf(context);
 
-    return AssistiveUITaskCard(
+    return ListItemCard(
       actionBarText: l10n.labelPressForDetails,
       actionBarColor: Theme.of(context).colorScheme.background,
       actionBarIcon: Icons.arrow_forward_ios,

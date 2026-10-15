@@ -17,7 +17,7 @@ import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DiaryDetailsPage extends StatelessWidget {
@@ -119,25 +119,14 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
     void onDeleteTap() {
       showDialog<void>(
         context: context,
-        builder: (_) => AssistiveUIAlertDialog(
-          title: l10n.diaryEntryDelete,
-          content: l10n.diaryEntryDeleteConfirm,
-          cancelText: l10n.labelCancel,
-          confirmText: l10n.labelDelete,
-          backgroundColor: currentTheme.colorScheme.surface,
-          titleColor: currentTheme.colorScheme.onSurface,
-          contentColor: currentTheme.colorScheme.onSurfaceVariant,
-          cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-          cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-          confirmBackgroundColor: currentTheme.colorScheme.error,
-          confirmTextColor: currentTheme.colorScheme.onError,
-          onConfirm: () {
-            context.read<DiaryActionsCubit>().deleteEntry(widget.diaryEntryId);
-          },
-          enableHaptic: true,
-          showFeedback: true,
-          feedbackText: l10n.labelDelete,
-        ),
+        builder: (_) => AlertDialog(
+  title: Text(l10n.diaryEntryDelete),
+  content: Text(l10n.diaryEntryDeleteConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<DiaryActionsCubit>().deleteEntry(widget.diaryEntryId); }, child: Text(l10n.labelDelete)),
+],
+),
       );
     }
 
@@ -155,16 +144,7 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
               child: Text(l10n.labelPrevious),
             ),
             centerTitle: false,
-            leading: AssistiveUIIconButton(
-              icon: Icons.arrow_back,
-              onPressed: () => Navigator.of(context).maybePop(),
-              iconColor: Theme.of(context).colorScheme.onSurface,
-              color: Colors.transparent,
-              size: const Size(48, 48),
-              iconSize: 24,
-              enableHaptic: false,
-              showFeedback: false,
-            ),
+            leading: IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface, size: 24), onPressed: () => Navigator.of(context).maybePop()),
           ),
           floatingActionButton: BlocBuilder<DiaryDetailsCubit, DiaryDetailsState>(
             builder: (context, detailsState) {
@@ -181,38 +161,29 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
                     );
                   }
 
-                  return AssistiveUIActionMenu(
-                    label: l10n.labelActions,
-                    activeLabel: l10n.labelClose,
-                    color: Theme.of(context).colorScheme.secondaryContainer,
-                    fontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                    itemColor: Theme.of(context).colorScheme.secondaryContainer,
-                    itemFontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                    children: [
-                      AssistiveUIActionMenuItem(
-                        label: l10n.labelDelete,
-                        icon: Icons.delete,
-                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                        onPressed: onDeleteTap,
-                      ),
+                  return SpeedDial(
+  icon: Icons.more_vert,
+  activeIcon: Icons.close,
+  tooltip: l10n.labelActions,
+  children: [
+                      SpeedDialChild(
+  child: Icon(Icons.delete),
+  label: l10n.labelDelete,
+  onTap: onDeleteTap,
+),
                       if (detailsState.data?.type == DiaryEntryType.manual)
-                        AssistiveUIActionMenuItem(
-                          label: l10n.labelEdit,
-                          icon: Icons.edit,
-                          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                          onPressed: onEditTap,
-                        ),
-                      AssistiveUIActionMenuItem(
-                        label: l10n.diaryAttachFile,
-                        icon: Icons.attach_file,
-                        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                        onPressed: onAttachFile,
-                      ),
+                        SpeedDialChild(
+  child: Icon(Icons.edit),
+  label: l10n.labelEdit,
+  onTap: onEditTap,
+),
+                      SpeedDialChild(
+  child: Icon(Icons.attach_file),
+  label: l10n.diaryAttachFile,
+  onTap: onAttachFile,
+),
                     ],
-                  );
+);
                 },
               );
             },

@@ -1,6 +1,5 @@
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({super.key});
@@ -17,16 +16,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
     }
 
     return AppBar(
-      leading: AssistiveUIIconButton(
-        icon: Icons.menu,
-        onPressed: openDrawer,
-        iconColor: Theme.of(context).colorScheme.onSurface,
-        color: Colors.transparent,
-        size: const Size(48, 48),
-        iconSize: 24,
-        enableHaptic: false,
-        showFeedback: false,
-      ),
+      leading: IconButton(onPressed: openDrawer, icon: const Icon(Icons.menu)),
       title: GestureDetector(
         onTap: openDrawer,
         child: Align(

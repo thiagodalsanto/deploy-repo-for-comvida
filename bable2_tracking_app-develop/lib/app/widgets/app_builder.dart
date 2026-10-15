@@ -19,7 +19,6 @@ import 'package:dio/io.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppBuilder extends StatefulWidget {
@@ -133,9 +132,6 @@ class _AppBuilderState extends State<AppBuilder> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final currentPath = (widget.routerDelegate.currentBeamLocation.state as BeamState).uri.path;
-    final isOnboarding = currentPath == RouterRoutes.onboarding();
-
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider(create: (context) => widget.environmentRepository),
@@ -233,22 +229,7 @@ class _AppBuilderState extends State<AppBuilder> {
             ),
           ],
           child: bootedUp == true
-              ? PostHogInteractionTracker(
-                  child: Stack(
-                    children: [
-                      widget.child ?? Container(),
-                      if (!isOnboarding)
-                        FloatingAssistiveButton(
-                          enabled: true,
-                          initialPosition: const Offset(20, 200),
-                          color: Colors.blue,
-                          size: 72,
-                          navigatorKey: widget.routerDelegate.navigatorKey,
-                          child: const Icon(Icons.touch_app, color: Colors.white),
-                        ),
-                    ],
-                  ),
-                )
+              ? PostHogInteractionTracker(child: widget.child ?? Container())
               : const Scaffold(
                   body: SafeArea(child: Center(child: CircularProgressIndicator())),
                 ),

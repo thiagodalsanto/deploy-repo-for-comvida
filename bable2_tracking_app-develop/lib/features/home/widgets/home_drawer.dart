@@ -7,7 +7,6 @@ import 'package:bable2_tracking_app/router/router.dart';
 import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeDrawer extends StatelessWidget {
@@ -28,7 +27,7 @@ class HomeDrawer extends StatelessWidget {
 
     return Theme(
       data: theme,
-      child: AssistiveUISideMenu(
+      child: Drawer(
         child: Column(
           children: [
             BlocBuilder<AuthenticationBloc, AuthenticationState>(
@@ -43,9 +42,6 @@ class HomeDrawer extends StatelessWidget {
                   decoration: BoxDecoration(color: theme.colorScheme.tertiaryContainer),
                   accountName: Text(
                     user.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textScaler: TextScaler.noScaling,
                     style: Theme.of(
                       context,
                     ).textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onTertiaryContainer),

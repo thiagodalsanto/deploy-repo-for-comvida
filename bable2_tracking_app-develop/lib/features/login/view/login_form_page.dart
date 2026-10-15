@@ -4,7 +4,6 @@ import 'package:bable2_tracking_app/gen/assets.gen.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
@@ -54,51 +53,20 @@ class _LoginFormViewState extends State<LoginFormView> {
 
     final formContent = Column(
       children: [
-        // FormEmailField(
-        //   name: 'email',
-        //   labelText: l10n.authUserFieldEmail,
-        //   initialValue: context.read<LoginCubit>().fields.email,
-        //   autofocus: true,
-        //   textInputAction: TextInputAction.next,
-        //   onSaved: (newValue) => context.read<LoginCubit>().fields.email = newValue,
-        // ),
-        AssistiveUITextField(
-          color: Theme.of(context).colorScheme.primary,
-          padding: 0,
-          touchPadding: 0,
-          width: double.infinity,
-          height: 60,
-          label: l10n.authUserFieldEmail,
+        FormEmailField(
+          name: 'email',
+          labelText: l10n.authUserFieldEmail,
           autofocus: true,
-          isPassword: false,
           initialValue: context.read<LoginCubit>().fields.email,
           textInputAction: TextInputAction.next,
-          prefixIconData: Icons.email,
           onSaved: (newValue) => context.read<LoginCubit>().fields.email = newValue,
         ),
         const SizedBox(height: 16),
-        // FormPasswordField(
-        //   name: 'password',
-        //   labelText: l10n.authUserFieldPassword,
-        //   initialValue: context.read<LoginCubit>().fields.password,
-        //   validate: false,
-        //   onSaved: (newValue) => context.read<LoginCubit>().fields.password = newValue,
-        //   onSubmitted: (_) => _onSubmit(),
-        // ),
-        AssistiveUITextField(
-          color: Theme.of(context).colorScheme.primary,
-          padding: 0,
-          touchPadding: 0,
-          width: double.infinity,
-          height: 60,
-          label: l10n.authUserFieldPassword,
-          autofocus: false,
-          isPassword: false,
-          showObscure: true,
-          keyboardType: TextInputType.visiblePassword,
+        FormPasswordField(
+          name: 'password',
+          labelText: l10n.authUserFieldPassword,
           initialValue: context.read<LoginCubit>().fields.password,
-          textInputAction: TextInputAction.done,
-          prefixIconData: Icons.password,
+          validate: false,
           onSaved: (newValue) => context.read<LoginCubit>().fields.password = newValue,
           onSubmitted: (_) => _onSubmit(),
         ),
@@ -157,35 +125,17 @@ class _LoginFormViewState extends State<LoginFormView> {
                     : formContent,
               ),
               bottomBarButtons: [
-                AssistiveUITextButton(
+                TextButton.icon(
                   onPressed: () => Navigator.of(context).maybePop(),
-                  label: l10n.labelPrevious,
-                  icon: Icons.arrow_back_ios,
-                  size: Size(100, 40),
-                  fontColor: Theme.of(context).colorScheme.primary,
+                  icon: const Icon(Icons.arrow_back_ios),
+                  label: Text(l10n.labelPrevious),
                 ),
-                AssistiveUIButton(
+                ElevatedButtonIcon(
                   onPressed: state is LoginLoading ? null : _onSubmit,
-                  label: l10n.labelNext,
-                  icon: Icons.arrow_forward_ios,
-                  size: Size(100, 40),
-                  fontColor: Theme.of(context).colorScheme.primary,
-                  color: Colors.white,
-                  elevation: 1,
-                  iconEnabled: true,
+                  label: Text(l10n.labelNext),
+                  icon: const Icon(Icons.arrow_forward_ios),
                   swapIconLabel: true,
                 ),
-                // TextButton.icon(
-                //   onPressed: () => Navigator.of(context).maybePop(),
-                //   icon: const Icon(Icons.arrow_back_ios),
-                //   label: Text(l10n.labelPrevious),
-                // ),
-                // ElevatedButtonIcon(
-                //   onPressed: state is LoginLoading ? null : _onSubmit,
-                //   label: Text(l10n.labelNext),
-                //   icon: const Icon(Icons.arrow_forward_ios),
-                //   swapIconLabel: true,
-                // ),
               ],
             );
           },

@@ -6,7 +6,6 @@ import 'package:bable2_tracking_app/router/router.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgressOverviewPage extends StatelessWidget {
@@ -30,10 +29,56 @@ class ProgressOverviewView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    Widget buildAchievedGoalsCard(ProgressOverview progressOverview) {
-      return AssistiveUIOverviewCard(
-        color: const Color(0xFF005C72),
+    Widget buildOverviewCard({
+      required int value,
+      required String title,
+      required Color color,
+      String? subtitle,
+      required VoidCallback onPressed,
+    }) {
+      final textTheme = Theme.of(context).textTheme;
+
+      return Card(
+        color: color,
         surfaceTintColor: Colors.white,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onPressed,
+          child: SizedBox(
+            height: 100,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Text(
+                    value.toString(),
+                    style: textTheme.displayMedium?.copyWith(color: Colors.white),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: textTheme.titleLarge?.copyWith(color: Colors.white)),
+                        if (subtitle != null) ...[
+                          const SizedBox(height: 8),
+                          Text(subtitle, style: textTheme.bodyLarge?.copyWith(color: Colors.white)),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    Widget buildAchievedGoalsCard(ProgressOverview progressOverview) {
+      return buildOverviewCard(
+        color: const Color(0xFF005C72),
         value: progressOverview.achievedGoals,
         title: l10n.progressCardAchievedGoalsTitle(progressOverview.achievedGoals),
         subtitle: l10n.progressCardAchievedGoalsSubtitle(progressOverview.totalGoals),
@@ -42,9 +87,8 @@ class ProgressOverviewView extends StatelessWidget {
     }
 
     Widget buildActiveGoalsCard(ProgressOverview progressOverview) {
-      return AssistiveUIOverviewCard(
+      return buildOverviewCard(
         color: const Color(0xFFED7203),
-        surfaceTintColor: Colors.white,
         value: progressOverview.activeGoals,
         title: l10n.progressCardActiveGoalsTitle(progressOverview.activeGoals),
         onPressed: () => context.beamToNamed(RouterRoutes.goalsList()),
@@ -52,9 +96,8 @@ class ProgressOverviewView extends StatelessWidget {
     }
 
     Widget buildRemindersCard(ProgressOverview progressOverview) {
-      return AssistiveUIOverviewCard(
+      return buildOverviewCard(
         color: const Color(0xFF00999A),
-        surfaceTintColor: Colors.white,
         value: progressOverview.totalReminders,
         title: l10n.progressCardTotalRemindersTitle(progressOverview.totalReminders),
         onPressed: () => context.beamToNamed(RouterRoutes.remindersList()),
@@ -62,9 +105,8 @@ class ProgressOverviewView extends StatelessWidget {
     }
 
     Widget buildDiaryEntriesCard(ProgressOverview progressOverview) {
-      return AssistiveUIOverviewCard(
+      return buildOverviewCard(
         color: const Color(0xFFF6A500),
-        surfaceTintColor: Colors.white,
         value: progressOverview.monthDiaryEntries,
         title: l10n.progressCardDiaryEntriesTitle(progressOverview.monthDiaryEntries),
         subtitle: l10n.progressCardDiaryEntriesSubtitle,
@@ -122,14 +164,7 @@ class ProgressOverviewView extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(l10n.errorUnknown),
-                      AssistiveUIIconButton(
-                        onPressed: () => context.read<ProgressOverviewCubit>().fetchData(),
-                        icon: Icons.refresh,
-                        iconColor: Theme.of(context).colorScheme.primary,
-                        color: Colors.transparent,
-                        size: const Size(56, 56),
-                        iconSize: 28,
-                      ),
+                      IconButton(icon: Icon(Icons.refresh, color: Theme.of(context).colorScheme.primary, size: 28), onPressed: () => context.read<ProgressOverviewCubit>().fetchData()),
                     ],
                   ),
                 );

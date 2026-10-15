@@ -5,7 +5,6 @@ import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_tracking_app/repositories/environment_repository.dart';
 import 'package:bable2_utils/bable2_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DiaryAttachmentsList extends StatelessWidget {
@@ -18,27 +17,16 @@ class DiaryAttachmentsList extends StatelessWidget {
     final l10n = context.l10n;
 
     void deleteAttachment(FileDocument attachment) {
-      final colorScheme = Theme.of(context).colorScheme;
       showDialog<void>(
         context: context,
-        builder: (_) => AssistiveUIAlertDialog(
-          title: l10n.diaryAttachmentDelete,
-          content: l10n.diaryAttachmentDeleteConfirm,
-          cancelText: l10n.labelCancel,
-          confirmText: l10n.labelDelete,
-          backgroundColor: colorScheme.surface,
-          titleColor: colorScheme.onSurface,
-          contentColor: colorScheme.onSurfaceVariant,
-          cancelBackgroundColor: colorScheme.surfaceContainerHighest,
-          cancelTextColor: colorScheme.onSurfaceVariant,
-          confirmBackgroundColor: colorScheme.error,
-          confirmTextColor: colorScheme.onError,
-          onConfirm: () {
-            context.read<DiaryAttachmentsCubit>().deleteAttachment(attachment);
-          },
-          enableHaptic: true,
-          showFeedback: true,
-        ),
+        builder: (_) => AlertDialog(
+  title: Text(l10n.diaryAttachmentDelete),
+  content: Text(l10n.diaryAttachmentDeleteConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<DiaryAttachmentsCubit>().deleteAttachment(attachment); }, child: Text(l10n.labelDelete)),
+],
+),
       );
     }
 

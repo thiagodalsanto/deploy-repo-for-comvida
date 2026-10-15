@@ -3,7 +3,6 @@ import 'package:bable2_tracking_app/features/glossary/glossary.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_utils/bable2_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class GlossaryDetailsPage extends StatelessWidget {
@@ -141,36 +140,25 @@ class _GlossaryDetailsViewState extends State<GlossaryDetailsView> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          AssistiveUITextButton(
-                            onPressed: () {
+                          TextButton.icon(onPressed: () {
                               _pageController.nextPage(
                                 duration: const Duration(milliseconds: 400),
                                 curve: Curves.easeInOut,
                               );
                               setState(() {});
-                            },
-                            label: l10n.glossaryUsefulExternalResources,
-                            icon: Icons.arrow_forward_ios,
-                            size: const Size(240, 56),
-                            swapIconLabel: true,
-                          ),
+                            }, icon: Icon(Icons.arrow_forward_ios), label: Text(l10n.glossaryUsefulExternalResources)),
                         ],
                       )
                     else
                       Row(
                         children: [
-                          AssistiveUITextButton(
-                            onPressed: () {
+                          TextButton.icon(onPressed: () {
                               _pageController.previousPage(
                                 duration: const Duration(milliseconds: 400),
                                 curve: Curves.easeInOut,
                               );
                               setState(() {});
-                            },
-                            label: l10n.glossaryDefinition,
-                            icon: Icons.arrow_back_ios,
-                            size: const Size(200, 56),
-                          ),
+                            }, icon: Icon(Icons.arrow_back_ios), label: Text(l10n.glossaryDefinition)),
                         ],
                       ),
                   ],

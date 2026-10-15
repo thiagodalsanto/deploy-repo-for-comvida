@@ -4,7 +4,6 @@ import 'package:bable2_tracking_app/router/router.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
@@ -24,8 +23,8 @@ class UserProfileFieldMarketing extends StatelessWidget {
           context.read<UserProfileCubit>().userProfileFields.acceptedMarketing = newValue,
       builder: (field) => Row(
         children: [
-          AssistiveUICheckbox(
-            initialChecked: field.value ?? false,
+          Checkbox(
+            value: field.value ?? false,
             onChanged: (value) => field.didChange(value),
           ),
           Expanded(

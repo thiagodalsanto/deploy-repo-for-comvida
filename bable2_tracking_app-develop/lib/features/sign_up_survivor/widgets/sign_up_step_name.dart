@@ -3,8 +3,8 @@ import 'package:bable2_tracking_app/features/sign_up_survivor/cubit/sign_up_surv
 import 'package:bable2_tracking_app/features/sign_up_survivor/widgets/sign_up_step_form.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
 class SignUpStepName extends StatelessWidget {
@@ -19,37 +19,19 @@ class SignUpStepName extends StatelessWidget {
       child: SingleChildScrollView(
         child: SignUpStepForm(
           title: l10n.signUpStepNameTitle,
-          child:
-              // FormBuilderTextField(
-              //   name: 'name',
-              //   decoration: InputDecoration(
-              //     prefixIcon: const Icon(Icons.text_fields),
-              //     labelText: l10n.signUpStepNameLabel,
-              //   ),
-              //   validator: FormBuilderValidators.required(),
-              //   keyboardType: TextInputType.name,
-              //   initialValue: context.read<SignUpSurvivorFormCubit>().fields.name,
-              //   autofocus: true,
-              //   onSaved: (newValue) =>
-              //       context.read<SignUpSurvivorFormCubit>().fields.name = newValue,
-              //   onSubmitted: (_) => context
-              //       .read<SignUpSurvivorValidationCubit>()
-              //       .requestValidation(),
-              // ),
-              AssistiveUITextField(
-                color: Theme.of(context).colorScheme.primary,
-                padding: 0,
-                width: double.infinity,
-                height: 60,
-                label: l10n.signUpStepNameLabel,
-                autofocus: true,
-                validator: FormBuilderValidators.required(),
-                initialValue: context.read<SignUpSurvivorFormCubit>().fields.name,
-                textInputAction: TextInputAction.done,
-                prefixIconData: Icons.text_fields,
-                onSaved: (newValue) => context.read<SignUpSurvivorFormCubit>().fields.name = newValue,
-                onSubmitted: (_) => context.read<SignUpSurvivorValidationCubit>().requestValidation(),
-              ),
+          child: FormBuilderTextField(
+            name: 'name',
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.text_fields),
+              labelText: l10n.signUpStepNameLabel,
+            ),
+            validator: FormBuilderValidators.required(),
+            keyboardType: TextInputType.name,
+            initialValue: context.read<SignUpSurvivorFormCubit>().fields.name,
+            autofocus: true,
+            onSaved: (newValue) => context.read<SignUpSurvivorFormCubit>().fields.name = newValue,
+            onSubmitted: (_) => context.read<SignUpSurvivorValidationCubit>().requestValidation(),
+          ),
         ),
       ),
     );

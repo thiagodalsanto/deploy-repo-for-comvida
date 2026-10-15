@@ -3,7 +3,6 @@ import 'package:bable2_tracking_app/features/goals/goals_list/models/goals_list_
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
@@ -63,16 +62,9 @@ class _GoalsListFiltersDialogState extends State<GoalsListFiltersDialog> {
       Navigator.of(context).maybePop();
     }
 
-    return AssistiveUIAlertDialog(
-      title: l10n.listFilters,
-      width: 480,
-      padding: 20,
-      borderRadius: 24,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      titleColor: Theme.of(context).colorScheme.onSurface,
-      contentColor: Theme.of(context).colorScheme.onSurfaceVariant,
-      actionsAlignment: WrapAlignment.spaceBetween,
-      contentWidget: FormBuilder(
+    return AlertDialog(
+  title: Text(l10n.listFilters),
+  content: FormBuilder(
         key: _formKey,
         autovalidateMode:
             _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
@@ -86,7 +78,7 @@ class _GoalsListFiltersDialogState extends State<GoalsListFiltersDialog> {
               builder: (field) => Row(
                 children: [
                   Expanded(child: Text(l10n.goalsShowOnlyAchieved)),
-                  AssistiveUISwitch(
+                  Switch(
                     value: field.value ?? false,
                     onChanged: (value) => field.didChange(value),
                   ),
@@ -122,31 +114,11 @@ class _GoalsListFiltersDialogState extends State<GoalsListFiltersDialog> {
           ],
         ),
       ),
-      actions: <Widget>[
-        AssistiveUITextButton(
-          onPressed: onClean,
-          label: l10n.labelClean,
-          fontColor: Theme.of(context).colorScheme.error,
-          size: const Size(84, 48),
-          touchPadding: 4,
-        ),
-        AssistiveUITextButton(
-          onPressed: onCancel,
-          label: l10n.labelCancel,
-          color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          fontColor: Theme.of(context).colorScheme.onSurfaceVariant,
-          size: const Size(84, 48),
-          touchPadding: 4,
-        ),
-        AssistiveUITextButton(
-          onPressed: onSubmit,
-          label: l10n.labelApply,
-          color: Theme.of(context).colorScheme.primary,
-          fontColor: Theme.of(context).colorScheme.onPrimary,
-          size: const Size(84, 48),
-          touchPadding: 4,
-        ),
-      ],
-    );
+  actions: <Widget> [
+  TextButton(onPressed: onClean, child: Text(l10n.labelClean)),
+  TextButton(onPressed: onCancel, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: onSubmit, child: Text(l10n.labelApply)),
+],
+);
   }
 }

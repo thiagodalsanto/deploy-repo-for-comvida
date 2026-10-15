@@ -6,7 +6,6 @@ import 'package:bable2_tracking_app/features/sign_up_survivor/widgets/sign_up_st
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignUpStepAgeGroup extends StatefulWidget {
@@ -51,7 +50,7 @@ class _SignUpStepAgeGroupState extends State<SignUpStepAgeGroup> {
             physics: const NeverScrollableScrollPhysics(),
             items: UserAgeGroup.values,
             itemBuilder: (context, ageGroup, selected, onTap) => ListTile(
-              leading: AssistiveUIRadio<UserAgeGroup?>(
+              leading: Radio<UserAgeGroup?>(
                 value: ageGroup,
                 groupValue: selectedAgeGroup,
                 onChanged: (_) => onTap?.call(),

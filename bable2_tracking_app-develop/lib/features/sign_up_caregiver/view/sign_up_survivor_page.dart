@@ -10,7 +10,6 @@ import 'package:bable2_tracking_app/router/router.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 const int signUpStepsNumber = 5;
@@ -156,17 +155,9 @@ class SignUpCaregiverView extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        AssistiveUITextButton(
-                          label: l10n.labelPrevious,
-                          icon: Icons.arrow_back_ios,
-                          fontColor: Theme.of(context).colorScheme.primary,
-                          swapIconLabel: false,
-                          iconEnabled: true,
-                          size: Size(90, 35),
-                          onPressed: () {
+                        TextButton.icon(onPressed: () {
                             Navigator.of(context).maybePop();
-                          },
-                        ),
+                          }, icon: Icon(Icons.arrow_back_ios), label: Text(l10n.labelPrevious)),
                         // TextButton.icon(
                         //   icon: const Icon(Icons.arrow_back_ios),
                         //   label: Text(l10n.labelPrevious),
@@ -178,27 +169,17 @@ class SignUpCaregiverView extends StatelessWidget {
                           builder: (context, actionState) {
                             return BlocBuilder<SignUpCaregiverFormCubit, SignUpCaregiverFormState>(
                               builder: (context, formState) {
-                                return AssistiveUIButton(
-                                  label: actionState is SignUpCaregiverPageActionNext
-                                      ? l10n.labelNext
-                                      : actionState is SignUpCaregiverPageActionSkip
-                                      ? l10n.labelNoAnswer
-                                      : l10n.labelSubmit,
-                                  icon: Icons.arrow_forward_ios,
-                                  fontColor: Theme.of(context).colorScheme.primary,
-                                  color: Colors.white,
-                                  size: Size(120, 35),
-                                  swapIconLabel: true,
-                                  iconEnabled: true,
-                                  elevation: 1,
-                                  onPressed: formState is! SignUpCaregiverFormLoading
+                                return ElevatedButtonIcon(onPressed: formState is! SignUpCaregiverFormLoading
                                       ? () {
                                           context
                                               .read<SignUpCaregiverValidationCubit>()
                                               .requestValidation();
                                         }
-                                      : null,
-                                );
+                                      : null, icon: Icon(Icons.arrow_forward_ios), label: Text(actionState is SignUpCaregiverPageActionNext
+                                      ? l10n.labelNext
+                                      : actionState is SignUpCaregiverPageActionSkip
+                                      ? l10n.labelNoAnswer
+                                      : l10n.labelSubmit), swapIconLabel: true);
                                 // ElevatedButtonIcon(
                                 //   label: actionState is SignUpCaregiverPageActionNext
                                 //       ? Text(l10n.labelNext)

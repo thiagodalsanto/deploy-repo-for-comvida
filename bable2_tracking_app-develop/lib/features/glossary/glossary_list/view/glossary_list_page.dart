@@ -9,7 +9,6 @@ import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
@@ -126,16 +125,7 @@ class GlossaryListView extends StatelessWidget {
               child: Text(l10n.labelPrevious),
             ),
             centerTitle: false,
-            leading: AssistiveUIIconButton(
-              icon: Icons.arrow_back,
-              onPressed: () => Navigator.of(context).maybePop(),
-              iconColor: Theme.of(context).colorScheme.onSurface,
-              color: Colors.transparent,
-              size: const Size(48, 48),
-              iconSize: 24,
-              enableHaptic: false,
-              showFeedback: false,
-            ),
+            leading: IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface, size: 24), onPressed: () => Navigator.of(context).maybePop()),
           ),
           body: SafeArea(
             child: Column(

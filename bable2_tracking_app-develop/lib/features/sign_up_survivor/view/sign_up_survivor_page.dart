@@ -10,7 +10,6 @@ import 'package:bable2_tracking_app/router/router.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 const int signUpStepsNumber = 10;
@@ -164,17 +163,9 @@ class SignUpSurvivorView extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        AssistiveUITextButton(
-                          label: l10n.labelPrevious,
-                          icon: Icons.arrow_back_ios,
-                          fontColor: Theme.of(context).colorScheme.primary,
-                          swapIconLabel: false,
-                          iconEnabled: true,
-                          size: Size(90, 35),
-                          onPressed: () {
+                        TextButton.icon(onPressed: () {
                             Navigator.of(context).maybePop();
-                          },
-                        ),
+                          }, icon: Icon(Icons.arrow_back_ios), label: Text(l10n.labelPrevious)),
                         // TextButton.icon(
                         //   icon: const Icon(Icons.arrow_back_ios),
                         //   label: Text(l10n.labelPrevious),
@@ -186,20 +177,7 @@ class SignUpSurvivorView extends StatelessWidget {
                           builder: (context, actionState) {
                             return BlocBuilder<SignUpSurvivorFormCubit, SignUpSurvivorFormState>(
                               builder: (context, formState) {
-                                return AssistiveUIButton(
-                                  label: actionState is SignUpSurvivorPageActionNext
-                                      ? l10n.labelNext
-                                      : actionState is SignUpSurvivorPageActionSkip
-                                      ? l10n.labelNoAnswer
-                                      : l10n.labelSubmit,
-                                  icon: Icons.arrow_forward_ios,
-                                  fontColor: Theme.of(context).colorScheme.primary,
-                                  color: Colors.white,
-                                  size: Size(120, 35),
-                                  swapIconLabel: true,
-                                  iconEnabled: true,
-                                  elevation: 1,
-                                  onPressed: formState is! SignUpSurvivorFormLoading
+                                return ElevatedButtonIcon(onPressed: formState is! SignUpSurvivorFormLoading
                                       ? () {
                                           final pageState = context.read<SignUpSurvivorPageBloc>().state;
                                           if (pageState.pageIndex >= pageState.pageSize - 1) {
@@ -211,8 +189,11 @@ class SignUpSurvivorView extends StatelessWidget {
                                               .read<SignUpSurvivorValidationCubit>()
                                               .requestValidation();
                                         }
-                                      : null,
-                                );
+                                      : null, icon: Icon(Icons.arrow_forward_ios), label: Text(actionState is SignUpSurvivorPageActionNext
+                                      ? l10n.labelNext
+                                      : actionState is SignUpSurvivorPageActionSkip
+                                      ? l10n.labelNoAnswer
+                                      : l10n.labelSubmit), swapIconLabel: true);
                                 // ElevatedButtonIcon(
                                 //   label: actionState is SignUpSurvivorPageActionNext
                                 //       ? Text(l10n.labelNext)

@@ -4,7 +4,6 @@ import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_tracking_app/router/router.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeDrawer extends StatelessWidget {
@@ -18,7 +17,7 @@ class HomeDrawer extends StatelessWidget {
       context.beamToNamed(location);
     }
 
-    return AssistiveUISideMenu(
+    return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
@@ -33,9 +32,6 @@ class HomeDrawer extends StatelessWidget {
               return UserAccountsDrawerHeader(
                 accountName: Text(
                   user.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textScaler: TextScaler.noScaling,
                 ),
                 accountEmail: HomeUserTypeText(userType: user.type),
                 currentAccountPicture: CircleAvatar(

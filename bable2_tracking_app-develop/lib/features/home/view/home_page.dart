@@ -12,7 +12,6 @@ import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_tracking_app/router/router_routes.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePage extends StatelessWidget {
@@ -99,23 +98,12 @@ class HomeView extends StatelessWidget {
           drawer: const HomeDrawer(),
           body: SafeArea(child: buildTab(state.index)),
           floatingActionButton: state is! HomeProgress
-              ? AssistiveUIButton(
+              ? FloatingActionButton.extended(
                   onPressed: () => navigateAction(state),
-                  label: l10n.labelAdd,
-                  icon: Icons.add,
-                  color: state.lightTheme.colorScheme.secondaryContainer,
-                  fontColor: state.lightTheme.colorScheme.onSecondaryContainer,
-                  size: const Size(140, 60),
-                  iconEnabled: true,
-                  elevation: 1,
+                  label: Text(l10n.labelAdd),
+                  icon: const Icon(Icons.add),
                 )
               : null,
-          // FloatingActionButton.extended(
-          //     onPressed: () => navigateAction(state),
-          //     label: Text(l10n.labelAdd),
-          //     icon: const Icon(Icons.add),
-          //   )
-          // : null,
           bottomNavigationBar: HomeNavigation(currentIndex: state.index, onTap: navigatePage),
         ),
       );

@@ -1,7 +1,6 @@
 import 'package:bable2_tracking_app/features/connectivity/bloc/connectivity_bloc.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 
 class ConnectivityListener {
   static void handleChange(BuildContext context, ConnectivityState state) {
@@ -21,14 +20,8 @@ class ConnectivityListener {
       content: Text(l10n.appOfflineModeInfo),
       backgroundColor: Theme.of(context).colorScheme.errorContainer,
       actions: [
-        AssistiveUITextButton(
-          onPressed: () =>
-              ScaffoldMessenger.of(context).hideCurrentMaterialBanner(),
-          label: l10n.labelDismiss,
-          fontColor: Theme.of(context).colorScheme.onErrorContainer,
-          size: const Size(120, 48),
-          showFeedback: false,
-        ),
+        TextButton(onPressed: () =>
+              ScaffoldMessenger.of(context).hideCurrentMaterialBanner(), child: Text(l10n.labelDismiss)),
       ],
     );
   }

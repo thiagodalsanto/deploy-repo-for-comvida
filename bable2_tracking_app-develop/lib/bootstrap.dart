@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
+import 'package:bable2_tracking_app/app/analytics/posthog_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:timeago_flutter/timeago_flutter.dart';
 
@@ -57,8 +57,25 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
       final postHogConfig = PostHogConfig('phc_AtHKQXw2tsnU8dWNEdwZD2ES3EWyCBFEQNwBYQUEqQDt')
         ..host = 'https://eu.i.posthog.com'
         ..captureApplicationLifecycleEvents = true
-        ..debug = true;
+        ..debug = true
+        ..beforeSend = [
+          (event) {
+            event.properties = {...?event.properties, 'app_version': PostHogAnalytics.appVersion};
+            return event;
+          },
+        ]
+        ..logsConfig.beforeSend = [
+          (record) {
+            record.attributes = {...?record.attributes, 'app_version': PostHogAnalytics.appVersion};
+            return record;
+          },
+        ];
       await Posthog().setup(postHogConfig);
+      try {
+        await Posthog().register('app_version', PostHogAnalytics.appVersion);
+      } catch (error, stackTrace) {
+        log('PostHog app version registration failed: $error', stackTrace: stackTrace);
+      }
 
       if (kDebugMode && const bool.fromEnvironment('POSTHOG_INTEGRATION_TEST')) {
         await Posthog().capture(
@@ -88,9 +105,7 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
       // Setup timeago library locales
       setLocaleMessages('pt', PtBrMessages());
 
-      runApp(
-        ChangeNotifierProvider(create: (context) => UserComponentProvider(), child: await builder()),
-      );
+      runApp(await builder());
     },
     (error, stackTrace) {
       log(error.toString(), stackTrace: stackTrace);

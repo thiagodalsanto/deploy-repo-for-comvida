@@ -26,8 +26,6 @@ dependencies:
       path: ../bable2_flutter_packages-main/packages/bable2_utils
   bable2_widgets:
       path: ../bable2_flutter_packages-main/packages/bable2_widgets
-  flutter_assistive_ui_components:
-      path: ../flutter_assistive_ui_components
   beamer: ^1.6.0
   bloc: ^8.1.2
   bloc_concurrency: ^0.2.3

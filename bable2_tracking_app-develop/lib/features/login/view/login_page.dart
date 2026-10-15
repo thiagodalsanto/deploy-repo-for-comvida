@@ -9,7 +9,6 @@ import 'package:bable2_tracking_app/router/router_routes.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatelessWidget {
@@ -37,22 +36,7 @@ class LoginView extends StatelessWidget {
     //     : Assets.images.logoWhite.image();
 
     return LogoScaffold(
-      appLogo: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'ADAPTED',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Assets.images.logo.image(),
-        ],
-      ),
+      appLogo: Assets.images.logo.image(),
       title: l10n.labelWelcome,
       body: BlocConsumer<AuthenticationBloc, AuthenticationState>(
         listener: (context, state) {
@@ -89,40 +73,19 @@ class LoginView extends StatelessWidget {
 
           return Column(
             children: [
-              AssistiveUIBigButton(
+              ForwardButton(
                 onPressed: () => context.beamToNamed(RouterRoutes.loginSignUp()),
-                label: l10n.authSignUp,
-                icon: Icons.arrow_forward_ios,
-                fontColor: Colors.white,
-                color: const Color(0xFF005C72),
-                elevation: 1,
-                iconEnabled: true,
-                swapIconLabel: true,
+                text: l10n.authSignUp,
+                backgroundColor: const Color(0xFF005C72),
+                foregroundColor: Colors.white,
               ),
-              AssistiveUIBigButton(
+              const SizedBox(height: 16),
+              ForwardButton(
                 onPressed: () => context.beamToNamed(RouterRoutes.loginForm()),
-                label: l10n.authLogin,
-                icon: Icons.arrow_forward_ios,
-                fontColor: Colors.white,
-                color: const Color(0xFF51AD32),
-                elevation: 1,
-                iconEnabled: true,
-                swapIconLabel: true,
+                text: l10n.authLogin,
+                backgroundColor: const Color(0xFF51AD32),
+                foregroundColor: Colors.white,
               ),
-              // const SizedBox(height: 16),
-              // ForwardButton(
-              //   onPressed: () => context.beamToNamed(RouterRoutes.loginSignUp()),
-              //   text: l10n.authSignUp,
-              //   backgroundColor: const Color(0xFF005C72),
-              //   foregroundColor: Colors.white,
-              // ),
-              // const SizedBox(height: 16),
-              // ForwardButton(
-              //   onPressed: () => context.beamToNamed(RouterRoutes.loginForm()),
-              //   text: l10n.authLogin,
-              //   backgroundColor: const Color(0xFF51AD32),
-              //   foregroundColor: Colors.white,
-              // ),
             ],
           );
         },

@@ -4,7 +4,6 @@ import 'package:bable2_tracking_app/features/user_profile/widgets/widgets.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class UserProfileFieldMoreThanOneStroke extends StatefulWidget {
@@ -55,7 +54,7 @@ class _UserProfileFieldMoreThanOneStrokeState extends State<UserProfileFieldMore
               physics: const NeverScrollableScrollPhysics(),
               items: SurvivorMoreThanOneStroke.values,
               itemBuilder: (context, moreThanOneStroke, selected, onTap) => ListTile(
-                leading: AssistiveUIRadio<SurvivorMoreThanOneStroke?>(
+                leading: Radio<SurvivorMoreThanOneStroke?>(
                   value: moreThanOneStroke,
                   groupValue: selectedMoreThanOneStroke,
                   onChanged: (_) => onTap?.call(),

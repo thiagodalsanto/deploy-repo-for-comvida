@@ -7,7 +7,7 @@ import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class GoalsMotivationsDetailsPage extends StatelessWidget {
@@ -82,26 +82,16 @@ class _GoalsMotivationsDetailsViewState
         context: context,
         builder: (_) => Theme(
           data: currentTheme,
-          child: AssistiveUIAlertDialog(
-            title: l10n.goalsMotivationsDelete,
-            content: l10n.goalsMotivationsDeleteConfirm,
-            cancelText: l10n.labelCancel,
-            confirmText: l10n.labelDelete,
-            backgroundColor: currentTheme.colorScheme.surface,
-            titleColor: currentTheme.colorScheme.onSurface,
-            contentColor: currentTheme.colorScheme.onSurfaceVariant,
-            cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-            cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-            confirmBackgroundColor: currentTheme.colorScheme.error,
-            confirmTextColor: currentTheme.colorScheme.onError,
-            onConfirm: () {
-              context
+          child: AlertDialog(
+  title: Text(l10n.goalsMotivationsDelete),
+  content: Text(l10n.goalsMotivationsDeleteConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context
                   .read<GoalsMotivationsActionsCubit>()
-                  .deleteMotivation(widget.motivationId);
-            },
-            enableHaptic: true,
-            showFeedback: true,
-          ),
+                  .deleteMotivation(widget.motivationId); }, child: Text(l10n.labelDelete)),
+],
+),
         ),
       );
     }
@@ -152,41 +142,25 @@ class _GoalsMotivationsDetailsViewState
                 child: Text(l10n.labelPrevious),
               ),
               centerTitle: false,
-              leading: AssistiveUIIconButton(
-                icon: Icons.arrow_back,
-                onPressed: () => Navigator.of(context).maybePop(),
-                iconColor: Theme.of(context).colorScheme.onSurface,
-                color: Colors.transparent,
-                size: const Size(48, 48),
-                iconSize: 24,
-                enableHaptic: false,
-                showFeedback: false,
-              ),
+              leading: IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface, size: 24), onPressed: () => Navigator.of(context).maybePop()),
             ),
-            floatingActionButton: AssistiveUIActionMenu(
-              label: l10n.labelActions,
-              activeLabel: l10n.labelClose,
-              children: [
-                AssistiveUIActionMenuItem(
-                  label: l10n.labelDelete,
-                  icon: Icons.delete,
-                  backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                  foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                  onPressed: onDeleteTap,
-                ),
-                AssistiveUIActionMenuItem(
-                  label: l10n.labelEdit,
-                  icon: Icons.edit,
-                  backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-                  foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-                  onPressed: onEditTap,
-                ),
+            floatingActionButton: SpeedDial(
+  icon: Icons.more_vert,
+  activeIcon: Icons.close,
+  tooltip: l10n.labelActions,
+  children: [
+                SpeedDialChild(
+  child: Icon(Icons.delete),
+  label: l10n.labelDelete,
+  onTap: onDeleteTap,
+),
+                SpeedDialChild(
+  child: Icon(Icons.edit),
+  label: l10n.labelEdit,
+  onTap: onEditTap,
+),
               ],
-              color: Theme.of(context).colorScheme.primaryContainer,
-              fontColor: Theme.of(context).colorScheme.onPrimaryContainer,
-              itemColor: Theme.of(context).colorScheme.secondaryContainer,
-              itemFontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-            ),
+),
             body: SafeArea(
               child: Column(
                 children: [

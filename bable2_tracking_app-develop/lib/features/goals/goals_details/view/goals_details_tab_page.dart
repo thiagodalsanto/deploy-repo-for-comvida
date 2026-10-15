@@ -8,7 +8,7 @@ import 'package:bable2_tracking_app/router/router.dart';
 import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
+import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 const int goalsDetailsTabsNumber = 3;
@@ -121,24 +121,14 @@ class _GoalsDetailsTabViewState extends State<GoalsDetailsTabView> with TickerPr
         context: context,
         builder: (_) => Theme(
           data: currentTheme,
-          child: AssistiveUIAlertDialog(
-            title: l10n.goalsNextStep,
-            content: l10n.goalsNextStepConfirm,
-            cancelText: l10n.labelCancel,
-            confirmText: l10n.labelConfirm,
-            backgroundColor: currentTheme.colorScheme.surface,
-            titleColor: currentTheme.colorScheme.onSurface,
-            contentColor: currentTheme.colorScheme.onSurfaceVariant,
-            cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-            cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-            confirmBackgroundColor: currentTheme.colorScheme.primary,
-            confirmTextColor: currentTheme.colorScheme.onPrimary,
-            onConfirm: () {
-              context.read<GoalsActionsCubit>().nextStep(widget.goalId);
-            },
-            enableHaptic: true,
-            showFeedback: true,
-          ),
+          child: AlertDialog(
+  title: Text(l10n.goalsNextStep),
+  content: Text(l10n.goalsNextStepConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<GoalsActionsCubit>().nextStep(widget.goalId); }, child: Text(l10n.labelConfirm)),
+],
+),
         ),
       );
     }
@@ -150,69 +140,48 @@ class _GoalsDetailsTabViewState extends State<GoalsDetailsTabView> with TickerPr
     void onDeleteTap() {
       showDialog<void>(
         context: context,
-        builder: (_) => AssistiveUIAlertDialog(
-          title: l10n.goalsDelete,
-          content: l10n.goalsDeleteConfirm,
-          cancelText: l10n.labelCancel,
-          confirmText: l10n.labelDelete,
-          backgroundColor: currentTheme.colorScheme.surface,
-          titleColor: currentTheme.colorScheme.onSurface,
-          contentColor: currentTheme.colorScheme.onSurfaceVariant,
-          cancelBackgroundColor: currentTheme.colorScheme.surfaceContainerHighest,
-          cancelTextColor: currentTheme.colorScheme.onSurfaceVariant,
-          confirmBackgroundColor: currentTheme.colorScheme.error,
-          confirmTextColor: currentTheme.colorScheme.onError,
-          onConfirm: () {
-            context.read<GoalsActionsCubit>().deleteGoal(widget.goalId);
-          },
-          enableHaptic: true,
-          showFeedback: true,
-          feedbackText: l10n.labelDelete,
-        ),
+        builder: (_) => AlertDialog(
+  title: Text(l10n.goalsDelete),
+  content: Text(l10n.goalsDeleteConfirm),
+  actions: [
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
+  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<GoalsActionsCubit>().deleteGoal(widget.goalId); }, child: Text(l10n.labelDelete)),
+],
+),
       );
     }
 
-    final actionItems = <AssistiveUIActionMenuItem>[
+    final actionItems = <SpeedDialChild>[
       if (_currentTabIndex == GoalsDetailsTabs.details.index) ...[
-        AssistiveUIActionMenuItem(
-          label: l10n.goalsDelete,
-          icon: Icons.delete,
-          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-          onPressed: onDeleteTap,
-        ),
-        AssistiveUIActionMenuItem(
-          label: l10n.goalsEdit,
-          icon: Icons.edit,
-          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-          onPressed: onEditTap,
-        ),
+        SpeedDialChild(
+  child: Icon(Icons.delete),
+  label: l10n.goalsDelete,
+  onTap: onDeleteTap,
+),
+        SpeedDialChild(
+  child: Icon(Icons.edit),
+  label: l10n.goalsEdit,
+  onTap: onEditTap,
+),
       ],
       if (_currentTabIndex == GoalsDetailsTabs.steps.index) ...[
-        AssistiveUIActionMenuItem(
-          label: l10n.goalsNextStep,
-          icon: Icons.done,
-          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-          onPressed: onNextStep,
-        ),
-        AssistiveUIActionMenuItem(
-          label: l10n.goalsAddStep,
-          icon: Icons.directions_walk,
-          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-          onPressed: onCreateStepTap,
-        ),
+        SpeedDialChild(
+  child: Icon(Icons.done),
+  label: l10n.goalsNextStep,
+  onTap: onNextStep,
+),
+        SpeedDialChild(
+  child: Icon(Icons.directions_walk),
+  label: l10n.goalsAddStep,
+  onTap: onCreateStepTap,
+),
       ],
       if (_currentTabIndex == GoalsDetailsTabs.motivations.index)
-        AssistiveUIActionMenuItem(
-          label: l10n.goalsAddMotivation,
-          icon: Icons.celebration,
-          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-          onPressed: onCreateMotivationTap,
-        ),
+        SpeedDialChild(
+  child: Icon(Icons.celebration),
+  label: l10n.goalsAddMotivation,
+  onTap: onCreateMotivationTap,
+),
     ];
 
     return BlocListener<GoalsActionsCubit, GoalsActionsState>(
@@ -275,27 +244,15 @@ class _GoalsDetailsTabViewState extends State<GoalsDetailsTabView> with TickerPr
                 child: Text(l10n.labelPrevious),
               ),
               centerTitle: false,
-              leading: AssistiveUIIconButton(
-                icon: Icons.arrow_back,
-                onPressed: () => Navigator.of(context).maybePop(),
-                iconColor: Theme.of(context).colorScheme.onSurface,
-                color: Colors.transparent,
-                size: const Size(48, 48),
-                iconSize: 24,
-                enableHaptic: false,
-                showFeedback: false,
-              ),
+              leading: IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface, size: 24), onPressed: () => Navigator.of(context).maybePop()),
               bottom: TabBar(controller: _tabController, tabs: detailsTabs),
             ),
-            floatingActionButton: AssistiveUIActionMenu(
-              label: l10n.labelActions,
-              activeLabel: l10n.labelClose,
-              children: actionItems,
-              color: Theme.of(context).colorScheme.secondaryContainer,
-              fontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-              itemColor: Theme.of(context).colorScheme.secondaryContainer,
-              itemFontColor: Theme.of(context).colorScheme.onSecondaryContainer,
-            ),
+            floatingActionButton: SpeedDial(
+  icon: Icons.more_vert,
+  activeIcon: Icons.close,
+  tooltip: l10n.labelActions,
+  children: actionItems,
+),
             body: TabBarView(controller: _tabController, children: detailsTabViews),
           ),
         ),
