@@ -38,7 +38,9 @@ class AppBuilder extends StatefulWidget {
 }
 
 class _AppBuilderState extends State<AppBuilder> {
-  final dioBaseOptions = BaseOptions(connectTimeout: const Duration(seconds: 30));
+  final dioBaseOptions = BaseOptions(
+    connectTimeout: const Duration(seconds: 30),
+  );
 
   late final String apiEndpoint;
   late final String apiAuthEndpoint;
@@ -55,7 +57,8 @@ class _AppBuilderState extends State<AppBuilder> {
     super.initState();
     widget.routerDelegate.addListener(_onRouteChanged);
 
-    apiEndpoint = '${widget.environmentRepository.apiUrl}/${widget.environmentRepository.apiVersion}';
+    apiEndpoint =
+        '${widget.environmentRepository.apiUrl}/${widget.environmentRepository.apiVersion}';
     apiAuthEndpoint = '$apiEndpoint/auth';
 
     bable2Dio = Dio(dioBaseOptions);
@@ -76,7 +79,9 @@ class _AppBuilderState extends State<AppBuilder> {
 
   Future<void> bootUp() async {
     // Trust the issuing CA because the server response omits this intermediate.
-    final issuerCertificate = await rootBundle.load('assets/certificates/harica-geant-tls-r1.pem');
+    final issuerCertificate = await rootBundle.load(
+      'assets/certificates/harica-geant-tls-r1.pem',
+    );
     final issuerCertificateBytes = issuerCertificate.buffer.asUint8List(
       issuerCertificate.offsetInBytes,
       issuerCertificate.lengthInBytes,
@@ -98,8 +103,12 @@ class _AppBuilderState extends State<AppBuilder> {
   void _onRouteChanged() {
     if (!bootedUp) return;
 
-    final beamState = widget.routerDelegate.currentBeamLocation.state as BeamState;
-    PostHogAnalytics.screenChanged(beamState.uri.path).catchError((Object error, StackTrace stackTrace) {
+    final beamState =
+        widget.routerDelegate.currentBeamLocation.state as BeamState;
+    PostHogAnalytics.screenChanged(beamState.uri.path).catchError((
+      Object error,
+      StackTrace stackTrace,
+    ) {
       PostHogAnalytics.logTrackingError('screen capture', error, stackTrace);
     });
   }
@@ -107,15 +116,24 @@ class _AppBuilderState extends State<AppBuilder> {
   void _trackAuthentication(AuthenticationState state) {
     final Future<void> operation;
     if (state is AuthenticationAuthenticated) {
+      // Eventos do PostHog só passam a ser capturados já autenticado.
+      PostHogAnalytics.setAuthenticated(true);
       operation = PostHogAnalytics.identifyUser(state.user);
     } else if (state is AuthenticationUnauthenticated) {
+      // Desliga a captura imediatamente: telas públicas (login, criação de
+      // conta, sessão expirada) não devem gerar eventos.
+      PostHogAnalytics.setAuthenticated(false);
       operation = PostHogAnalytics.resetUser();
     } else {
       return;
     }
 
     operation.catchError((Object error, StackTrace stackTrace) {
-      PostHogAnalytics.logTrackingError('user identification', error, stackTrace);
+      PostHogAnalytics.logTrackingError(
+        'user identification',
+        error,
+        stackTrace,
+      );
     });
   }
 
@@ -137,26 +155,39 @@ class _AppBuilderState extends State<AppBuilder> {
         RepositoryProvider(create: (context) => widget.environmentRepository),
         RepositoryProvider<Dio>.value(value: bable2Dio),
         RepositoryProvider(
-          create: (context) => PreferencesRepository(sharedPreferences: sharedPreferences),
+          create: (context) =>
+              PreferencesRepository(sharedPreferences: sharedPreferences),
         ),
         RepositoryProvider.value(value: jwtAuthRepository),
         RepositoryProvider(
           create: (context) => Bable2Repository(
-            progressOverviewApi: RestProgressOverviewApi(bable2Dio, baseUrl: apiEndpoint),
-            diaryEntriesApi: RestDiaryEntriesApi(bable2Dio, baseUrl: apiEndpoint),
+            progressOverviewApi: RestProgressOverviewApi(
+              bable2Dio,
+              baseUrl: apiEndpoint,
+            ),
+            diaryEntriesApi: RestDiaryEntriesApi(
+              bable2Dio,
+              baseUrl: apiEndpoint,
+            ),
             goalsApi: RestGoalsApi(bable2Dio, baseUrl: apiEndpoint),
             remindersApi: RestRemindersApi(bable2Dio, baseUrl: apiEndpoint),
             usersApi: RestUsersApi(bable2Dio, baseUrl: apiEndpoint),
             glossaryApi: RestGlossaryApi(bable2Dio, baseUrl: apiEndpoint),
             faqApi: RestFaqApi(bable2Dio, baseUrl: apiEndpoint),
-            testimonialsApi: RestTestimonialsApi(bable2Dio, baseUrl: apiEndpoint),
+            testimonialsApi: RestTestimonialsApi(
+              bable2Dio,
+              baseUrl: apiEndpoint,
+            ),
             linksApi: RestLinksApi(bable2Dio, baseUrl: apiEndpoint),
           ),
         ),
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (context) => ConnectivityBloc()..add(ConnectivityCheckRequested())),
+          BlocProvider(
+            create: (context) =>
+                ConnectivityBloc()..add(ConnectivityCheckRequested()),
+          ),
           BlocProvider(
             create: (context) => AuthenticationBloc(
               jwtAuthRepository: context.read<Bable2AuthRepository>(),
@@ -165,8 +196,9 @@ class _AppBuilderState extends State<AppBuilder> {
             ),
           ),
           BlocProvider(
-            create: (context) =>
-                RemindersEventsCalendarBloc(bable2Repository: context.read<Bable2Repository>()),
+            create: (context) => RemindersEventsCalendarBloc(
+              bable2Repository: context.read<Bable2Repository>(),
+            ),
           ),
         ],
         child: MultiBlocListener(
@@ -179,12 +211,18 @@ class _AppBuilderState extends State<AppBuilder> {
                 _trackAuthentication(state);
 
                 if (state is AuthenticationUnauthenticated) {
-                  final currentBeamState = widget.routerDelegate.currentBeamLocation.state as BeamState;
-                  if (currentBeamState.uri.pathSegments.contains(RouterRoutes.loginBasePath)) {
+                  final currentBeamState =
+                      widget.routerDelegate.currentBeamLocation.state
+                          as BeamState;
+                  if (currentBeamState.uri.pathSegments.contains(
+                    RouterRoutes.loginBasePath,
+                  )) {
                     return;
                   }
 
-                  widget.routerDelegate.beamToReplacementNamed(RouterRoutes.login());
+                  widget.routerDelegate.beamToReplacementNamed(
+                    RouterRoutes.login(),
+                  );
                 }
 
                 if (state is AuthenticationExpired) {
@@ -199,7 +237,10 @@ class _AppBuilderState extends State<AppBuilder> {
                 }
               },
             ),
-            BlocListener<RemindersEventsCalendarBloc, RemindersEventsCalendarState>(
+            BlocListener<
+              RemindersEventsCalendarBloc,
+              RemindersEventsCalendarState
+            >(
               listenWhen: (previous, current) =>
                   current is RemindersEventsCalendarNoPermissions ||
                   current is RemindersEventsCalendarSyncPartiallyFailed ||
@@ -231,7 +272,9 @@ class _AppBuilderState extends State<AppBuilder> {
           child: bootedUp == true
               ? PostHogInteractionTracker(child: widget.child ?? Container())
               : const Scaffold(
-                  body: SafeArea(child: Center(child: CircularProgressIndicator())),
+                  body: SafeArea(
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
                 ),
         ),
       ),

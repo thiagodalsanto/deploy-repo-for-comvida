@@ -11,7 +11,8 @@ class PostHogInteractionTracker extends StatefulWidget {
   final Widget child;
 
   @override
-  State<PostHogInteractionTracker> createState() => _PostHogInteractionTrackerState();
+  State<PostHogInteractionTracker> createState() =>
+      _PostHogInteractionTrackerState();
 }
 
 class _PostHogInteractionTrackerState extends State<PostHogInteractionTracker> {
@@ -31,16 +32,21 @@ class _PostHogInteractionTrackerState extends State<PostHogInteractionTracker> {
 
   void _onPointerUp(PointerUpEvent event) {
     final start = _pointerStarts.remove(event.pointer);
-    if (start == null || (event.position - start.position).distance > _tapMovementThreshold) {
+    if (start == null ||
+        (event.position - start.position).distance > _tapMovementThreshold) {
       return;
     }
 
-    final renderView = RendererBinding.instance.renderViews.cast<RenderView?>().firstWhere(
-      (view) => view?.flutterView.viewId == event.viewId,
-      orElse: () => null,
-    );
+    final renderView = RendererBinding.instance.renderViews
+        .cast<RenderView?>()
+        .firstWhere(
+          (view) => view?.flutterView.viewId == event.viewId,
+          orElse: () => null,
+        );
     if (renderView == null) {
-      log('PostHog tap tracking could not find the Flutter view for pointer ${event.pointer}.');
+      log(
+        'PostHog tap tracking could not find the Flutter view for pointer ${event.pointer}.',
+      );
       return;
     }
 
@@ -67,12 +73,18 @@ class _PostHogInteractionTrackerState extends State<PostHogInteractionTracker> {
     final gestureTargets = hitTestResult.path
         .map((entry) => entry.target)
         .whereType<RenderSemanticsGestureHandler>()
-        .where((renderObject) => renderObject.onTap != null || renderObject.onLongPress != null)
+        .where(
+          (renderObject) =>
+              renderObject.onTap != null || renderObject.onLongPress != null,
+        )
         .toList(growable: false);
 
-    final isInteractive = semanticTargets.isNotEmpty || gestureTargets.isNotEmpty;
+    final isInteractive =
+        semanticTargets.isNotEmpty || gestureTargets.isNotEmpty;
     final label = _targetLabel(hitTestResult, semanticTargets);
-    final semanticProperties = semanticTargets.map((target) => target.properties).firstOrNull;
+    final semanticProperties = semanticTargets
+        .map((target) => target.properties)
+        .firstOrNull;
     final role = _targetRole(semanticProperties);
     final identifier = semanticProperties?.identifier?.trim();
 
@@ -86,11 +98,18 @@ class _PostHogInteractionTrackerState extends State<PostHogInteractionTracker> {
       x: event.position.dx,
       y: event.position.dy,
     ).catchError((Object error, StackTrace stackTrace) {
-      PostHogAnalytics.logTrackingError('interaction capture', error, stackTrace);
+      PostHogAnalytics.logTrackingError(
+        'interaction capture',
+        error,
+        stackTrace,
+      );
     });
   }
 
-  String? _targetLabel(HitTestResult result, List<RenderSemanticsAnnotations> semanticTargets) {
+  String? _targetLabel(
+    HitTestResult result,
+    List<RenderSemanticsAnnotations> semanticTargets,
+  ) {
     for (final target in semanticTargets) {
       final properties = target.properties;
       final label = properties.label?.trim();
@@ -120,7 +139,10 @@ class _PostHogInteractionTrackerState extends State<PostHogInteractionTracker> {
     void visit(RenderObject current, {bool isRoot = false}) {
       if (!isRoot && current is RenderSemanticsAnnotations) return;
       if (current is RenderParagraph) {
-        final text = current.text.toPlainText().replaceAll(RegExp(r'\s+'), ' ').trim();
+        final text = current.text
+            .toPlainText()
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .trim();
         if (text.isNotEmpty && text.length <= 80) labels.add(text);
       }
       current.visitChildren((child) => visit(child));
@@ -158,7 +180,11 @@ class _PostHogInteractionTrackerState extends State<PostHogInteractionTracker> {
 }
 
 class _PointerStart {
-  const _PointerStart({required this.position, required this.screenName, required this.screenPath});
+  const _PointerStart({
+    required this.position,
+    required this.screenName,
+    required this.screenPath,
+  });
 
   final Offset position;
   final String screenName;

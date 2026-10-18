@@ -11,16 +11,29 @@ class PostHogAnalytics {
   static String _currentScreen = 'unknown';
   static String _currentScreenPath = '/unknown';
 
+  /// Gate de captura: eventos só são enviados quando o usuário está
+  /// autenticado e dentro do app — nada é capturado em login, criação de
+  /// conta, onboarding ou sessão expirada (tela pública).
+  static bool _isAuthenticated = false;
+
   static String get currentScreen => _currentScreen;
+
+  /// Chamado pelo AppBuilder quando o estado de autenticação muda.
+  static void setAuthenticated(bool value) {
+    _isAuthenticated = value;
+    if (!value) {
+      _currentScreen = 'unknown';
+      _currentScreenPath = '/unknown';
+    }
+  }
+
+  static bool get isTrackingEnabled => _isAuthenticated;
   static String get currentScreenPath => _currentScreenPath;
 
   static Future<void> identifyUser(AuthUser user) {
     return Posthog().identify(
       userId: user.id,
-      userProperties: {
-        'name': user.name,
-        'user_type': user.type.name,
-      },
+      userProperties: {'name': user.name, 'user_type': user.type.name},
     );
   }
 
@@ -28,18 +41,29 @@ class PostHogAnalytics {
 
   static Future<void> screenChanged(String path) async {
     final screenPath = _normalizeScreenPath(path);
-    final screenName = _screenNameForPath(screenPath);
+    final isPublicScreen = _isPublicPath(screenPath);
     if (screenPath == _currentScreenPath) return;
 
+    final screenName = _screenNameForPath(screenPath);
     _currentScreen = screenName;
     _currentScreenPath = screenPath;
+
+    // Telas públicas (login/criação de conta/onboarding) e sessão ainda não
+    // autenticada: rastreia a tela corrente para contexto interno, mas não
+    // envia evento nenhum.
+    if (isPublicScreen || !isTrackingEnabled) return;
+
     await Posthog().capture(
       eventName: 'ui_screen_viewed',
-      properties: {
-        'screen_name': screenName,
-        'screen_path': screenPath,
-      },
+      properties: {'screen_name': screenName, 'screen_path': screenPath},
     );
+  }
+
+  /// Rotas públicas em que a captura fica desativada mesmo com o usuário
+  /// autenticado (onboarding é opcional pós-login pelo drawer).
+  static bool _isPublicPath(String screenPath) {
+    if (screenPath == '/login' || screenPath.startsWith('/login/')) return true;
+    return screenPath == '/onboarding' || screenPath.startsWith('/onboarding/');
   }
 
   static Future<void> recordTap({
@@ -52,7 +76,13 @@ class PostHogAnalytics {
     required double x,
     required double y,
   }) {
-    final targetName = targetLabel ?? (isInteractive ? 'Controle sem rótulo' : 'Toque fora de controle');
+    if (!isTrackingEnabled || _isPublicPath(screenPath)) {
+      return Future.value();
+    }
+
+    final targetName =
+        targetLabel ??
+        (isInteractive ? 'Controle sem rótulo' : 'Toque fora de controle');
     final properties = <String, Object>{
       'screen_name': screenName,
       'screen_path': screenPath,
@@ -137,6 +167,11 @@ class PostHogAnalytics {
         return 'Início do cuidador';
       case 'login':
         if (segments.length == 1) return 'Entrada';
+        if (segments.length >= 3) {
+          return segments[2] == 'caregiver'
+              ? 'Criar conta cuidador'
+              : 'Criar conta sobrevivente';
+        }
         if (segments[1] == 'form') return 'Formulário de entrada';
         if (segments[1] == 'sign-up') return 'Criar conta';
         return 'Entrada';
@@ -145,7 +180,9 @@ class PostHogAnalytics {
       case 'glossary':
         return 'Glossário';
       case 'faq':
-        return segments.length == 1 ? 'Perguntas frequentes' : 'Detalhes da pergunta';
+        return segments.length == 1
+            ? 'Perguntas frequentes'
+            : 'Detalhes da pergunta';
       case 'links':
         return 'Links';
       case 'user-profile':
@@ -161,7 +198,11 @@ class PostHogAnalytics {
     }
   }
 
-  static void logTrackingError(String operation, Object error, StackTrace stackTrace) {
+  static void logTrackingError(
+    String operation,
+    Object error,
+    StackTrace stackTrace,
+  ) {
     log('PostHog $operation failed: $error', stackTrace: stackTrace);
   }
 }
