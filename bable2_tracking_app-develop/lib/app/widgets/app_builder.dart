@@ -12,6 +12,7 @@ import 'package:bable2_tracking_app/features/authentication/authentication.dart'
 import 'package:bable2_tracking_app/features/connectivity/connectivity.dart';
 import 'package:bable2_tracking_app/features/reminders/reminders_events/bloc/reminders_events_calendar_bloc.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
+import 'package:flutter/foundation.dart';
 import 'package:bable2_tracking_app/repositories/environment_repository.dart';
 import 'package:bable2_tracking_app/repositories/preferences_repository.dart';
 import 'package:bable2_tracking_app/router/router_routes.dart';
@@ -79,17 +80,22 @@ class _AppBuilderState extends State<AppBuilder> {
   }
 
   Future<void> bootUp() async {
-    // Trust the issuing CA because the server response omits this intermediate.
-    final issuerCertificate = await rootBundle.load(
-      'assets/certificates/harica-geant-tls-r1.pem',
-    );
-    final issuerCertificateBytes = issuerCertificate.buffer.asUint8List(
-      issuerCertificate.offsetInBytes,
-      issuerCertificate.lengthInBytes,
-    );
+    // O certificado e o adapter HTTP do dart:io são exclusivos das
+    // plataformas nativas: no web o Dio usa o BrowserHttpClientAdapter e
+    // carrega os certificados do próprio browser.
+    if (!kIsWeb) {
+      // Trust the issuing CA because the server response omits this intermediate.
+      final issuerCertificate = await rootBundle.load(
+        'assets/certificates/harica-geant-tls-r1.pem',
+      );
+      final issuerCertificateBytes = issuerCertificate.buffer.asUint8List(
+        issuerCertificate.offsetInBytes,
+        issuerCertificate.lengthInBytes,
+      );
 
-    bable2Dio.httpClientAdapter = _createIoAdapter(issuerCertificateBytes);
-    jwtAuthDio.httpClientAdapter = _createIoAdapter(issuerCertificateBytes);
+      bable2Dio.httpClientAdapter = _createIoAdapter(issuerCertificateBytes);
+      jwtAuthDio.httpClientAdapter = _createIoAdapter(issuerCertificateBytes);
+    }
 
     sharedPreferences = await SharedPreferences.getInstance();
 
