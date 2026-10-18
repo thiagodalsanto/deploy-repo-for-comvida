@@ -40,15 +40,13 @@ class HomeDrawer extends StatelessWidget {
                 accountEmail: HomeUserTypeText(userType: user.type),
                 currentAccountPicture: CircleAvatar(
                   backgroundColor: Colors.white,
-                  child: Text(user.name[0], style: const TextStyle(fontSize: 40, color: Colors.black)),
+                  child: Text(
+                    user.name[0],
+                    style: const TextStyle(fontSize: 40, color: Colors.black),
+                  ),
                 ),
               );
             },
-          ),
-          ListTile(
-            leading: const Icon(Icons.auto_stories),
-            title: Text(l10n.drawerOptionOnboarding),
-            onTap: () => navigatePage(context, RouterRoutes.onboarding()),
           ),
           const Divider(),
           ListTile(
@@ -59,7 +57,9 @@ class HomeDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.exit_to_app),
             title: Text(l10n.drawerOptionLogout),
-            onTap: () => context.read<AuthenticationBloc>().add(AuthenticationLogoutRequested()),
+            onTap: () => context.read<AuthenticationBloc>().add(
+              AuthenticationLogoutRequested(),
+            ),
           ),
         ],
       ),

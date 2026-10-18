@@ -18,7 +18,11 @@ class HomeDrawer extends StatelessWidget {
     final l10n = context.l10n;
     final theme = UILightTheme.main;
 
-    void navigatePage(BuildContext context, {String? location, HomeTabs? homeTab}) {
+    void navigatePage(
+      BuildContext context, {
+      String? location,
+      HomeTabs? homeTab,
+    }) {
       if (homeTab != null) {
         context.read<HomeCubit>().navigateTab(homeTab);
       } else if (location != null) {
@@ -40,26 +44,31 @@ class HomeDrawer extends StatelessWidget {
                 final user = state.user;
 
                 return UserAccountsDrawerHeader(
-                  decoration: BoxDecoration(color: theme.colorScheme.tertiaryContainer),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.tertiaryContainer,
+                  ),
                   accountName: Text(
                     user.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textScaler: TextScaler.noScaling,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.headlineSmall?.copyWith(color: theme.colorScheme.onTertiaryContainer),
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      color: theme.colorScheme.onTertiaryContainer,
+                    ),
                   ),
                   accountEmail: HomeUserTypeText(
                     userType: user.type,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleMedium?.copyWith(color: theme.colorScheme.onTertiaryContainer),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: theme.colorScheme.onTertiaryContainer,
+                    ),
                   ),
                   currentAccountPictureSize: const Size.square(54),
                   currentAccountPicture: CircleAvatar(
                     backgroundColor: Colors.white,
-                    child: Text(user.name[0], style: const TextStyle(fontSize: 24, color: Colors.black)),
+                    child: Text(
+                      user.name[0],
+                      style: const TextStyle(fontSize: 24, color: Colors.black),
+                    ),
                   ),
                 );
               },
@@ -71,53 +80,66 @@ class HomeDrawer extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.groups),
                     title: Text(l10n.drawerOptionTestimonialsSurvivors),
-                    onTap: () =>
-                        navigatePage(context, location: RouterRoutes.testimonialsSurvivorsList()),
+                    onTap: () => navigatePage(
+                      context,
+                      location: RouterRoutes.testimonialsSurvivorsList(),
+                    ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.family_restroom),
                     title: Text(l10n.drawerOptionTestimonialsCaregivers),
-                    onTap: () =>
-                        navigatePage(context, location: RouterRoutes.testimonialsCaregiversList()),
+                    onTap: () => navigatePage(
+                      context,
+                      location: RouterRoutes.testimonialsCaregiversList(),
+                    ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.bookmarks),
                     title: Text(l10n.drawerOptionTestimonialsFavorites),
-                    onTap: () =>
-                        navigatePage(context, location: RouterRoutes.testimonialsFavoritesList()),
+                    onTap: () => navigatePage(
+                      context,
+                      location: RouterRoutes.testimonialsFavoritesList(),
+                    ),
                   ),
                   const Divider(),
                   ListTile(
                     leading: const Icon(Icons.library_books),
                     title: Text(l10n.drawerOptionGlossary),
-                    onTap: () => navigatePage(context, location: RouterRoutes.glossaryList()),
+                    onTap: () => navigatePage(
+                      context,
+                      location: RouterRoutes.glossaryList(),
+                    ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.quiz),
                     title: Text(l10n.drawerOptionCommonQuestions),
-                    onTap: () => navigatePage(context, location: RouterRoutes.faqList()),
+                    onTap: () =>
+                        navigatePage(context, location: RouterRoutes.faqList()),
                   ),
                   const Divider(),
                   ListTile(
-                    leading: const Icon(Icons.auto_stories),
-                    title: Text(l10n.drawerOptionOnboarding),
-                    onTap: () => navigatePage(context, location: RouterRoutes.onboarding()),
-                  ),
-                  ListTile(
                     leading: const Icon(Icons.link),
                     title: Text(l10n.drawerOptionUsefulLinks),
-                    onTap: () => navigatePage(context, location: RouterRoutes.linksList()),
+                    onTap: () => navigatePage(
+                      context,
+                      location: RouterRoutes.linksList(),
+                    ),
                   ),
                   const Divider(),
                   ListTile(
                     leading: const Icon(Icons.settings),
                     title: Text(l10n.drawerOptionSettings),
-                    onTap: () => navigatePage(context, location: RouterRoutes.settings()),
+                    onTap: () => navigatePage(
+                      context,
+                      location: RouterRoutes.settings(),
+                    ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.exit_to_app),
                     title: Text(l10n.drawerOptionLogout),
-                    onTap: () => context.read<AuthenticationBloc>().add(AuthenticationLogoutRequested()),
+                    onTap: () => context.read<AuthenticationBloc>().add(
+                      AuthenticationLogoutRequested(),
+                    ),
                   ),
                 ],
               ),
