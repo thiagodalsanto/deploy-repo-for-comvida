@@ -121,8 +121,13 @@ class _AppBuilderState extends State<AppBuilder> {
   void _trackAuthentication(AuthenticationState state) {
     final Future<void> operation;
     if (state is AuthenticationAuthenticated) {
+      // Eventos do PostHog só passam a ser capturados já autenticado.
+      PostHogAnalytics.setAuthenticated(true);
       operation = PostHogAnalytics.identifyUser(state.user);
     } else if (state is AuthenticationUnauthenticated) {
+      // Desliga a captura imediatamente: telas públicas (login, criação de
+      // conta, sessão expirada) não devem gerar eventos.
+      PostHogAnalytics.setAuthenticated(false);
       operation = PostHogAnalytics.resetUser();
     } else {
       return;

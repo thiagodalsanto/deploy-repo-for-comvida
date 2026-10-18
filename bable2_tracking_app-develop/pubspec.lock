@@ -507,10 +507,11 @@ packages:
   flutter_assistive_ui_components:
     dependency: "direct main"
     description:
-      path: "../flutter_assistive_ui_components"
-      relative: true
-    source: path
-    version: "1.0.0"
+      name: flutter_assistive_ui_components
+      sha256: "9f17df1a48c437d649f14461a7ba6376d9ec285612caa25c674adb46d52e9e3c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
   flutter_bloc:
     dependency: "direct main"
     description:

@@ -1,11 +1,11 @@
 {
-    "name": "b-Able2",
-    "short_name": "b-Able2",
+    "name": "ComVida",
+    "short_name": "ComVida",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "b-Able2 recovery and care tracking app.",
+    "description": "ComVida — acompanhamento de recuperação e cuidados pós-AVC.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
