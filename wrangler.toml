@@ -1,0 +1,15 @@
+name = "comvida-web"
+main = "deploy/worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+routes = [
+  { pattern = "thiagodalsanto.pt/adapted", zone_name = "thiagodalsanto.pt" },
+  { pattern = "thiagodalsanto.pt/adapted/*", zone_name = "thiagodalsanto.pt" },
+  { pattern = "thiagodalsanto.pt/standard", zone_name = "thiagodalsanto.pt" },
+  { pattern = "thiagodalsanto.pt/standard/*", zone_name = "thiagodalsanto.pt" },
+]
+
+[assets]
+directory = "./deploy_assets"
+binding = "ASSETS"
