@@ -15,9 +15,9 @@ class ProgressOverviewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          ProgressOverviewCubit(bable2Repository: context.read<Bable2Repository>())
-            ..fetchData(),
+      create: (context) => ProgressOverviewCubit(
+        bable2Repository: context.read<Bable2Repository>(),
+      )..fetchData(),
       child: const ProgressOverviewView(),
     );
   }
@@ -35,9 +35,14 @@ class ProgressOverviewView extends StatelessWidget {
         color: const Color(0xFF005C72),
         surfaceTintColor: Colors.white,
         value: progressOverview.achievedGoals,
-        title: l10n.progressCardAchievedGoalsTitle(progressOverview.achievedGoals),
-        subtitle: l10n.progressCardAchievedGoalsSubtitle(progressOverview.totalGoals),
-        onPressed: () => context.beamToNamed(RouterRoutes.goalsList()),
+        title: l10n.progressCardAchievedGoalsTitle(
+          progressOverview.achievedGoals,
+        ),
+        subtitle: l10n.progressCardAchievedGoalsSubtitle(
+          progressOverview.totalGoals,
+        ),
+        // Abre a lista de metas já filtrando pelas atingidas (concluídas).
+        onPressed: () => context.beamToNamed(RouterRoutes.goalsListAchieved()),
       );
     }
 
@@ -47,7 +52,8 @@ class ProgressOverviewView extends StatelessWidget {
         surfaceTintColor: Colors.white,
         value: progressOverview.activeGoals,
         title: l10n.progressCardActiveGoalsTitle(progressOverview.activeGoals),
-        onPressed: () => context.beamToNamed(RouterRoutes.goalsList()),
+        // Abre a lista de metas já filtrando pelas ativas (não concluídas).
+        onPressed: () => context.beamToNamed(RouterRoutes.goalsListActive()),
       );
     }
 
@@ -56,7 +62,9 @@ class ProgressOverviewView extends StatelessWidget {
         color: const Color(0xFF00999A),
         surfaceTintColor: Colors.white,
         value: progressOverview.totalReminders,
-        title: l10n.progressCardTotalRemindersTitle(progressOverview.totalReminders),
+        title: l10n.progressCardTotalRemindersTitle(
+          progressOverview.totalReminders,
+        ),
         onPressed: () => context.beamToNamed(RouterRoutes.remindersList()),
       );
     }
@@ -66,7 +74,9 @@ class ProgressOverviewView extends StatelessWidget {
         color: const Color(0xFFF6A500),
         surfaceTintColor: Colors.white,
         value: progressOverview.monthDiaryEntries,
-        title: l10n.progressCardDiaryEntriesTitle(progressOverview.monthDiaryEntries),
+        title: l10n.progressCardDiaryEntriesTitle(
+          progressOverview.monthDiaryEntries,
+        ),
         subtitle: l10n.progressCardDiaryEntriesSubtitle,
         onPressed: () => context.beamToNamed(RouterRoutes.diaryEntriesList()),
       );
@@ -123,7 +133,8 @@ class ProgressOverviewView extends StatelessWidget {
                     children: [
                       Text(l10n.errorUnknown),
                       AssistiveUIIconButton(
-                        onPressed: () => context.read<ProgressOverviewCubit>().fetchData(),
+                        onPressed: () =>
+                            context.read<ProgressOverviewCubit>().fetchData(),
                         icon: Icons.refresh,
                         iconColor: Theme.of(context).colorScheme.primary,
                         color: Colors.transparent,

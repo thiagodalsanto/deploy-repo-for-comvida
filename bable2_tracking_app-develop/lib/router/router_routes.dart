@@ -40,6 +40,12 @@ class RouterRoutes {
 
   // Goals
   static String goalsList() => '/$goalsBasePath';
+
+  /// Lista de metas aberta já filtrando pelas metas ativas (não concluídas).
+  static String goalsListActive() => '/$goalsBasePath?status=active';
+
+  /// Lista de metas aberta já filtrando pelas metas atingidas (concluídas).
+  static String goalsListAchieved() => '/$goalsBasePath?status=achieved';
   static String goalCreate() => '/$goalsBasePath/create';
   static String goalDetails(String id) => '/$goalsBasePath/$id';
   static String goalEdit(String id) => '/$goalsBasePath/$id/edit';

@@ -58,12 +58,7 @@ class SignUpStepPrivacy extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 16,
-        top: 32,
-        right: 16,
-        bottom: 16,
-      ),
+      padding: const EdgeInsets.only(left: 16, top: 32, right: 16, bottom: 16),
       child: SingleChildScrollView(
         child: SignUpStepForm(
           title: l10n.signUpStepPrivacyTitle,
@@ -79,13 +74,11 @@ class SignUpStepPrivacy extends StatelessWidget {
                       TextSpan(
                         text: l10n.privacyNote,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              decoration: TextDecoration.underline,
-                            ),
+                          decoration: TextDecoration.underline,
+                        ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            context.beamToNamed(
-                              RouterRoutes.privacyNote(),
-                            );
+                            context.beamToNamed(RouterRoutes.privacyNote());
                           },
                       ),
                       TextSpan(
@@ -99,12 +92,15 @@ class SignUpStepPrivacy extends StatelessWidget {
                   true,
                   errorText: l10n.privacyNoteAcceptError,
                 ),
-                initialValue:
-                    context.read<SignUpSurvivorFormCubit>().fields.privacy,
+                initialValue: context
+                    .read<SignUpSurvivorFormCubit>()
+                    .fields
+                    .privacy,
                 onSaved: (newValue) =>
                     context.read<SignUpSurvivorFormCubit>().fields.privacy =
                         newValue,
               ),
+              const SizedBox(height: 16),
               buildAcceptanceCheckbox(
                 name: 'marketing',
                 title: RichText(
@@ -115,13 +111,11 @@ class SignUpStepPrivacy extends StatelessWidget {
                       TextSpan(
                         text: l10n.privacyNote,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              decoration: TextDecoration.underline,
-                            ),
+                          decoration: TextDecoration.underline,
+                        ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
-                            context.beamToNamed(
-                              RouterRoutes.privacyNote(),
-                            );
+                            context.beamToNamed(RouterRoutes.privacyNote());
                           },
                       ),
                       TextSpan(
@@ -131,8 +125,10 @@ class SignUpStepPrivacy extends StatelessWidget {
                     ],
                   ),
                 ),
-                initialValue:
-                    context.read<SignUpSurvivorFormCubit>().fields.marketing,
+                initialValue: context
+                    .read<SignUpSurvivorFormCubit>()
+                    .fields
+                    .marketing,
                 onSaved: (newValue) =>
                     context.read<SignUpSurvivorFormCubit>().fields.marketing =
                         newValue,

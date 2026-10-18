@@ -19,8 +19,9 @@ class GoalsListBloc extends Bloc<GoalsListEvent, GoalsListState> {
     this.fetchLimit = 20,
     this.expandLimit = 5,
     this.useMockData = false,
+    this.initialOnlyAchieved,
   }) : _offset = 0,
-       filters = GoalsListFilterFields(),
+       filters = GoalsListFilterFields()..onlyAchieved = initialOnlyAchieved,
        super(GoalsListInitial()) {
     on<GoalsListFetchEvent>((event, emit) async {
       emit(GoalsListLoading());
@@ -49,6 +50,9 @@ class GoalsListBloc extends Bloc<GoalsListEvent, GoalsListState> {
   final int fetchLimit;
   final int expandLimit;
   final bool useMockData;
+
+  /// Filtro inicial (ex.: abrir já filtrando pelas metas ativas).
+  final bool? initialOnlyAchieved;
   final GoalsListFilterFields filters;
 
   int _offset;

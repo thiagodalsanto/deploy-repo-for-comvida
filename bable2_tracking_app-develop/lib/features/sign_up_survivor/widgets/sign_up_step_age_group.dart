@@ -38,27 +38,25 @@ class _SignUpStepAgeGroupState extends State<SignUpStepAgeGroup> {
     final l10n = context.l10n;
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 16,
-        top: 32,
-        right: 16,
-        bottom: 16,
-      ),
+      padding: const EdgeInsets.only(left: 16, top: 32, right: 16, bottom: 16),
       child: SingleChildScrollView(
         child: SignUpStepForm(
           title: l10n.signUpStepAgeGroupTitle,
           child: SelectableList<UserAgeGroup, UserAgeGroup?>(
             physics: const NeverScrollableScrollPhysics(),
             items: UserAgeGroup.values,
-            itemBuilder: (context, ageGroup, selected, onTap) => ListTile(
-              leading: AssistiveUIRadio<UserAgeGroup?>(
-                value: ageGroup,
-                groupValue: selectedAgeGroup,
-                onChanged: (_) => onTap?.call(),
+            itemBuilder: (context, ageGroup, selected, onTap) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                leading: AssistiveUIRadio<UserAgeGroup?>(
+                  value: ageGroup,
+                  groupValue: selectedAgeGroup,
+                  onChanged: (_) => onTap?.call(),
+                ),
+                title: SignUpAgeGroupText(ageGroup: ageGroup),
+                selected: selected,
+                onTap: onTap,
               ),
-              title: SignUpAgeGroupText(ageGroup: ageGroup),
-              selected: selected,
-              onTap: onTap,
             ),
             valueSelector: (ageGroup) => ageGroup,
             selectedValue: selectedAgeGroup,

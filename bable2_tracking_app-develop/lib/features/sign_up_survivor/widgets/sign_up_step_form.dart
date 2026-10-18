@@ -1,3 +1,4 @@
+import 'package:bable2_tracking_app/app/widgets/assistive_text_scale.dart';
 import 'package:bable2_tracking_app/features/sign_up_survivor/bloc/sign_up_survivor_page_bloc.dart';
 import 'package:bable2_tracking_app/features/sign_up_survivor/cubit/sign_up_survivor_validation_cubit.dart';
 import 'package:flutter/material.dart';
@@ -47,43 +48,47 @@ class _SignUpStepFormState extends State<SignUpStepForm> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<SignUpSurvivorValidationCubit,
-        SignUpSurvivorValidationState>(
+    return BlocListener<
+      SignUpSurvivorValidationCubit,
+      SignUpSurvivorValidationState
+    >(
       listener: (context, state) {
         if (state is SignUpSurvivorValidationRequested) {
           _onSubmit();
         }
 
         if (state is SignUpSurvivorValidationSuccess) {
-          context
-              .read<SignUpSurvivorPageBloc>()
-              .add(SignUpSurvivorPageNextEvent());
+          context.read<SignUpSurvivorPageBloc>().add(
+            SignUpSurvivorPageNextEvent(),
+          );
         }
       },
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            widget.title,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          if (widget.subtitle != null) ...[
-            const SizedBox(height: 16),
+      child: AssistiveTextScale(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
             Text(
-              widget.subtitle!,
-              style: Theme.of(context).textTheme.bodyLarge,
+              widget.title,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            if (widget.subtitle != null) ...[
+              const SizedBox(height: 16),
+              Text(
+                widget.subtitle!,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+            ],
+            const SizedBox(height: 32),
+            FormBuilder(
+              key: _formKey,
+              autovalidateMode: _autoValidate
+                  ? AutovalidateMode.always
+                  : AutovalidateMode.disabled,
+              child: widget.child,
             ),
           ],
-          const SizedBox(height: 32),
-          FormBuilder(
-            key: _formKey,
-            autovalidateMode: _autoValidate
-                ? AutovalidateMode.always
-                : AutovalidateMode.disabled,
-            child: widget.child,
-          ),
-        ],
+        ),
       ),
     );
   }

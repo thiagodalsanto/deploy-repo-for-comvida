@@ -21,30 +21,47 @@ class GoalsLocation extends BeamLocation<BeamState> {
 
   @override
   Widget builder(BuildContext context, Widget navigator) {
+    // ?status=active abre a lista já filtrando pelas metas ativas
+    // (não concluídas) e ?status=achieved pelas atingidas, ex.:
+    // cards "Metas ativas" / "Metas atingidas" do Progresso.
+    final status = state.uri.queryParameters['status'];
+
     return MultiBlocProvider(
       providers: [
         BlocProvider(
           create: (context) => GoalsListBloc(
             bable2Repository: context.read<Bable2Repository>(),
+            initialOnlyAchieved: status == 'active'
+                ? false
+                : status == 'achieved'
+                ? true
+                : null,
           )..add(GoalsListFetchEvent()),
         ),
         BlocProvider(
-          create: (context) => GoalsDetailsCubit(bable2Repository: context.read<Bable2Repository>()),
+          create: (context) => GoalsDetailsCubit(
+            bable2Repository: context.read<Bable2Repository>(),
+          ),
         ),
         BlocProvider(
-          create: (context) =>
-              GoalsMotivationsListBloc(bable2Repository: context.read<Bable2Repository>()),
+          create: (context) => GoalsMotivationsListBloc(
+            bable2Repository: context.read<Bable2Repository>(),
+          ),
         ),
         BlocProvider(
-          create: (context) =>
-              GoalsMotivationsDetailsCubit(bable2Repository: context.read<Bable2Repository>()),
+          create: (context) => GoalsMotivationsDetailsCubit(
+            bable2Repository: context.read<Bable2Repository>(),
+          ),
         ),
         BlocProvider(
-          create: (context) => GoalsStepsListBloc(bable2Repository: context.read<Bable2Repository>()),
+          create: (context) => GoalsStepsListBloc(
+            bable2Repository: context.read<Bable2Repository>(),
+          ),
         ),
         BlocProvider(
-          create: (context) =>
-              GoalsStepsDetailsCubit(bable2Repository: context.read<Bable2Repository>()),
+          create: (context) => GoalsStepsDetailsCubit(
+            bable2Repository: context.read<Bable2Repository>(),
+          ),
         ),
       ],
       child: navigator,
@@ -68,7 +85,10 @@ class GoalsLocation extends BeamLocation<BeamState> {
           BeamPage(
             key: ValueKey('goal-$goalId-motivations'),
             type: BeamPageType.cupertino,
-            child: GoalsDetailsTabPage(goalId: goalId, initialTab: GoalsDetailsTabs.motivations),
+            child: GoalsDetailsTabPage(
+              goalId: goalId,
+              initialTab: GoalsDetailsTabs.motivations,
+            ),
           ),
         );
 
@@ -88,7 +108,10 @@ class GoalsLocation extends BeamLocation<BeamState> {
             BeamPage(
               key: ValueKey('goal-$goalId-motivation-$motivationId-details'),
               type: BeamPageType.cupertino,
-              child: GoalsMotivationsDetailsPage(goalId: goalId, motivationId: motivationId),
+              child: GoalsMotivationsDetailsPage(
+                goalId: goalId,
+                motivationId: motivationId,
+              ),
             ),
           );
 
@@ -97,7 +120,10 @@ class GoalsLocation extends BeamLocation<BeamState> {
               BeamPage(
                 key: ValueKey('goal-$goalId-motivation-$motivationId-edit'),
                 type: BeamPageType.cupertino,
-                child: GoalsMotivationsCreateEditPage(goalId: goalId, motivationId: motivationId),
+                child: GoalsMotivationsCreateEditPage(
+                  goalId: goalId,
+                  motivationId: motivationId,
+                ),
               ),
             );
           }
@@ -107,7 +133,10 @@ class GoalsLocation extends BeamLocation<BeamState> {
           BeamPage(
             key: ValueKey('goal-$goalId-steps'),
             type: BeamPageType.cupertino,
-            child: GoalsDetailsTabPage(goalId: goalId, initialTab: GoalsDetailsTabs.steps),
+            child: GoalsDetailsTabPage(
+              goalId: goalId,
+              initialTab: GoalsDetailsTabs.steps,
+            ),
           ),
         );
 

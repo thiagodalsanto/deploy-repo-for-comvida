@@ -9,6 +9,7 @@ import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:device_calendar/device_calendar.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -18,10 +19,9 @@ part 'reminders_events_calendar_state.dart';
 // TODO Optimize this feature with cache, etc.
 class RemindersEventsCalendarBloc
     extends Bloc<RemindersEventsCalendarEvent, RemindersEventsCalendarState> {
-  RemindersEventsCalendarBloc({
-    required this.bable2Repository,
-  })  : deviceCalendar = DeviceCalendarPlugin(),
-        super(RemindersEventsCalendarInitial()) {
+  RemindersEventsCalendarBloc({required this.bable2Repository})
+    : deviceCalendar = DeviceCalendarPlugin(),
+      super(RemindersEventsCalendarInitial()) {
     on<RemindersEventsCalendarSyncEvent>(
       (event, emit) async => _syncCalendar(event.l10n, emit),
       transformer: droppable(),
@@ -36,7 +36,10 @@ class RemindersEventsCalendarBloc
 
   Future<bool> _checkPermissions() async {
     final hasPermissionsResult = await deviceCalendar.hasPermissions();
-    if (hasPermissionsResult.isSuccess == true && (hasPermissionsResult.data ?? false)) return true;
+    if (hasPermissionsResult.isSuccess == true &&
+        (hasPermissionsResult.data ?? false)) {
+      return true;
+    }
 
     final requestPermissionsResult = await deviceCalendar.requestPermissions();
     if (requestPermissionsResult.isSuccess == false) return false;
@@ -48,12 +51,16 @@ class RemindersEventsCalendarBloc
     final packageInfo = await PackageInfo.fromPlatform();
 
     final calendars = await deviceCalendar.retrieveCalendars();
-    if (calendars.isSuccess == false || calendars.data == null || calendars.data!.isEmpty) return null;
+    if (calendars.isSuccess == false ||
+        calendars.data == null ||
+        calendars.data!.isEmpty) {
+      return null;
+    }
 
     return calendars.data!.cast<Calendar?>().firstWhere(
-          (element) => element?.name == packageInfo.appName,
-          orElse: () => null,
-        );
+      (element) => element?.name == packageInfo.appName,
+      orElse: () => null,
+    );
   }
 
   Future<String?> _createAppCalendar() async {
@@ -133,19 +140,26 @@ class RemindersEventsCalendarBloc
     var addDays = 0;
     var weekday = today.weekday;
     while (true) {
-      if (weekday == DateTime.monday && weekdays.contains(ReminderWeekday.monday)) {
+      if (weekday == DateTime.monday &&
+          weekdays.contains(ReminderWeekday.monday)) {
         break;
-      } else if (weekday == DateTime.tuesday && weekdays.contains(ReminderWeekday.tuesday)) {
+      } else if (weekday == DateTime.tuesday &&
+          weekdays.contains(ReminderWeekday.tuesday)) {
         break;
-      } else if (weekday == DateTime.wednesday && weekdays.contains(ReminderWeekday.wednesday)) {
+      } else if (weekday == DateTime.wednesday &&
+          weekdays.contains(ReminderWeekday.wednesday)) {
         break;
-      } else if (weekday == DateTime.thursday && weekdays.contains(ReminderWeekday.thursday)) {
+      } else if (weekday == DateTime.thursday &&
+          weekdays.contains(ReminderWeekday.thursday)) {
         break;
-      } else if (weekday == DateTime.friday && weekdays.contains(ReminderWeekday.friday)) {
+      } else if (weekday == DateTime.friday &&
+          weekdays.contains(ReminderWeekday.friday)) {
         break;
-      } else if (weekday == DateTime.saturday && weekdays.contains(ReminderWeekday.saturday)) {
+      } else if (weekday == DateTime.saturday &&
+          weekdays.contains(ReminderWeekday.saturday)) {
         break;
-      } else if (weekday == DateTime.sunday && weekdays.contains(ReminderWeekday.sunday)) {
+      } else if (weekday == DateTime.sunday &&
+          weekdays.contains(ReminderWeekday.sunday)) {
         break;
       }
 
@@ -184,6 +198,13 @@ class RemindersEventsCalendarBloc
     AppLocalizations l10n,
     Emitter<RemindersEventsCalendarState> emit,
   ) async {
+    // A web não tem calendário nativo (o device_calendar não tem
+    // implementação para web): pula a sincronização — e o pedido de
+    // permissão — por completo, sem emitir erro.
+    if (kIsWeb) {
+      return;
+    }
+
     try {
       _partiallyFailedSync = false;
 
@@ -199,7 +220,8 @@ class RemindersEventsCalendarBloc
         return;
       }
 
-      final remindersEvents = await bable2Repository.reminders!.getRemindersEvents();
+      final remindersEvents = await bable2Repository.reminders!
+          .getRemindersEvents();
 
       final createRemindersEventsFutures = <Future<void>>[];
       for (final event in remindersEvents) {

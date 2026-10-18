@@ -1,4 +1,5 @@
 import 'package:bable2_auth_repository/bable2_auth_repository.dart';
+import 'package:bable2_tracking_app/app/widgets/assistive_text_scale.dart';
 import 'package:bable2_tracking_app/features/login/cubit/login_cubit.dart';
 import 'package:bable2_tracking_app/gen/assets.gen.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
@@ -14,7 +15,8 @@ class LoginFormPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => LoginCubit(authRepository: context.read<Bable2AuthRepository>()),
+      create: (context) =>
+          LoginCubit(authRepository: context.read<Bable2AuthRepository>()),
       child: const LoginFormView(),
     );
   }
@@ -74,7 +76,8 @@ class _LoginFormViewState extends State<LoginFormView> {
           initialValue: context.read<LoginCubit>().fields.email,
           textInputAction: TextInputAction.next,
           prefixIconData: Icons.email,
-          onSaved: (newValue) => context.read<LoginCubit>().fields.email = newValue,
+          onSaved: (newValue) =>
+              context.read<LoginCubit>().fields.email = newValue,
         ),
         const SizedBox(height: 16),
         // FormPasswordField(
@@ -99,7 +102,8 @@ class _LoginFormViewState extends State<LoginFormView> {
           initialValue: context.read<LoginCubit>().fields.password,
           textInputAction: TextInputAction.done,
           prefixIconData: Icons.password,
-          onSaved: (newValue) => context.read<LoginCubit>().fields.password = newValue,
+          onSaved: (newValue) =>
+              context.read<LoginCubit>().fields.password = newValue,
           onSubmitted: (_) => _onSubmit(),
         ),
         // TODO Password recovery
@@ -141,52 +145,59 @@ class _LoginFormViewState extends State<LoginFormView> {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
                 ..showSnackBar(
-                  SnackBar(content: Text(l10n.authSuccess), backgroundColor: Colors.green[300]),
+                  SnackBar(
+                    content: Text(l10n.authSuccess),
+                    backgroundColor: Colors.green[300],
+                  ),
                 );
             }
           },
           builder: (context, state) {
-            return LogoScaffold(
-              appLogo: Assets.images.logo.image(),
-              title: l10n.authLogin,
-              body: FormBuilder(
-                key: _formKey,
-                autovalidateMode: _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
-                child: state is LoginLoading || state is LoginSuccess
-                    ? const Center(child: CircularProgressIndicator())
-                    : formContent,
+            return AssistiveTextScale(
+              child: LogoScaffold(
+                appLogo: Assets.images.logo.image(),
+                title: l10n.authLogin,
+                body: FormBuilder(
+                  key: _formKey,
+                  autovalidateMode: _autoValidate
+                      ? AutovalidateMode.always
+                      : AutovalidateMode.disabled,
+                  child: state is LoginLoading || state is LoginSuccess
+                      ? const Center(child: CircularProgressIndicator())
+                      : formContent,
+                ),
+                bottomBarButtons: [
+                  AssistiveUITextButton(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    label: l10n.labelPrevious,
+                    icon: Icons.arrow_back_ios,
+                    size: Size(100, 40),
+                    fontColor: Theme.of(context).colorScheme.primary,
+                  ),
+                  AssistiveUIButton(
+                    onPressed: state is LoginLoading ? null : _onSubmit,
+                    label: l10n.labelNext,
+                    icon: Icons.arrow_forward_ios,
+                    size: Size(100, 40),
+                    fontColor: Theme.of(context).colorScheme.primary,
+                    color: Colors.white,
+                    elevation: 1,
+                    iconEnabled: true,
+                    swapIconLabel: true,
+                  ),
+                  // TextButton.icon(
+                  //   onPressed: () => Navigator.of(context).maybePop(),
+                  //   icon: const Icon(Icons.arrow_back_ios),
+                  //   label: Text(l10n.labelPrevious),
+                  // ),
+                  // ElevatedButtonIcon(
+                  //   onPressed: state is LoginLoading ? null : _onSubmit,
+                  //   label: Text(l10n.labelNext),
+                  //   icon: const Icon(Icons.arrow_forward_ios),
+                  //   swapIconLabel: true,
+                  // ),
+                ],
               ),
-              bottomBarButtons: [
-                AssistiveUITextButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  label: l10n.labelPrevious,
-                  icon: Icons.arrow_back_ios,
-                  size: Size(100, 40),
-                  fontColor: Theme.of(context).colorScheme.primary,
-                ),
-                AssistiveUIButton(
-                  onPressed: state is LoginLoading ? null : _onSubmit,
-                  label: l10n.labelNext,
-                  icon: Icons.arrow_forward_ios,
-                  size: Size(100, 40),
-                  fontColor: Theme.of(context).colorScheme.primary,
-                  color: Colors.white,
-                  elevation: 1,
-                  iconEnabled: true,
-                  swapIconLabel: true,
-                ),
-                // TextButton.icon(
-                //   onPressed: () => Navigator.of(context).maybePop(),
-                //   icon: const Icon(Icons.arrow_back_ios),
-                //   label: Text(l10n.labelPrevious),
-                // ),
-                // ElevatedButtonIcon(
-                //   onPressed: state is LoginLoading ? null : _onSubmit,
-                //   label: Text(l10n.labelNext),
-                //   icon: const Icon(Icons.arrow_forward_ios),
-                //   swapIconLabel: true,
-                // ),
-              ],
             );
           },
         ),

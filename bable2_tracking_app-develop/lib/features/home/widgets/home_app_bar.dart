@@ -14,9 +14,16 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final filterActionWidth = (MediaQuery.sizeOf(context).width * 0.5)
-        .clamp(160.0, 200.0)
+        .clamp(160.0, 240.0)
         .toDouble();
     final colorScheme = Theme.of(context).colorScheme;
+    // Mesma escala do texto do título "Menu" na AppBar: fica visível
+    // e cresce junto com o preset (o AssistiveUITextButton multiplica
+    // o fontSize pelo multiplicador ativo).
+    final menuFontSize =
+        Theme.of(context).appBarTheme.titleTextStyle?.fontSize ??
+        Theme.of(context).textTheme.titleLarge?.fontSize ??
+        20.0;
 
     void openDrawer() {
       Scaffold.of(context).openDrawer();
@@ -65,9 +72,9 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                   },
                   icon: Icons.filter_list,
                   label: l10n.listFilters.toUpperCase(),
-                  size: const Size(160, 48),
+                  size: const Size(200, 56),
                   fontColor: colorScheme.primary,
-                  fontSize: Theme.of(context).textTheme.labelLarge?.fontSize ?? 14,
+                  fontSize: menuFontSize,
                   showFeedback: false,
                 ),
               ),

@@ -45,15 +45,18 @@ class _SignUpStepGenderState extends State<SignUpStepGender> {
           child: SelectableList<UserGender, UserGender?>(
             physics: const NeverScrollableScrollPhysics(),
             items: UserGender.values,
-            itemBuilder: (context, gender, selected, onTap) => ListTile(
-              leading: AssistiveUIRadio<UserGender?>(
-                value: gender,
-                groupValue: selectedGender,
-                onChanged: (_) => onTap?.call(),
+            itemBuilder: (context, gender, selected, onTap) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                leading: AssistiveUIRadio<UserGender?>(
+                  value: gender,
+                  groupValue: selectedGender,
+                  onChanged: (_) => onTap?.call(),
+                ),
+                title: SignUpGenderText(gender: gender),
+                selected: selected,
+                onTap: onTap,
               ),
-              title: SignUpGenderText(gender: gender),
-              selected: selected,
-              onTap: onTap,
             ),
             valueSelector: (gender) => gender,
             selectedValue: selectedGender,

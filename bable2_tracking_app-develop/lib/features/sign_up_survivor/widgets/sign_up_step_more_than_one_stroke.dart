@@ -24,8 +24,10 @@ class _SignUpStepMoreThanOneStrokeState
   void initState() {
     super.initState();
 
-    final moreThanOneStroke =
-        context.read<SignUpSurvivorFormCubit>().fields.moreThanOneStroke;
+    final moreThanOneStroke = context
+        .read<SignUpSurvivorFormCubit>()
+        .fields
+        .moreThanOneStroke;
     if (moreThanOneStroke == null) {
       context.read<SignUpSurvivorPageActionCubit>().setActionSkip();
     }
@@ -40,47 +42,54 @@ class _SignUpStepMoreThanOneStrokeState
     final l10n = context.l10n;
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 16,
-        top: 32,
-        right: 16,
-        bottom: 16,
-      ),
+      padding: const EdgeInsets.only(left: 16, top: 32, right: 16, bottom: 16),
       child: SingleChildScrollView(
         child: SignUpStepForm(
           title: l10n.signUpStepMoreThanOneStrokeTitle,
-          child: SelectableList<SurvivorMoreThanOneStroke,
-              SurvivorMoreThanOneStroke?>(
-            physics: const NeverScrollableScrollPhysics(),
-            items: SurvivorMoreThanOneStroke.values,
-            itemBuilder: (context, moreThanOneStroke, selected, onTap) =>
-                ListTile(
-              leading: AssistiveUIRadio<SurvivorMoreThanOneStroke?>(
-                value: moreThanOneStroke,
-                groupValue: selectedMoreThanOneStroke,
-                onChanged: (_) => onTap?.call(),
+          child:
+              SelectableList<
+                SurvivorMoreThanOneStroke,
+                SurvivorMoreThanOneStroke?
+              >(
+                physics: const NeverScrollableScrollPhysics(),
+                items: SurvivorMoreThanOneStroke.values,
+                itemBuilder: (context, moreThanOneStroke, selected, onTap) =>
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        leading: AssistiveUIRadio<SurvivorMoreThanOneStroke?>(
+                          value: moreThanOneStroke,
+                          groupValue: selectedMoreThanOneStroke,
+                          onChanged: (_) => onTap?.call(),
+                        ),
+                        title: SignUpMoreThanOneStrokeText(
+                          moreThanOneStroke: moreThanOneStroke,
+                        ),
+                        selected: selected,
+                        onTap: onTap,
+                      ),
+                    ),
+                valueSelector: (moreThanOneStroke) => moreThanOneStroke,
+                selectedValue: selectedMoreThanOneStroke,
+                onItemSelected: (moreThanOneStroke) => setState(() {
+                  context.read<SignUpSurvivorPageActionCubit>().setActionNext();
+                  context
+                          .read<SignUpSurvivorFormCubit>()
+                          .fields
+                          .moreThanOneStroke =
+                      moreThanOneStroke;
+                  selectedMoreThanOneStroke = moreThanOneStroke;
+                }),
+                onItemDeselected: (_) => setState(() {
+                  context.read<SignUpSurvivorPageActionCubit>().setActionSkip();
+                  context
+                          .read<SignUpSurvivorFormCubit>()
+                          .fields
+                          .moreThanOneStroke =
+                      null;
+                  selectedMoreThanOneStroke = null;
+                }),
               ),
-              title: SignUpMoreThanOneStrokeText(
-                moreThanOneStroke: moreThanOneStroke,
-              ),
-              selected: selected,
-              onTap: onTap,
-            ),
-            valueSelector: (moreThanOneStroke) => moreThanOneStroke,
-            selectedValue: selectedMoreThanOneStroke,
-            onItemSelected: (moreThanOneStroke) => setState(() {
-              context.read<SignUpSurvivorPageActionCubit>().setActionNext();
-              context.read<SignUpSurvivorFormCubit>().fields.moreThanOneStroke =
-                  moreThanOneStroke;
-              selectedMoreThanOneStroke = moreThanOneStroke;
-            }),
-            onItemDeselected: (_) => setState(() {
-              context.read<SignUpSurvivorPageActionCubit>().setActionSkip();
-              context.read<SignUpSurvivorFormCubit>().fields.moreThanOneStroke =
-                  null;
-              selectedMoreThanOneStroke = null;
-            }),
-          ),
         ),
       ),
     );

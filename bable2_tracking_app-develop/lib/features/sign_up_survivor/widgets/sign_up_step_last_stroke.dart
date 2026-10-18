@@ -23,8 +23,10 @@ class _SignUpStepLastStrokeState extends State<SignUpStepLastStroke> {
   void initState() {
     super.initState();
 
-    final lastStroke =
-        context.read<SignUpSurvivorFormCubit>().fields.lastStroke;
+    final lastStroke = context
+        .read<SignUpSurvivorFormCubit>()
+        .fields
+        .lastStroke;
     if (lastStroke == null) {
       context.read<SignUpSurvivorPageActionCubit>().setActionSkip();
     }
@@ -39,27 +41,25 @@ class _SignUpStepLastStrokeState extends State<SignUpStepLastStroke> {
     final l10n = context.l10n;
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 16,
-        top: 32,
-        right: 16,
-        bottom: 16,
-      ),
+      padding: const EdgeInsets.only(left: 16, top: 32, right: 16, bottom: 16),
       child: SingleChildScrollView(
         child: SignUpStepForm(
           title: l10n.signUpStepLastStrokeTitle,
           child: SelectableList<SurvivorLastStroke, SurvivorLastStroke?>(
             physics: const NeverScrollableScrollPhysics(),
             items: SurvivorLastStroke.values,
-            itemBuilder: (context, lastStroke, selected, onTap) => ListTile(
-              leading: AssistiveUIRadio<SurvivorLastStroke?>(
-                value: lastStroke,
-                groupValue: selectedLastStroke,
-                onChanged: (_) => onTap?.call(),
+            itemBuilder: (context, lastStroke, selected, onTap) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                leading: AssistiveUIRadio<SurvivorLastStroke?>(
+                  value: lastStroke,
+                  groupValue: selectedLastStroke,
+                  onChanged: (_) => onTap?.call(),
+                ),
+                title: SignUpLastStrokeText(lastStroke: lastStroke),
+                selected: selected,
+                onTap: onTap,
               ),
-              title: SignUpLastStrokeText(lastStroke: lastStroke),
-              selected: selected,
-              onTap: onTap,
             ),
             valueSelector: (lastStroke) => lastStroke,
             selectedValue: selectedLastStroke,

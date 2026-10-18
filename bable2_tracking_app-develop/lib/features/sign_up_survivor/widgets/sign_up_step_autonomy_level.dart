@@ -23,8 +23,10 @@ class _SignUpStepAutonomyLevelState extends State<SignUpStepAutonomyLevel> {
   void initState() {
     super.initState();
 
-    final autonomyLevel =
-        context.read<SignUpSurvivorFormCubit>().fields.autonomyLevel;
+    final autonomyLevel = context
+        .read<SignUpSurvivorFormCubit>()
+        .fields
+        .autonomyLevel;
     if (autonomyLevel == null) {
       context.read<SignUpSurvivorPageActionCubit>().setActionSkip();
     }
@@ -39,32 +41,28 @@ class _SignUpStepAutonomyLevelState extends State<SignUpStepAutonomyLevel> {
     final l10n = context.l10n;
 
     return Padding(
-      padding: const EdgeInsets.only(
-        left: 16,
-        top: 32,
-        right: 16,
-        bottom: 16,
-      ),
+      padding: const EdgeInsets.only(left: 16, top: 32, right: 16, bottom: 16),
       child: SingleChildScrollView(
         child: SignUpStepForm(
           title: l10n.signUpStepAutonomyLevelTitle,
           child: SelectableList<SurvivorAutonomyLevel, SurvivorAutonomyLevel?>(
             physics: const NeverScrollableScrollPhysics(),
             items: SurvivorAutonomyLevel.values,
-            itemBuilder: (context, autonomyLevel, selected, onTap) => ListTile(
-              leading: AssistiveUIRadio<SurvivorAutonomyLevel?>(
-                value: autonomyLevel,
-                groupValue: selectedAutonomyLevel,
-                onChanged: (_) => onTap?.call(),
+            itemBuilder: (context, autonomyLevel, selected, onTap) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                leading: AssistiveUIRadio<SurvivorAutonomyLevel?>(
+                  value: autonomyLevel,
+                  groupValue: selectedAutonomyLevel,
+                  onChanged: (_) => onTap?.call(),
+                ),
+                title: SignUpAutonomyLevelText(autonomyLevel: autonomyLevel),
+                subtitle: SignUpAutonomyLevelDescriptionText(
+                  autonomyLevel: autonomyLevel,
+                ),
+                selected: selected,
+                onTap: onTap,
               ),
-              title: SignUpAutonomyLevelText(
-                autonomyLevel: autonomyLevel,
-              ),
-              subtitle: SignUpAutonomyLevelDescriptionText(
-                autonomyLevel: autonomyLevel,
-              ),
-              selected: selected,
-              onTap: onTap,
             ),
             valueSelector: (autonomyLevel) => autonomyLevel,
             selectedValue: selectedAutonomyLevel,

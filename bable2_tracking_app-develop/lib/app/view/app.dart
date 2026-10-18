@@ -19,15 +19,8 @@ class App extends StatelessWidget {
     initialPath: RouterRoutes.login(),
     locationBuilder: RouterLocations.builder.call,
     guards: [
-      BeamGuard(
-        pathPatterns: ['/${RouterRoutes.loginBasePath}*'],
-        guardNonMatching: true,
-        check: (context, location) {
-          if (!context.mounted) return true;
-          return context.read<PreferencesRepository>().onboardingCompleted;
-        },
-        beamToNamed: (origin, target) => RouterRoutes.login(),
-      ),
+      // O onboarding é acesso opcional (pelo drawer) e não pode condicionar
+      // a navegação: não exige `onboardingCompleted` para entrar na home.
       BeamGuard(
         pathPatterns: [
           '/${RouterRoutes.onboardingBasePath}*',
@@ -37,7 +30,8 @@ class App extends StatelessWidget {
         guardNonMatching: true,
         check: (context, location) {
           if (!context.mounted) return true;
-          return context.read<AuthenticationBloc>().state.status == AuthStatus.authenticated;
+          return context.read<AuthenticationBloc>().state.status ==
+              AuthStatus.authenticated;
         },
         beamToNamed: (origin, target) => RouterRoutes.login(),
       ),
@@ -59,7 +53,9 @@ class App extends StatelessWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       routerDelegate: _routerDelegate,
       routeInformationParser: BeamerParser(),
-      backButtonDispatcher: BeamerBackButtonDispatcher(delegate: _routerDelegate),
+      backButtonDispatcher: BeamerBackButtonDispatcher(
+        delegate: _routerDelegate,
+      ),
       builder: (context, child) => AppBuilder(
         routerDelegate: _routerDelegate,
         environmentRepository: environmentRepository,
