@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bable2_tracking_app/repositories/environment_repository.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -26,8 +27,12 @@ Future<File> testimonialMediaFile(BuildContext context, String filename) {
   download =
       () async {
         final temporaryDirectory = await getTemporaryDirectory();
-        final safeFilename = Uri.encodeComponent(filename.replaceAll(RegExp(r'[/\\]'), '_'));
-        final file = File('${temporaryDirectory.path}/testimonial_${url.hashCode}_$safeFilename');
+        final safeFilename = Uri.encodeComponent(
+          filename.replaceAll(RegExp(r'[/\\]'), '_'),
+        );
+        final file = File(
+          '${temporaryDirectory.path}/testimonial_${url.hashCode}_$safeFilename',
+        );
 
         if (await file.exists() && await file.length() > 0) return file;
 
@@ -58,6 +63,17 @@ class TestimonialMediaImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) {
+      return Image.network(
+        testimonialMediaUrl(context, filename),
+        width: double.infinity,
+        height: height,
+        fit: fit,
+        errorBuilder: (context, error, stackTrace) =>
+            const Center(child: Icon(Icons.image_not_supported)),
+      );
+    }
+
     return FutureBuilder<File>(
       future: testimonialMediaFile(context, filename),
       builder: (context, snapshot) {

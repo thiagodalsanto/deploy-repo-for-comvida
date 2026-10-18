@@ -11,6 +11,7 @@ import 'package:bable2_tracking_app/utils/utils.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:chewie/chewie.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,13 +27,14 @@ class TestimonialsDetailsPage extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) =>
-              TestimonialsDetailsCubit(bable2Repository: context.read<Bable2Repository>())
-                ..fetchData(testimonialId),
+          create: (context) => TestimonialsDetailsCubit(
+            bable2Repository: context.read<Bable2Repository>(),
+          )..fetchData(testimonialId),
         ),
         BlocProvider(
-          create: (context) =>
-              TestimonialsActionsCubit(bable2Repository: context.read<Bable2Repository>()),
+          create: (context) => TestimonialsActionsCubit(
+            bable2Repository: context.read<Bable2Repository>(),
+          ),
         ),
       ],
       child: const TestimonialsDetailsView(),
@@ -44,7 +46,8 @@ class TestimonialsDetailsView extends StatefulWidget {
   const TestimonialsDetailsView({super.key});
 
   @override
-  State<TestimonialsDetailsView> createState() => _TestimonialsDetailsViewState();
+  State<TestimonialsDetailsView> createState() =>
+      _TestimonialsDetailsViewState();
 }
 
 class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
@@ -67,10 +70,15 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
     _videoAttempted = true;
 
     try {
-      final mediaFile = await testimonialMediaFile(context, filename);
-      if (!mounted) return;
-
-      _videoPlayerController = VideoPlayerController.file(mediaFile);
+      if (kIsWeb) {
+        _videoPlayerController = VideoPlayerController.networkUrl(
+          Uri.parse(testimonialMediaUrl(context, filename)),
+        );
+      } else {
+        final mediaFile = await testimonialMediaFile(context, filename);
+        if (!mounted) return;
+        _videoPlayerController = VideoPlayerController.file(mediaFile);
+      }
       await _videoPlayerController!.initialize();
       if (!mounted) {
         await _videoPlayerController!.dispose();
@@ -78,7 +86,9 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
         return;
       }
 
-      _chewieController = ChewieController(videoPlayerController: _videoPlayerController!);
+      _chewieController = ChewieController(
+        videoPlayerController: _videoPlayerController!,
+      );
 
       setState(() {});
     } catch (e) {
@@ -103,11 +113,16 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
     if (_audioPlayer != null) return;
 
     try {
-      final mediaFile = await testimonialMediaFile(context, filename);
-      if (!mounted) return;
-
       _audioPlayer = AudioPlayer();
-      await _audioPlayer?.setSourceDeviceFile(mediaFile.path);
+      if (kIsWeb) {
+        await _audioPlayer?.setSourceUrl(
+          testimonialMediaUrl(context, filename),
+        );
+      } else {
+        final mediaFile = await testimonialMediaFile(context, filename);
+        if (!mounted) return;
+        await _audioPlayer?.setSourceDeviceFile(mediaFile.path);
+      }
 
       if (!mounted) {
         await _audioPlayer?.dispose();
@@ -174,7 +189,10 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
           actions: [
             BlocBuilder<TestimonialsDetailsCubit, TestimonialsDetailsState>(
               builder: (context, detailsState) =>
-                  BlocBuilder<TestimonialsActionsCubit, TestimonialsActionsState>(
+                  BlocBuilder<
+                    TestimonialsActionsCubit,
+                    TestimonialsActionsState
+                  >(
                     builder: (context, actionState) {
                       if (detailsState is! TestimonialsDetailsLoaded) {
                         return const SizedBox.shrink();
@@ -193,8 +211,9 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
                       if (isFavorite) {
                         return AssistiveUIIconButton(
                           icon: Icons.star,
-                          onPressed: () =>
-                              context.read<TestimonialsActionsCubit>().unfavorite(testimonial.id),
+                          onPressed: () => context
+                              .read<TestimonialsActionsCubit>()
+                              .unfavorite(testimonial.id),
                           iconColor: Colors.yellow.shade600,
                           color: Colors.transparent,
                           size: const Size(48, 48),
@@ -203,8 +222,9 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
                       } else {
                         return AssistiveUIIconButton(
                           icon: Icons.star_border,
-                          onPressed: () =>
-                              context.read<TestimonialsActionsCubit>().favorite(testimonial.id),
+                          onPressed: () => context
+                              .read<TestimonialsActionsCubit>()
+                              .favorite(testimonial.id),
                           iconColor: Theme.of(context).colorScheme.onSurface,
                           color: Colors.transparent,
                           size: const Size(48, 48),
@@ -253,17 +273,26 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
                     HeaderText(title: l10n.testimonialsTitle),
                     Expanded(
                       child: SingleChildScrollView(
-                        padding: const EdgeInsets.only(bottom: 88, left: 16, right: 16),
+                        padding: const EdgeInsets.only(
+                          bottom: 88,
+                          left: 16,
+                          right: 16,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             if (_chewieController != null &&
-                                _chewieController!.videoPlayerController.value.isInitialized)
+                                _chewieController!
+                                    .videoPlayerController
+                                    .value
+                                    .isInitialized)
                               Material(
                                 elevation: 1,
                                 child: AspectRatio(
-                                  aspectRatio:
-                                      _chewieController!.videoPlayerController.value.aspectRatio,
+                                  aspectRatio: _chewieController!
+                                      .videoPlayerController
+                                      .value
+                                      .aspectRatio,
                                   child: Chewie(controller: _chewieController!),
                                 ),
                               )
@@ -293,8 +322,11 @@ class _TestimonialsDetailsViewState extends State<TestimonialsDetailsView> {
                             const SizedBox(height: 8),
                             MarkdownPreview(
                               data: testimonial.testimonial,
-                              apiEndpoint: context.read<EnvironmentRepository>().apiEndpoint,
-                              onTapLink: (text, href, title) => openMarkdownLink(context, href),
+                              apiEndpoint: context
+                                  .read<EnvironmentRepository>()
+                                  .apiEndpoint,
+                              onTapLink: (text, href, title) =>
+                                  openMarkdownLink(context, href),
                             ),
                           ],
                         ),

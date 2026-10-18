@@ -1,10 +1,9 @@
-import 'dart:io';
-
 import 'package:bable2_tracking_app/features/settings/widgets/widgets.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
 import 'package:bable2_tracking_app/router/router.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:open_settings_plus/open_settings_plus.dart';
@@ -17,9 +16,9 @@ class SettingsPage extends StatelessWidget {
     final l10n = context.l10n;
 
     void openAccessibilitySettings() {
-      if (Platform.isAndroid) {
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
         const OpenSettingsPlusAndroid().accessibility();
-      } else if (Platform.isIOS) {
+      } else if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
         const OpenSettingsPlusIOS().accessibility();
       } else {
         ScaffoldMessenger.of(context)
@@ -59,9 +58,7 @@ class SettingsPage extends StatelessWidget {
         body: SafeArea(
           child: Column(
             children: [
-              HeaderText(
-                title: l10n.settingsTitle,
-              ),
+              HeaderText(title: l10n.settingsTitle),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.only(

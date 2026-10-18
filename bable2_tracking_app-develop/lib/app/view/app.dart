@@ -20,13 +20,13 @@ class App extends StatelessWidget {
     locationBuilder: RouterLocations.builder.call,
     guards: [
       BeamGuard(
-        pathPatterns: ['/${RouterRoutes.onboardingBasePath}*'],
+        pathPatterns: ['/${RouterRoutes.loginBasePath}*'],
         guardNonMatching: true,
         check: (context, location) {
           if (!context.mounted) return true;
           return context.read<PreferencesRepository>().onboardingCompleted;
         },
-        beamToNamed: (origin, target) => RouterRoutes.onboarding(),
+        beamToNamed: (origin, target) => RouterRoutes.login(),
       ),
       BeamGuard(
         pathPatterns: [

@@ -1,3 +1,5 @@
 Pictures/
 bAble App.code-workspace
 pub-cache/
+.agents/
+.freebuff/

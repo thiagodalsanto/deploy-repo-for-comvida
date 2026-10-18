@@ -1,6 +1,5 @@
-import 'dart:io';
-
 import 'package:bable2_tracking_app/l10n/l10n.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:open_settings_plus/open_settings_plus.dart';
 
@@ -12,9 +11,9 @@ class OnboardingAccessibilitySettingsStepView extends StatelessWidget {
     final l10n = context.l10n;
 
     void openAccessibilitySettings() {
-      if (Platform.isAndroid) {
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
         const OpenSettingsPlusAndroid().accessibility();
-      } else if (Platform.isIOS) {
+      } else if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
         const OpenSettingsPlusIOS().accessibility();
       } else {
         ScaffoldMessenger.of(context)
@@ -51,9 +50,9 @@ class OnboardingAccessibilitySettingsStepView extends StatelessWidget {
             Text(
               l10n.onboardingAccessibilityHint,
               textAlign: TextAlign.center,
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface),
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
             const SizedBox(height: 16),
             ElevatedButton.icon(

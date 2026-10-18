@@ -33,6 +33,62 @@ $ flutter run --flavor production -t lib/main_production.dart
 
 _\*Bable2 Tracking App works on iOS, Android, Web, and Windows._
 
+### Running in a browser
+
+To run the production app in Chrome:
+
+```sh
+flutter run -d chrome -t lib/main_production.dart
+```
+
+To create the static web build:
+
+```sh
+flutter build web --release -t lib/main_production.dart
+```
+
+The output is in `build/web`. On desktop browsers, the app is centered in a
+phone-sized frame. On narrow/mobile browsers it uses the full viewport. The API
+server must allow the web app's origin through CORS for browser requests to work.
+
+To test from a phone on the same network, start the web server on all interfaces:
+
+```sh
+flutter run -d web-server --web-hostname 0.0.0.0 -t lib/main_production.dart
+```
+
+Then open the shown address using the development computer's local IP address
+and port on the phone.
+
+#### Windows PowerShell
+
+On Windows accounts or project paths containing spaces, Flutter's native asset
+hooks may fail if the SDK, project, or pub cache is accessed through its full
+`C:\Users\...` path. Use the mapped drives and pub cache below for both dependency
+resolution and Web commands:
+
+```powershell
+subst T: /D
+subst F: /D
+subst T: "C:\Users\Thiago DS\Pictures\Tese\bAble App"
+subst F: "C:\Users\Thiago DS\develop\flutter"
+
+Set-Location "T:\bable2_tracking_app-develop"
+$env:PUB_CACHE = "T:\pub-cache"
+& "F:\bin\flutter.bat" pub get
+& "F:\bin\flutter.bat" run -d chrome -t lib\main_production.dart
+```
+
+To create the production Web build instead, run:
+
+```powershell
+& "F:\bin\flutter.bat" build web --release -t lib\main_production.dart
+```
+
+After switching branches, run `pub get` again with `PUB_CACHE` set as above so
+`.dart_tool\package_config.json` points to `T:\pub-cache` rather than a cache
+under the Windows user directory.
+
 ---
 
 ## Running Tests 🧪
