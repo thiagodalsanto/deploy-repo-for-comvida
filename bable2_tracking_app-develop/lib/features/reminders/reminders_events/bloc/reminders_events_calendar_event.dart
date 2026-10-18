@@ -10,9 +10,7 @@ abstract class RemindersEventsCalendarEvent extends Equatable {
 
 @immutable
 class RemindersEventsCalendarSyncEvent extends RemindersEventsCalendarEvent {
-  const RemindersEventsCalendarSyncEvent({
-    required this.l10n,
-  });
+  const RemindersEventsCalendarSyncEvent({required this.l10n});
 
   final AppLocalizations l10n;
 
