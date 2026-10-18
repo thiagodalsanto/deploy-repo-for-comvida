@@ -1,0 +1,19 @@
+name: bable2_data_repository
+description: A repository that handles bAble2 data related requests.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: 3.10.0
+
+dependencies:
+  bable2_data_api:
+      path: ../bable2_data_api
+  cross_file: ^0.3.3+8
+  dio: ^5.4.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  very_good_analysis: ^5.1.0

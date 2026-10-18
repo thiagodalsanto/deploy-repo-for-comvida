@@ -1,0 +1,79 @@
+import 'package:bable2_tracking_app/features/goals/goals_steps_details/goals_steps_details.dart';
+import 'package:bable2_tracking_app/l10n/l10n.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
+
+class GoalsStepsCreateDiaryEntryDialog extends StatefulWidget {
+  const GoalsStepsCreateDiaryEntryDialog({required this.stepId, super.key});
+
+  final String stepId;
+
+  @override
+  State<GoalsStepsCreateDiaryEntryDialog> createState() => _GoalsStepsCreateDiaryEntryDialogState();
+}
+
+class _GoalsStepsCreateDiaryEntryDialogState extends State<GoalsStepsCreateDiaryEntryDialog> {
+  late bool _autoValidate;
+  final _formKey = GlobalKey<FormBuilderState>();
+
+  String? _entryNotesField;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _autoValidate = false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    void onSubmit() {
+      if (!(_formKey.currentState?.saveAndValidate() ?? false)) {
+        setState(() {
+          _autoValidate = true;
+        });
+        return;
+      }
+
+      context.read<GoalsStepsActionsCubit>().createDiaryEntry(widget.stepId, _entryNotesField!);
+
+      Navigator.of(context).maybePop();
+    }
+
+    void onCancel() {
+      Navigator.of(context).maybePop();
+    }
+
+    return AlertDialog(
+      title: Text(l10n.goalsStepCreateDiaryEntry),
+      content: FormBuilder(
+        key: _formKey,
+        autovalidateMode: _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FormBuilderTextField(
+              name: 'notes',
+              decoration: InputDecoration(labelText: l10n.goalsFieldNotesLabel),
+              validator: FormBuilderValidators.required(),
+              minLines: 3,
+              maxLines: null,
+              keyboardType: TextInputType.multiline,
+              autofocus: true,
+              onSaved: (newValue) => _entryNotesField = newValue,
+              onSubmitted: (_) => onSubmit(),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: onCancel, child: Text(l10n.labelCancel)),
+        TextButton(onPressed: onSubmit, child: Text(l10n.labelCreate)),
+      ],
+    );
+  }
+}

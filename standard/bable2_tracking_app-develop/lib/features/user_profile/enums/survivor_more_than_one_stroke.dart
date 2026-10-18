@@ -1,0 +1,4 @@
+enum SurvivorMoreThanOneStroke {
+  yes,
+  no,
+}

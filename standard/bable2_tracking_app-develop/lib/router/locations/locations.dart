@@ -1,0 +1,15 @@
+export 'about_location.dart';
+export 'caregiver_home_location.dart';
+export 'diary_location.dart';
+export 'faq_location.dart';
+export 'glossary_location.dart';
+export 'goals_location.dart';
+export 'links_location.dart';
+export 'login_location.dart';
+export 'onboarding_location.dart';
+export 'privacy_location.dart';
+export 'progress_location.dart';
+export 'reminders_location.dart';
+export 'settings_location.dart';
+export 'testimonials_location.dart';
+export 'user_profile_location.dart';

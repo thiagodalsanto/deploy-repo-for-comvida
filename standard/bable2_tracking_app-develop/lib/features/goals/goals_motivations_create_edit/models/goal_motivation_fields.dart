@@ -1,0 +1,3 @@
+class GoalMotivationFields {
+  String? description;
+}
