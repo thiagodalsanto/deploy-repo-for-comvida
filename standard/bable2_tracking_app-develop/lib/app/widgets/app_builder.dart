@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:bable2_tracking_app/app/analytics/posthog_analytics.dart';
 import 'package:bable2_tracking_app/app/analytics/posthog_interaction_tracker.dart';
+import 'package:bable2_tracking_app/app/widgets/web_mobile_frame.dart';
 import 'package:bable2_auth_api/bable2_auth_api.dart';
 import 'package:bable2_auth_repository/bable2_auth_repository.dart';
 import 'package:bable2_data_repository/bable2_data_repository.dart';
@@ -270,7 +271,11 @@ class _AppBuilderState extends State<AppBuilder> {
             ),
           ],
           child: bootedUp == true
-              ? PostHogInteractionTracker(child: widget.child ?? Container())
+              ? WebMobileFrame(
+                  child: PostHogInteractionTracker(
+                    child: widget.child ?? Container(),
+                  ),
+                )
               : const Scaffold(
                   body: SafeArea(
                     child: Center(child: CircularProgressIndicator()),
