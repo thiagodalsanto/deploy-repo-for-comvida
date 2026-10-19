@@ -3,12 +3,12 @@ main = "deploy/worker.js"
 compatibility_date = "2026-10-01"
 workers_dev = true
 
-# Rotas do domínio (thiagodalsanto.pt/adapted e /standard) NÃO ficam aqui:
-# se a zona ainda não estiver ativa na Cloudflare, o deploy falha.
-# Depois que os nameservers migrarem, adicione-as pelo dashboard
-# (Workers & Pages → comvida-web → Settings → Domains & Routes → Add route):
-#   thiagodalsanto.pt/adapted*
-#   thiagodalsanto.pt/standard*
+# Zona thiagodalsanto.pt ativa na Cloudflare (nameservers: oswald/raphaela.ns.cloudflare.com).
+# Rotas tomam precedência sobre o DNS de origem no hostname proxied.
+routes = [
+  { pattern = "thiagodalsanto.pt/adapted*", zone_name = "thiagodalsanto.pt" },
+  { pattern = "thiagodalsanto.pt/standard*", zone_name = "thiagodalsanto.pt" },
+]
 
 [assets]
 directory = "./deploy_assets"
