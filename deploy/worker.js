@@ -7,6 +7,16 @@
 // da respectiva subpasta para o roteador (Beamer) assumir a rota.
 export default {
   async fetch(request, env) {
+    // Canonicalização: www.thiagodalsanto.pt -> thiagodalsanto.pt,
+    // preservando caminho e query (landing, /adapted/, /standard/).
+    const requestUrl = new URL(request.url);
+    const isWww = requestUrl.hostname === 'www.thiagodalsanto.pt';
+    if (isWww) {
+      const redirectUrl = new URL(request.url);
+      redirectUrl.hostname = 'thiagodalsanto.pt';
+      return Response.redirect(redirectUrl.toString(), 308);
+    }
+
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 404) return asset;
 

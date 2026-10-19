@@ -8,6 +8,9 @@ workers_dev = true
 routes = [
   { pattern = "thiagodalsanto.pt", zone_name = "thiagodalsanto.pt" },
   { pattern = "thiagodalsanto.pt/*", zone_name = "thiagodalsanto.pt" },
+  # www cai no Worker e é redirecionado (308) para o domínio pelado.
+  { pattern = "www.thiagodalsanto.pt", zone_name = "thiagodalsanto.pt" },
+  { pattern = "www.thiagodalsanto.pt/*", zone_name = "thiagodalsanto.pt" },
 ]
 
 [assets]
