@@ -50,6 +50,8 @@ jobs:
           mkdir -p deploy_assets/adapted deploy_assets/standard
           cp -r adapted/bable2_tracking_app-develop/build/web/* deploy_assets/adapted/
           cp -r standard/bable2_tracking_app-develop/build/web/* deploy_assets/standard/
+          # Landing page na raiz do domínio (thiagodalsanto.pt/)
+          cp deploy/landing/index.html deploy_assets/index.html
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3

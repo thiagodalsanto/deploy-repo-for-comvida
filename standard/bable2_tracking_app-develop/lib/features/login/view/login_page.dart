@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:bable2_data_api/bable2_data_api.dart';
+import 'package:bable2_tracking_app/app/widgets/assistive_text_scale.dart';
 import 'package:bable2_tracking_app/features/authentication/bloc/authentication_bloc.dart';
 import 'package:bable2_tracking_app/features/reminders/reminders_events/reminders_events.dart';
 import 'package:bable2_tracking_app/gen/assets.gen.dart';
@@ -9,6 +10,7 @@ import 'package:bable2_tracking_app/router/router_routes.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatelessWidget {
@@ -71,22 +73,33 @@ class LoginView extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
 
-          return Column(
-            children: [
-              ForwardButton(
-                onPressed: () => context.beamToNamed(RouterRoutes.loginSignUp()),
-                text: l10n.authSignUp,
-                backgroundColor: const Color(0xFF005C72),
-                foregroundColor: Colors.white,
-              ),
-              const SizedBox(height: 16),
-              ForwardButton(
-                onPressed: () => context.beamToNamed(RouterRoutes.loginForm()),
-                text: l10n.authLogin,
-                backgroundColor: const Color(0xFF51AD32),
-                foregroundColor: Colors.white,
-              ),
-            ],
+          return AssistiveTextScale(
+            child: Column(
+              children: [
+                AssistiveUIBigButton(
+                  onPressed: () => context.beamToNamed(RouterRoutes.loginSignUp()),
+                  label: l10n.authSignUp,
+                  icon: Icons.arrow_forward_ios,
+                  fontColor: Colors.white,
+                  color: const Color(0xFF005C72),
+                  elevation: 1,
+                  iconEnabled: true,
+                  swapIconLabel: true,
+                  touchPadding: 8,
+                ),
+                AssistiveUIBigButton(
+                  onPressed: () => context.beamToNamed(RouterRoutes.loginForm()),
+                  label: l10n.authLogin,
+                  icon: Icons.arrow_forward_ios,
+                  fontColor: Colors.white,
+                  color: const Color(0xFF51AD32),
+                  elevation: 1,
+                  iconEnabled: true,
+                  swapIconLabel: true,
+                  touchPadding: 8,
+                ),
+              ],
+            ),
           );
         },
       ),

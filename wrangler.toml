@@ -6,8 +6,8 @@ workers_dev = true
 # Zona thiagodalsanto.pt ativa na Cloudflare (nameservers: oswald/raphaela.ns.cloudflare.com).
 # Rotas tomam precedência sobre o DNS de origem no hostname proxied.
 routes = [
-  { pattern = "thiagodalsanto.pt/adapted*", zone_name = "thiagodalsanto.pt" },
-  { pattern = "thiagodalsanto.pt/standard*", zone_name = "thiagodalsanto.pt" },
+  { pattern = "thiagodalsanto.pt", zone_name = "thiagodalsanto.pt" },
+  { pattern = "thiagodalsanto.pt/*", zone_name = "thiagodalsanto.pt" },
 ]
 
 [assets]

@@ -6,6 +6,7 @@ import 'package:bable2_tracking_app/app/analytics/posthog_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_assistive_ui_components/flutter_assistive_ui_components.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:timeago_flutter/timeago_flutter.dart';
 
@@ -105,7 +106,12 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
       // Setup timeago library locales
       setLocaleMessages('pt', PtBrMessages());
 
-      runApp(await builder());
+      runApp(
+        ChangeNotifierProvider(
+          create: (context) => UserComponentProvider(),
+          child: await builder(),
+        ),
+      );
     },
     (error, stackTrace) {
       log(error.toString(), stackTrace: stackTrace);
