@@ -6,6 +6,7 @@ import 'package:bable2_tracking_app/repositories/repositories.dart';
 import 'package:bable2_tracking_app/router/router.dart';
 import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:beamer/beamer.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:form_builder_validators/localization/l10n.dart';
@@ -45,6 +46,18 @@ class App extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       debugShowMaterialGrid: false,
       theme: UILightTheme.main,
+      // Flutter web não rola com clique-arrasto do mouse por padrão (apenas
+      // roda/trackpad wheel): inclui mouse e stylus nos dragDevices para
+      // permitir arrastar listas/telas como no emulador.
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: {
+          PointerDeviceKind.touch,
+          PointerDeviceKind.mouse,
+          PointerDeviceKind.stylus,
+          PointerDeviceKind.invertedStylus,
+          PointerDeviceKind.trackpad,
+        },
+      ),
       // TODO Reimplement Dark theme
       // darkTheme: UIDarkTheme.main,
       localizationsDelegates: const [
