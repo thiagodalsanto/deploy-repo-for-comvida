@@ -31,9 +31,15 @@ class PostHogAnalytics {
   static String get currentScreenPath => _currentScreenPath;
 
   static Future<void> identifyUser(AuthUser user) {
+    // A tag de reconhecimento da sessão no PostHog é o email: o distinct_id
+    // passa a ser o email do usuário (nome e tipo ficam como propriedades).
     return Posthog().identify(
-      userId: user.id,
-      userProperties: {'name': user.name, 'user_type': user.type.name},
+      userId: user.email,
+      userProperties: {
+        'email': user.email,
+        'name': user.name,
+        'user_type': user.type.name,
+      },
     );
   }
 
