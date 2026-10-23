@@ -3,14 +3,15 @@ import 'dart:developer';
 import 'package:bable2_data_api/bable2_data_api.dart';
 import 'package:bable2_data_repository/bable2_data_repository.dart';
 import 'package:bloc/bloc.dart';
-import 'package:cross_file/cross_file.dart';
-import 'package:equatable/equatable.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mime/mime.dart';
+import 'package:equatable/equatable.dart';
 
 part 'diary_attachments_state.dart';
 
+/// Faz a gestão dos anexos de um registo do diário.
+///
+/// A opção de anexar ficheiros foi removida da aplicação — esta cubit
+/// mantém apenas a remoção de anexos de registos que já os tinham.
 class DiaryAttachmentsCubit extends Cubit<DiaryAttachmentsState> {
   DiaryAttachmentsCubit({
     required this.diaryEntryId,
@@ -20,35 +21,14 @@ class DiaryAttachmentsCubit extends Cubit<DiaryAttachmentsState> {
   final String diaryEntryId;
   final Bable2Repository bable2Repository;
 
-  Future<void> addAttachments(FilePickerResult addAttachments) async {
-    emit(DiaryAttachmentsLoading());
-
-    try {
-      final files = <XFile>[];
-      for (final path in addAttachments.paths) {
-        if (path == null) continue;
-
-        final mimeType = lookupMimeType(path);
-        files.add(XFile(path, mimeType: mimeType));
-      }
-
-      await bable2Repository.diaryEntries!
-          .createDiaryEntryAttachment(diaryEntryId, files);
-
-      emit(DiaryAttachmentsAdded());
-    } catch (e) {
-      log(e.toString());
-
-      emit(DiaryAttachmentsError());
-    }
-  }
-
   Future<void> deleteAttachment(FileDocument attachment) async {
     emit(DiaryAttachmentsLoading());
 
     try {
-      await bable2Repository.diaryEntries!
-          .deleteDiaryEntryAttachment(diaryEntryId, attachment.id);
+      await bable2Repository.diaryEntries!.deleteDiaryEntryAttachment(
+        diaryEntryId,
+        attachment.id,
+      );
 
       emit(DiaryAttachmentsDeleted());
     } catch (e) {

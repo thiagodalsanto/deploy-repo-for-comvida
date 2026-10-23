@@ -1,7 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'dart:developer';
-
 import 'package:bable2_data_api/bable2_data_api.dart';
 import 'package:bable2_data_repository/bable2_data_repository.dart';
 import 'package:bable2_tracking_app/features/diary/diary_details/cubit/diary_actions_cubit.dart';
@@ -15,7 +13,6 @@ import 'package:bable2_tracking_app/router/router_routes.dart';
 import 'package:bable2_tracking_app/theme/themes.dart';
 import 'package:bable2_widgets/bable2_widgets.dart';
 import 'package:beamer/beamer.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,9 +26,14 @@ class DiaryDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider.value(value: BlocProvider.of<DiaryDetailsCubit>(context)..fetchData(diaryEntryId)),
+        BlocProvider.value(
+          value: BlocProvider.of<DiaryDetailsCubit>(context)
+            ..fetchData(diaryEntryId),
+        ),
         BlocProvider(
-          create: (context) => DiaryActionsCubit(bable2Repository: context.read<Bable2Repository>()),
+          create: (context) => DiaryActionsCubit(
+            bable2Repository: context.read<Bable2Repository>(),
+          ),
         ),
         BlocProvider(
           create: (context) => DiaryAttachmentsCubit(
@@ -55,19 +57,28 @@ class DiaryDetailsView extends StatefulWidget {
 }
 
 class _DiaryDetailsViewState extends State<DiaryDetailsView> {
-  Widget _buildExtraFields(DiaryEntryCategory category, DiaryEntryExtraFields? extraFields) {
+  Widget _buildExtraFields(
+    DiaryEntryCategory category,
+    DiaryEntryExtraFields? extraFields,
+  ) {
     return extraFields?.map(
-          bloodPressureMeasurement: (value) => CategoryBloodPressureFields(extraFields: value),
+          bloodPressureMeasurement: (value) =>
+              CategoryBloodPressureFields(extraFields: value),
           conquest: (value) => CategoryConquestFields(extraFields: value),
           fatigueState: (value) => CategoryFatigueFields(extraFields: value),
           feeding: (value) => CategoryFeedingFields(extraFields: value),
           goalStage: (value) => CategoryGoalStageFields(extraFields: value),
-          medicationIntake: (value) => CategoryMedicationFields(extraFields: value),
-          motorAbility: (value) => CategoryMotorAbilityFields(extraFields: value),
-          recoveryProgress: (value) => CategoryRecoveryProgressFields(extraFields: value),
-          speakingAbility: (value) => CategorySpeakingAbilityFields(extraFields: value),
+          medicationIntake: (value) =>
+              CategoryMedicationFields(extraFields: value),
+          motorAbility: (value) =>
+              CategoryMotorAbilityFields(extraFields: value),
+          recoveryProgress: (value) =>
+              CategoryRecoveryProgressFields(extraFields: value),
+          speakingAbility: (value) =>
+              CategorySpeakingAbilityFields(extraFields: value),
           symptom: (value) => CategorySymptomsFields(extraFields: value),
-          healthQuestionnaire: (value) => CategoryHealthQuestionnaireFields(extraFields: value),
+          healthQuestionnaire: (value) =>
+              CategoryHealthQuestionnaireFields(extraFields: value),
         ) ??
         const SizedBox.shrink();
   }
@@ -83,35 +94,6 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
     //         ? UILightTheme.diary
     //         : UIDarkTheme.diary;
 
-    Future<void> onAttachFile() async {
-      try {
-        final pickFilesResult = await FilePicker.platform.pickFiles(
-          type: FileType.media,
-          allowMultiple: true,
-        );
-
-        if (pickFilesResult == null || pickFilesResult.files.isEmpty) {
-          return;
-        }
-
-        if (!mounted) return;
-        await context.read<DiaryAttachmentsCubit>().addAttachments(pickFilesResult);
-      } catch (e) {
-        log(e.toString());
-
-        if (!context.mounted) return;
-
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(l10n.errorUnknown),
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-          );
-      }
-    }
-
     void onEditTap() {
       context.beamToNamed(RouterRoutes.diaryEntryEdit(widget.diaryEntryId));
     }
@@ -120,13 +102,26 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
       showDialog<void>(
         context: context,
         builder: (_) => AlertDialog(
-  title: Text(l10n.diaryEntryDelete),
-  content: Text(l10n.diaryEntryDeleteConfirm),
-  actions: [
-  TextButton(onPressed: () { Navigator.of(context).maybePop(); }, child: Text(l10n.labelCancel)),
-  TextButton(onPressed: () { Navigator.of(context).maybePop(); context.read<DiaryActionsCubit>().deleteEntry(widget.diaryEntryId); }, child: Text(l10n.labelDelete)),
-],
-),
+          title: Text(l10n.diaryEntryDelete),
+          content: Text(l10n.diaryEntryDeleteConfirm),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).maybePop();
+              },
+              child: Text(l10n.labelCancel),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).maybePop();
+                context.read<DiaryActionsCubit>().deleteEntry(
+                  widget.diaryEntryId,
+                );
+              },
+              child: Text(l10n.labelDelete),
+            ),
+          ],
+        ),
       );
     }
 
@@ -144,50 +139,58 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
               child: Text(l10n.labelPrevious),
             ),
             centerTitle: false,
-            leading: IconButton(icon: Icon(Icons.arrow_back, color: Theme.of(context).colorScheme.onSurface, size: 24), onPressed: () => Navigator.of(context).maybePop()),
+            leading: IconButton(
+              icon: Icon(
+                Icons.arrow_back,
+                color: Theme.of(context).colorScheme.onSurface,
+                size: 24,
+              ),
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
           ),
-          floatingActionButton: BlocBuilder<DiaryDetailsCubit, DiaryDetailsState>(
-            builder: (context, detailsState) {
-              return BlocBuilder<DiaryAttachmentsCubit, DiaryAttachmentsState>(
-                builder: (context, attachmentsState) {
-                  if (attachmentsState is DiaryAttachmentsLoading) {
-                    return FloatingActionButton(
-                      onPressed: null,
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: Theme.of(context).colorScheme.onPrimaryContainer,
-                        ),
-                      ),
-                    );
-                  }
+          floatingActionButton:
+              BlocBuilder<DiaryDetailsCubit, DiaryDetailsState>(
+                builder: (context, detailsState) {
+                  return BlocBuilder<
+                    DiaryAttachmentsCubit,
+                    DiaryAttachmentsState
+                  >(
+                    builder: (context, attachmentsState) {
+                      if (attachmentsState is DiaryAttachmentsLoading) {
+                        return FloatingActionButton(
+                          onPressed: null,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onPrimaryContainer,
+                            ),
+                          ),
+                        );
+                      }
 
-                  return SpeedDial(
-  icon: Icons.more_vert,
-  activeIcon: Icons.close,
-  tooltip: l10n.labelActions,
-  children: [
-                      SpeedDialChild(
-  child: Icon(Icons.delete),
-  label: l10n.labelDelete,
-  onTap: onDeleteTap,
-),
-                      if (detailsState.data?.type == DiaryEntryType.manual)
-                        SpeedDialChild(
-  child: Icon(Icons.edit),
-  label: l10n.labelEdit,
-  onTap: onEditTap,
-),
-                      SpeedDialChild(
-  child: Icon(Icons.attach_file),
-  label: l10n.diaryAttachFile,
-  onTap: onAttachFile,
-),
-                    ],
-);
+                      return SpeedDial(
+                        icon: Icons.more_vert,
+                        activeIcon: Icons.close,
+                        tooltip: l10n.labelActions,
+                        children: [
+                          SpeedDialChild(
+                            child: Icon(Icons.delete),
+                            label: l10n.labelDelete,
+                            onTap: onDeleteTap,
+                          ),
+                          if (detailsState.data?.type == DiaryEntryType.manual)
+                            SpeedDialChild(
+                              child: Icon(Icons.edit),
+                              label: l10n.labelEdit,
+                              onTap: onEditTap,
+                            ),
+                        ],
+                      );
+                    },
+                  );
                 },
-              );
-            },
-          ),
+              ),
           body: MultiBlocListener(
             listeners: [
               BlocListener<DiaryActionsCubit, DiaryActionsState>(
@@ -233,32 +236,22 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
                       );
                   }
 
-                  if (state is DiaryAttachmentsAdded) {
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        SnackBar(
-                          content: Text(l10n.diaryAttachmentAddSuccessMessage),
-                          backgroundColor: Colors.green[300],
-                        ),
-                      );
-
-                    // Refresh the diary entry details
-                    context.read<DiaryDetailsCubit>().fetchData(widget.diaryEntryId);
-                  }
-
                   if (state is DiaryAttachmentsDeleted) {
                     ScaffoldMessenger.of(context)
                       ..hideCurrentSnackBar()
                       ..showSnackBar(
                         SnackBar(
-                          content: Text(l10n.diaryAttachmentDeleteSuccessMessage),
+                          content: Text(
+                            l10n.diaryAttachmentDeleteSuccessMessage,
+                          ),
                           backgroundColor: Colors.green[300],
                         ),
                       );
 
                     // Refresh the diary entry details
-                    context.read<DiaryDetailsCubit>().fetchData(widget.diaryEntryId);
+                    context.read<DiaryDetailsCubit>().fetchData(
+                      widget.diaryEntryId,
+                    );
                   }
                 },
               ),
@@ -275,7 +268,9 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
                           ..showSnackBar(
                             SnackBar(
                               content: Text(l10n.errorUnknown),
-                              backgroundColor: Theme.of(context).colorScheme.error,
+                              backgroundColor: Theme.of(
+                                context,
+                              ).colorScheme.error,
                             ),
                           );
 
@@ -292,7 +287,11 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
 
                         return Expanded(
                           child: SingleChildScrollView(
-                            padding: const EdgeInsets.only(bottom: 88, left: 16, right: 16),
+                            padding: const EdgeInsets.only(
+                              bottom: 88,
+                              left: 16,
+                              right: 16,
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -300,14 +299,18 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
                                   title: l10n.diaryFieldCategoryLabel,
                                   child: DiaryEntryCategoryText(
                                     category: diaryEntry.category,
-                                    style: Theme.of(context).textTheme.titleMedium,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleMedium,
                                   ),
                                 ),
                                 DetailsField(
                                   title: l10n.fieldCreatedAtLabel,
                                   child: DateFormatText(
                                     dateTime: diaryEntry.createdAt,
-                                    style: Theme.of(context).textTheme.titleMedium,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleMedium,
                                   ),
                                 ),
                                 DetailsField(
@@ -316,26 +319,37 @@ class _DiaryDetailsViewState extends State<DiaryDetailsView> {
                                       ? const Text('')
                                       : DateFormatText(
                                           dateTime: diaryEntry.updatedAt,
-                                          style: Theme.of(context).textTheme.titleMedium,
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.titleMedium,
                                         ),
                                 ),
-                                _buildExtraFields(diaryEntry.category, diaryEntry.extraFields),
+                                _buildExtraFields(
+                                  diaryEntry.category,
+                                  diaryEntry.extraFields,
+                                ),
                                 DetailsField(
                                   title: l10n.diaryFieldNotesLabel,
                                   child: Text(
                                     diaryEntry.notes ?? '',
-                                    style: Theme.of(context).textTheme.titleMedium,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleMedium,
                                   ),
                                 ),
                                 if (diaryEntry.attachments != null &&
                                     diaryEntry.attachments!.isNotEmpty) ...[
                                   Text(
                                     '${l10n.diaryAttachments}:',
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.bold),
                                   ),
-                                  DiaryAttachmentsList(attachments: diaryEntry.attachments!.toList()),
+                                  DiaryAttachmentsList(
+                                    attachments: diaryEntry.attachments!
+                                        .toList(),
+                                  ),
                                 ],
                               ],
                             ),
