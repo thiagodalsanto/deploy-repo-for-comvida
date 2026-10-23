@@ -1,5 +1,6 @@
 import 'package:bable2_data_api/bable2_data_api.dart';
 import 'package:bable2_data_repository/bable2_data_repository.dart';
+import 'package:bable2_tracking_app/app/widgets/dropdown_no_highlight_theme.dart';
 import 'package:bable2_tracking_app/features/diary/diary.dart';
 import 'package:bable2_tracking_app/features/diary/diary_create_edit/widgets/widgets.dart';
 import 'package:bable2_tracking_app/features/diary/widgets/widgets.dart';
@@ -14,10 +15,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
 class DiaryCreateEditPage extends StatelessWidget {
-  const DiaryCreateEditPage({
-    super.key,
-    this.diaryEntryId,
-  });
+  const DiaryCreateEditPage({super.key, this.diaryEntryId});
 
   final String? diaryEntryId;
 
@@ -70,17 +68,13 @@ class _DiaryCreateEditViewState extends State<DiaryCreateEditView> {
         .map(
           (category) => DropdownMenuItem(
             value: category,
-            child: DiaryEntryCategoryText(
-              category: category,
-            ),
+            child: DiaryEntryCategoryText(category: category),
           ),
         )
         .toList();
   }
 
-  Widget _buildExtraFields(
-    DiaryEntry? initialValues,
-  ) {
+  Widget _buildExtraFields(DiaryEntry? initialValues) {
     if (_selectedCategory == DiaryEntryCategory.bloodPressureMeasurement) {
       return CategoryBloodPressureFields(
         formKey: _formKey,
@@ -219,33 +213,34 @@ class _DiaryCreateEditViewState extends State<DiaryCreateEditView> {
           ),
           floatingActionButton:
               BlocBuilder<DiaryCreateEditCubit, DiaryCreateEditState>(
-            buildWhen: (previous, current) =>
-                previous is DiaryCreateEditSubmitting ||
-                current is DiaryCreateEditSubmitting ||
-                current is DiaryCreateEditReady,
-            builder: (context, state) {
-              if (state is DiaryCreateEditSubmitting) {
-                return FloatingActionButton(
-                  onPressed: null,
-                  child: CircularProgressIndicator(
-                    color: Theme.of(context).colorScheme.onPrimaryContainer,
-                  ),
-                );
-              }
+                buildWhen: (previous, current) =>
+                    previous is DiaryCreateEditSubmitting ||
+                    current is DiaryCreateEditSubmitting ||
+                    current is DiaryCreateEditReady,
+                builder: (context, state) {
+                  if (state is DiaryCreateEditSubmitting) {
+                    return FloatingActionButton(
+                      onPressed: null,
+                      child: CircularProgressIndicator(
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                      ),
+                    );
+                  }
 
-              final isNewEntry =
-                  context.read<DiaryCreateEditCubit>().isNewEntry;
-              return AssistiveUIButton(
-                onPressed: onSubmit,
-                label: isNewEntry == true ? l10n.labelAdd : l10n.labelSave,
-                icon: isNewEntry == true ? Icons.add : Icons.save,
-                size: const Size(160, 56),
-                color: Theme.of(context).colorScheme.primaryContainer,
-                fontColor: Theme.of(context).colorScheme.onPrimaryContainer,
-                elevation: 1,
-              );
-            },
-          ),
+                  final isNewEntry = context
+                      .read<DiaryCreateEditCubit>()
+                      .isNewEntry;
+                  return AssistiveUIButton(
+                    onPressed: onSubmit,
+                    label: isNewEntry == true ? l10n.labelAdd : l10n.labelSave,
+                    icon: isNewEntry == true ? Icons.add : Icons.save,
+                    size: const Size(160, 56),
+                    color: Theme.of(context).colorScheme.primaryContainer,
+                    fontColor: Theme.of(context).colorScheme.onPrimaryContainer,
+                    elevation: 1,
+                  );
+                },
+              ),
           body: SafeArea(
             child: BlocConsumer<DiaryCreateEditCubit, DiaryCreateEditState>(
               listener: (context, state) {
@@ -277,9 +272,9 @@ class _DiaryCreateEditViewState extends State<DiaryCreateEditView> {
 
                     // Refresh the details
                     if (state.diaryEntry != null) {
-                      context
-                          .read<DiaryDetailsCubit>()
-                          .fetchData(state.diaryEntry!.id);
+                      context.read<DiaryDetailsCubit>().fetchData(
+                        state.diaryEntry!.id,
+                      );
                     }
                   } else {
                     ScaffoldMessenger.of(context)
@@ -337,23 +332,28 @@ class _DiaryCreateEditViewState extends State<DiaryCreateEditView> {
                                     child: Text(
                                       l10n.diaryCreateEntryHeader,
                                       textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineMedium,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.headlineMedium,
                                     ),
                                   ),
                                   const SizedBox(height: 16),
                                 ],
-                                FormBuilderDropdown<DiaryEntryCategory>(
-                                  name: 'category',
-                                  items: _buildCategoryItems(),
-                                  decoration: InputDecoration(
-                                    labelText: l10n.diaryFieldCategoryLabel,
-                                  ),
-                                  validator: FormBuilderValidators.required(),
-                                  initialValue: initialValues?.category,
-                                  autofocus: true,
-                                  onChanged: onCategoryChanged,
+                                DropdownNoHighlightTheme(
+                                  child:
+                                      FormBuilderDropdown<DiaryEntryCategory>(
+                                        name: 'category',
+                                        items: _buildCategoryItems(),
+                                        decoration: InputDecoration(
+                                          labelText:
+                                              l10n.diaryFieldCategoryLabel,
+                                        ),
+                                        validator:
+                                            FormBuilderValidators.required(),
+                                        initialValue: initialValues?.category,
+                                        autofocus: true,
+                                        onChanged: onCategoryChanged,
+                                      ),
                                 ),
                                 _buildExtraFields(initialValues),
                                 const SizedBox(height: 16),
@@ -366,10 +366,12 @@ class _DiaryCreateEditViewState extends State<DiaryCreateEditView> {
                                   maxLines: null,
                                   keyboardType: TextInputType.multiline,
                                   initialValue: initialValues?.notes,
-                                  onSaved: (newValue) => context
-                                      .read<DiaryCreateEditCubit>()
-                                      .diaryFields
-                                      .notes = newValue,
+                                  onSaved: (newValue) =>
+                                      context
+                                              .read<DiaryCreateEditCubit>()
+                                              .diaryFields
+                                              .notes =
+                                          newValue,
                                 ),
                               ],
                             ),

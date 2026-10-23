@@ -1,4 +1,5 @@
 import 'package:bable2_data_api/bable2_data_api.dart';
+import 'package:bable2_tracking_app/app/widgets/dropdown_no_highlight_theme.dart';
 import 'package:bable2_tracking_app/features/reminders/reminders_list/reminders_list.dart';
 import 'package:bable2_tracking_app/features/reminders/widgets/widgets.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
@@ -11,10 +12,12 @@ class RemindersListFiltersDialog extends StatefulWidget {
   const RemindersListFiltersDialog({super.key});
 
   @override
-  State<RemindersListFiltersDialog> createState() => _RemindersListFiltersDialogState();
+  State<RemindersListFiltersDialog> createState() =>
+      _RemindersListFiltersDialogState();
 }
 
-class _RemindersListFiltersDialogState extends State<RemindersListFiltersDialog> {
+class _RemindersListFiltersDialogState
+    extends State<RemindersListFiltersDialog> {
   late bool _autoValidate;
   final _formKey = GlobalKey<FormBuilderState>();
 
@@ -58,7 +61,8 @@ class _RemindersListFiltersDialogState extends State<RemindersListFiltersDialog>
         return;
       }
 
-      context.read<RemindersListBloc>().filters.category = _filterFields.category;
+      context.read<RemindersListBloc>().filters.category =
+          _filterFields.category;
 
       context.read<RemindersListBloc>().add(RemindersListFetchEvent());
 
@@ -80,32 +84,41 @@ class _RemindersListFiltersDialogState extends State<RemindersListFiltersDialog>
       actionsAlignment: WrapAlignment.spaceBetween,
       contentWidget: FormBuilder(
         key: _formKey,
-        autovalidateMode: _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
+        autovalidateMode: _autoValidate
+            ? AutovalidateMode.always
+            : AutovalidateMode.disabled,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            FormBuilderDropdown<ReminderCategory>(
-              name: 'category',
-              items: _buildCategoryItems(),
-              decoration: InputDecoration(
-                labelText: l10n.remindersFieldCategoryLabel,
-                suffixIcon:
-                    (_formKey.currentState == null && _filterFields.category != null) ||
-                        _formKey.currentState?.fields['category']?.value != null
-                    ? AssistiveUIIconButton(
-                        onPressed: () => _formKey.currentState?.fields['category']?.didChange(null),
-                        icon: Icons.clear,
-                        iconColor: Theme.of(context).colorScheme.onSurface,
-                        color: Colors.transparent,
-                        size: const Size(40, 40),
-                        iconSize: 20,
-                      )
-                    : null,
+            DropdownNoHighlightTheme(
+              child: FormBuilderDropdown<ReminderCategory>(
+                name: 'category',
+                items: _buildCategoryItems(),
+                decoration: InputDecoration(
+                  labelText: l10n.remindersFieldCategoryLabel,
+                  suffixIcon:
+                      (_formKey.currentState == null &&
+                              _filterFields.category != null) ||
+                          _formKey.currentState?.fields['category']?.value !=
+                              null
+                      ? AssistiveUIIconButton(
+                          onPressed: () => _formKey
+                              .currentState
+                              ?.fields['category']
+                              ?.didChange(null),
+                          icon: Icons.clear,
+                          iconColor: Theme.of(context).colorScheme.onSurface,
+                          color: Colors.transparent,
+                          size: const Size(40, 40),
+                          iconSize: 20,
+                        )
+                      : null,
+                ),
+                initialValue: _filterFields.category,
+                autofocus: true,
+                onChanged: (_) => setState(() {}),
+                onSaved: (newValue) => _filterFields.category = newValue,
               ),
-              initialValue: _filterFields.category,
-              autofocus: true,
-              onChanged: (_) => setState(() {}),
-              onSaved: (newValue) => _filterFields.category = newValue,
             ),
           ],
         ),

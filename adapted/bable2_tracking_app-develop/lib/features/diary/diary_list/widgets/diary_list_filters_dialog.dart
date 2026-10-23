@@ -1,4 +1,5 @@
 import 'package:bable2_data_api/bable2_data_api.dart';
+import 'package:bable2_tracking_app/app/widgets/dropdown_no_highlight_theme.dart';
 import 'package:bable2_tracking_app/features/diary/diary.dart';
 import 'package:bable2_tracking_app/features/diary/widgets/diary_entry_category_text.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
@@ -34,9 +35,7 @@ class _DiaryListFiltersDialogState extends State<DiaryListFiltersDialog> {
         .map(
           (category) => DropdownMenuItem(
             value: category,
-            child: DiaryEntryCategoryText(
-              category: category,
-            ),
+            child: DiaryEntryCategoryText(category: category),
           ),
         )
         .toList();
@@ -87,33 +86,41 @@ class _DiaryListFiltersDialogState extends State<DiaryListFiltersDialog> {
       actionsAlignment: WrapAlignment.spaceBetween,
       contentWidget: FormBuilder(
         key: _formKey,
-        autovalidateMode:
-            _autoValidate ? AutovalidateMode.always : AutovalidateMode.disabled,
+        autovalidateMode: _autoValidate
+            ? AutovalidateMode.always
+            : AutovalidateMode.disabled,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            FormBuilderDropdown<DiaryEntryCategory>(
-              name: 'category',
-              items: _buildCategoryItems(),
-              decoration: InputDecoration(
-                labelText: l10n.diaryFieldCategoryLabel,
-                suffixIcon: (_formKey.currentState == null &&
-                            _filterFields.category != null) ||
-                        _formKey.currentState?.fields['category']?.value != null
-                    ? AssistiveUIIconButton(
-                        onPressed: () => _formKey.currentState?.fields['category']?.didChange(null),
-                        icon: Icons.clear,
-                        iconColor: Theme.of(context).colorScheme.onSurface,
-                        color: Colors.transparent,
-                        size: const Size(40, 40),
-                        iconSize: 20,
-                      )
-                    : null,
+            DropdownNoHighlightTheme(
+              child: FormBuilderDropdown<DiaryEntryCategory>(
+                name: 'category',
+                items: _buildCategoryItems(),
+                decoration: InputDecoration(
+                  labelText: l10n.diaryFieldCategoryLabel,
+                  suffixIcon:
+                      (_formKey.currentState == null &&
+                              _filterFields.category != null) ||
+                          _formKey.currentState?.fields['category']?.value !=
+                              null
+                      ? AssistiveUIIconButton(
+                          onPressed: () => _formKey
+                              .currentState
+                              ?.fields['category']
+                              ?.didChange(null),
+                          icon: Icons.clear,
+                          iconColor: Theme.of(context).colorScheme.onSurface,
+                          color: Colors.transparent,
+                          size: const Size(40, 40),
+                          iconSize: 20,
+                        )
+                      : null,
+                ),
+                initialValue: _filterFields.category,
+                autofocus: true,
+                onChanged: (_) => setState(() {}),
+                onSaved: (newValue) => _filterFields.category = newValue,
               ),
-              initialValue: _filterFields.category,
-              autofocus: true,
-              onChanged: (_) => setState(() {}),
-              onSaved: (newValue) => _filterFields.category = newValue,
             ),
             const SizedBox(height: 16),
             FormDateTimeIntervalField(

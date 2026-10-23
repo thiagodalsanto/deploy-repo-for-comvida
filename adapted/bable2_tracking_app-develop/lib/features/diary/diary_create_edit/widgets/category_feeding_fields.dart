@@ -1,4 +1,5 @@
 import 'package:bable2_data_api/bable2_data_api.dart';
+import 'package:bable2_tracking_app/app/widgets/dropdown_no_highlight_theme.dart';
 import 'package:bable2_tracking_app/features/diary/diary_create_edit/cubit/diary_create_edit_cubit.dart';
 import 'package:bable2_tracking_app/features/diary/widgets/diary_entry_feeding_difficulty_text.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
@@ -35,10 +36,9 @@ class CategoryFeedingFields extends StatelessWidget {
     final l10n = context.l10n;
 
     void onSaved() {
-      final extraFieldFeedingDifficulty = formKey
-          .currentState
-          ?.fields['extra_field_feeding_difficulty']
-          ?.value as DiaryEntryFeedingDifficulty?;
+      final extraFieldFeedingDifficulty =
+          formKey.currentState?.fields['extra_field_feeding_difficulty']?.value
+              as DiaryEntryFeedingDifficulty?;
 
       final extraFields = CreateUpdateDiaryEntryExtraFields.feeding(
         feedingDifficulty:
@@ -52,16 +52,18 @@ class CategoryFeedingFields extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 16),
-        FormBuilderDropdown<DiaryEntryFeedingDifficulty>(
-          name: 'extra_field_feeding_difficulty',
-          items: _buildFeedingItems(),
-          decoration: InputDecoration(
-            labelText: l10n.diaryExtraFieldFeedingDifficultyLabel,
+        DropdownNoHighlightTheme(
+          child: FormBuilderDropdown<DiaryEntryFeedingDifficulty>(
+            name: 'extra_field_feeding_difficulty',
+            items: _buildFeedingItems(),
+            decoration: InputDecoration(
+              labelText: l10n.diaryExtraFieldFeedingDifficultyLabel,
+            ),
+            validator: FormBuilderValidators.required(),
+            initialValue: initialValues?.feedingDifficulty,
+            autofocus: true,
+            onSaved: (_) => onSaved(),
           ),
-          validator: FormBuilderValidators.required(),
-          initialValue: initialValues?.feedingDifficulty,
-          autofocus: true,
-          onSaved: (_) => onSaved(),
         ),
       ],
     );

@@ -28,27 +28,37 @@ class WebMobileFrame extends StatelessWidget {
         final availableHeight = constraints.maxHeight.isFinite
             ? constraints.maxHeight - _desktopGutter * 2
             : _maxFrameHeight;
-        final height = math.min(_maxFrameHeight, math.max(0.0, availableHeight));
+        final height = math.min(
+          _maxFrameHeight,
+          math.max(0.0, availableHeight),
+        );
 
         return ColoredBox(
           color: const Color(0xFFE8EAED),
           child: Center(
-            child: Container(
-              width: width,
-              height: height,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x33000000),
-                    blurRadius: 32,
-                    offset: Offset(0, 12),
-                  ),
-                ],
+            child: MediaQuery(
+              // Dialogs (showTimePicker, showDatePicker, sheets...) leem a
+              // MediaQuery da janela inteira e abrem no layout "landscape",
+              // estourando o frame de telemovel. Sobrepor size com o tamanho
+              // do frame faz os dialogs abrirem portrait, dentro do frame.
+              data: MediaQuery.of(context).copyWith(size: Size(width, height)),
+              child: Container(
+                width: width,
+                height: height,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x33000000),
+                      blurRadius: 32,
+                      offset: Offset(0, 12),
+                    ),
+                  ],
+                ),
+                child: child,
               ),
-              child: child,
             ),
           ),
         );

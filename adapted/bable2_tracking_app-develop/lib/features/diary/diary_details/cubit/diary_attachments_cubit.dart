@@ -25,15 +25,35 @@ class DiaryAttachmentsCubit extends Cubit<DiaryAttachmentsState> {
 
     try {
       final files = <XFile>[];
-      for (final path in addAttachments.paths) {
+      for (final file in addAttachments.files) {
+        if (kIsWeb) {
+          // No web, file_picker devolve um blob URL em `path` que é revogado
+          // após o picker fechar; ler de `path` lança UnknownError. Os bytes
+          // já vêm em `PlatformFile.bytes`, então usar XFile.fromData.
+          final bytes = file.bytes;
+          if (bytes == null) continue;
+
+          files.add(
+            XFile.fromData(
+              bytes,
+              name: file.name,
+              mimeType: lookupMimeType(file.name, headerBytes: bytes),
+            ),
+          );
+          continue;
+        }
+
+        final path = file.path;
         if (path == null) continue;
 
         final mimeType = lookupMimeType(path);
         files.add(XFile(path, mimeType: mimeType));
       }
 
-      await bable2Repository.diaryEntries!
-          .createDiaryEntryAttachment(diaryEntryId, files);
+      await bable2Repository.diaryEntries!.createDiaryEntryAttachment(
+        diaryEntryId,
+        files,
+      );
 
       emit(DiaryAttachmentsAdded());
     } catch (e) {
@@ -47,8 +67,10 @@ class DiaryAttachmentsCubit extends Cubit<DiaryAttachmentsState> {
     emit(DiaryAttachmentsLoading());
 
     try {
-      await bable2Repository.diaryEntries!
-          .deleteDiaryEntryAttachment(diaryEntryId, attachment.id);
+      await bable2Repository.diaryEntries!.deleteDiaryEntryAttachment(
+        diaryEntryId,
+        attachment.id,
+      );
 
       emit(DiaryAttachmentsDeleted());
     } catch (e) {

@@ -1,6 +1,7 @@
 import 'package:bable2_data_api/bable2_data_api.dart';
 import 'package:bable2_data_repository/bable2_data_repository.dart';
 import 'package:bable2_tracking_app/app/widgets/assistive_text_scale.dart';
+import 'package:bable2_tracking_app/app/widgets/dropdown_no_highlight_theme.dart';
 import 'package:bable2_tracking_app/features/reminders/reminders.dart';
 import 'package:bable2_tracking_app/features/reminders/reminders_create_edit/widgets/widgets.dart';
 import 'package:bable2_tracking_app/features/reminders/reminders_events/reminders_events.dart';
@@ -260,205 +261,198 @@ class _RemindersCreateEditViewState extends State<RemindersCreateEditView> {
                   },
                 ),
             body: SafeArea(
-              child:
-                  BlocConsumer<
-                    RemindersCreateEditCubit,
-                    RemindersCreateEditState
-                  >(
-                    listener: (context, state) {
-                      if (state is RemindersCreateEditReady) {
-                        _selectedCategory = state.reminder?.category;
-                      }
+              child: BlocConsumer<RemindersCreateEditCubit, RemindersCreateEditState>(
+                listener: (context, state) {
+                  if (state is RemindersCreateEditReady) {
+                    _selectedCategory = state.reminder?.category;
+                  }
 
-                      if (state is RemindersCreateEditError) {
-                        ScaffoldMessenger.of(context)
-                          ..hideCurrentSnackBar()
-                          ..showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.errorUnknown),
-                              backgroundColor: Theme.of(
-                                context,
-                              ).colorScheme.error,
-                            ),
-                          );
-                      }
+                  if (state is RemindersCreateEditError) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text(l10n.errorUnknown),
+                          backgroundColor: Theme.of(context).colorScheme.error,
+                        ),
+                      );
+                  }
 
-                      if (state is RemindersCreateEditSuccess) {
-                        context.read<RemindersEventsCalendarBloc>().add(
-                          RemindersEventsCalendarSyncEvent(l10n: l10n),
+                  if (state is RemindersCreateEditSuccess) {
+                    context.read<RemindersEventsCalendarBloc>().add(
+                      RemindersEventsCalendarSyncEvent(l10n: l10n),
+                    );
+
+                    if (state.isNewEntry == false) {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            content: Text(l10n.remindersEditSuccessMessage),
+                            backgroundColor: Colors.green[300],
+                          ),
                         );
 
-                        if (state.isNewEntry == false) {
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              SnackBar(
-                                content: Text(l10n.remindersEditSuccessMessage),
-                                backgroundColor: Colors.green[300],
-                              ),
-                            );
-
-                          // Refresh the details
-                          if (state.reminder != null) {
-                            context.read<RemindersDetailsCubit>().fetchData(
-                              state.reminder!.id,
-                            );
-                          }
-                        } else {
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  l10n.remindersCreateSuccessMessage,
-                                ),
-                                backgroundColor: Colors.green[300],
-                              ),
-                            );
-                        }
-
-                        // Refresh the reminders list
-                        context.read<RemindersListBloc>()
-                          ..clearFilters()
-                          ..add(RemindersListFetchEvent());
-
-                        Navigator.of(context).maybePop();
-                      }
-                    },
-                    buildWhen: (previous, current) =>
-                        current is RemindersCreateEditLoading ||
-                        current is RemindersCreateEditReady,
-                    builder: (context, state) {
-                      if (state is RemindersCreateEditReady) {
-                        final initialValues = state.reminder;
-
-                        _weekdays = Weekdays(
-                          monday:
-                              initialValues?.weekdays.contains(
-                                ReminderWeekday.monday,
-                              ) ??
-                              false,
-                          tuesday:
-                              initialValues?.weekdays.contains(
-                                ReminderWeekday.tuesday,
-                              ) ??
-                              false,
-                          wednesday:
-                              initialValues?.weekdays.contains(
-                                ReminderWeekday.wednesday,
-                              ) ??
-                              false,
-                          thursday:
-                              initialValues?.weekdays.contains(
-                                ReminderWeekday.thursday,
-                              ) ??
-                              false,
-                          friday:
-                              initialValues?.weekdays.contains(
-                                ReminderWeekday.friday,
-                              ) ??
-                              false,
-                          saturday:
-                              initialValues?.weekdays.contains(
-                                ReminderWeekday.saturday,
-                              ) ??
-                              false,
-                          sunday:
-                              initialValues?.weekdays.contains(
-                                ReminderWeekday.sunday,
-                              ) ??
-                              false,
+                      // Refresh the details
+                      if (state.reminder != null) {
+                        context.read<RemindersDetailsCubit>().fetchData(
+                          state.reminder!.id,
                         );
+                      }
+                    } else {
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(
+                            content: Text(l10n.remindersCreateSuccessMessage),
+                            backgroundColor: Colors.green[300],
+                          ),
+                        );
+                    }
 
-                        return Column(
-                          children: [
-                            HeaderText(
-                              title: state.isNewEntry == true
-                                  ? l10n.remindersNewLabel
-                                  : l10n.remindersEditLabel,
+                    // Refresh the reminders list
+                    context.read<RemindersListBloc>()
+                      ..clearFilters()
+                      ..add(RemindersListFetchEvent());
+
+                    Navigator.of(context).maybePop();
+                  }
+                },
+                buildWhen: (previous, current) =>
+                    current is RemindersCreateEditLoading ||
+                    current is RemindersCreateEditReady,
+                builder: (context, state) {
+                  if (state is RemindersCreateEditReady) {
+                    final initialValues = state.reminder;
+
+                    _weekdays = Weekdays(
+                      monday:
+                          initialValues?.weekdays.contains(
+                            ReminderWeekday.monday,
+                          ) ??
+                          false,
+                      tuesday:
+                          initialValues?.weekdays.contains(
+                            ReminderWeekday.tuesday,
+                          ) ??
+                          false,
+                      wednesday:
+                          initialValues?.weekdays.contains(
+                            ReminderWeekday.wednesday,
+                          ) ??
+                          false,
+                      thursday:
+                          initialValues?.weekdays.contains(
+                            ReminderWeekday.thursday,
+                          ) ??
+                          false,
+                      friday:
+                          initialValues?.weekdays.contains(
+                            ReminderWeekday.friday,
+                          ) ??
+                          false,
+                      saturday:
+                          initialValues?.weekdays.contains(
+                            ReminderWeekday.saturday,
+                          ) ??
+                          false,
+                      sunday:
+                          initialValues?.weekdays.contains(
+                            ReminderWeekday.sunday,
+                          ) ??
+                          false,
+                    );
+
+                    return Column(
+                      children: [
+                        HeaderText(
+                          title: state.isNewEntry == true
+                              ? l10n.remindersNewLabel
+                              : l10n.remindersEditLabel,
+                        ),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.only(
+                              top: 8,
+                              bottom: 88,
+                              left: 16,
+                              right: 16,
                             ),
-                            Expanded(
-                              child: SingleChildScrollView(
-                                padding: const EdgeInsets.only(
-                                  top: 8,
-                                  bottom: 88,
-                                  left: 16,
-                                  right: 16,
-                                ),
-                                child: FormBuilder(
-                                  key: _formKey,
-                                  autovalidateMode: _autoValidate
-                                      ? AutovalidateMode.always
-                                      : AutovalidateMode.disabled,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      if (state.isNewEntry == true) ...[
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                          ),
-                                          child: Text(
-                                            l10n.remindersCreateHeader,
-                                            textAlign: TextAlign.center,
-                                            style: Theme.of(
-                                              context,
-                                            ).textTheme.headlineMedium,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 16),
-                                      ],
-                                      FormWeekdaysField(
-                                        name: 'weekdays',
-                                        labelText:
-                                            l10n.remindersFieldWeekdaysLabel,
-                                        initialValue: _weekdays,
-                                        onSaved: onWeekdaysSaved,
+                            child: FormBuilder(
+                              key: _formKey,
+                              autovalidateMode: _autoValidate
+                                  ? AutovalidateMode.always
+                                  : AutovalidateMode.disabled,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (state.isNewEntry == true) ...[
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
                                       ),
-                                      const SizedBox(height: 16),
-                                      FormMultipleTimeField(
-                                        name: 'time',
-                                        labelText: l10n.remindersFieldTimeLabel,
-                                        addTimeLabel: l10n.labelAdd,
-                                        initialValue: initialValues?.time
-                                            .map(
-                                              (e) => TimeOfDay.fromDateTime(
-                                                DateTime.fromMillisecondsSinceEpoch(
-                                                  e * 1000,
-                                                  isUtc: true,
-                                                ).toLocal(),
-                                              ),
-                                            )
-                                            .toSet(),
-                                        onSaved: onTimeSaved,
+                                      child: Text(
+                                        l10n.remindersCreateHeader,
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.headlineMedium,
                                       ),
-                                      const SizedBox(height: 16),
-                                      FormBuilderDropdown<ReminderCategory>(
-                                        name: 'category',
-                                        items: _buildCategoryItems(),
-                                        decoration: InputDecoration(
-                                          labelText:
-                                              l10n.remindersFieldCategoryLabel,
-                                        ),
-                                        validator:
-                                            FormBuilderValidators.required(),
-                                        initialValue: initialValues?.category,
-                                        onChanged: onCategoryChanged,
-                                      ),
-                                      _buildExtraFields(initialValues),
-                                    ],
+                                    ),
+                                    const SizedBox(height: 16),
+                                  ],
+                                  FormWeekdaysField(
+                                    name: 'weekdays',
+                                    labelText: l10n.remindersFieldWeekdaysLabel,
+                                    initialValue: _weekdays,
+                                    onSaved: onWeekdaysSaved,
                                   ),
-                                ),
+                                  const SizedBox(height: 16),
+                                  FormMultipleTimeField(
+                                    name: 'time',
+                                    labelText: l10n.remindersFieldTimeLabel,
+                                    addTimeLabel: l10n.labelAdd,
+                                    initialValue: initialValues?.time
+                                        .map(
+                                          (e) => TimeOfDay.fromDateTime(
+                                            DateTime.fromMillisecondsSinceEpoch(
+                                              e * 1000,
+                                              isUtc: true,
+                                            ).toLocal(),
+                                          ),
+                                        )
+                                        .toSet(),
+                                    onSaved: onTimeSaved,
+                                  ),
+                                  const SizedBox(height: 16),
+                                  DropdownNoHighlightTheme(
+                                    child:
+                                        FormBuilderDropdown<ReminderCategory>(
+                                          name: 'category',
+                                          items: _buildCategoryItems(),
+                                          decoration: InputDecoration(
+                                            labelText: l10n
+                                                .remindersFieldCategoryLabel,
+                                          ),
+                                          validator:
+                                              FormBuilderValidators.required(),
+                                          initialValue: initialValues?.category,
+                                          onChanged: onCategoryChanged,
+                                        ),
+                                  ),
+                                  _buildExtraFields(initialValues),
+                                ],
                               ),
                             ),
-                          ],
-                        );
-                      }
+                          ),
+                        ),
+                      ],
+                    );
+                  }
 
-                      return const Center(child: CircularProgressIndicator());
-                    },
-                  ),
+                  return const Center(child: CircularProgressIndicator());
+                },
+              ),
             ),
           ),
         ),

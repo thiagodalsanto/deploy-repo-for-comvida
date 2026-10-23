@@ -1,4 +1,5 @@
 import 'package:bable2_data_api/bable2_data_api.dart';
+import 'package:bable2_tracking_app/app/widgets/dropdown_no_highlight_theme.dart';
 import 'package:bable2_tracking_app/features/diary/diary_create_edit/cubit/diary_create_edit_cubit.dart';
 import 'package:bable2_tracking_app/features/diary/widgets/diary_entry_fatigue_state_text.dart';
 import 'package:bable2_tracking_app/l10n/l10n.dart';
@@ -22,9 +23,7 @@ class CategoryFatigueFields extends StatelessWidget {
         .map(
           (fatigueState) => DropdownMenuItem(
             value: fatigueState,
-            child: DiaryEntryFatigueStateText(
-              fatigueState: fatigueState,
-            ),
+            child: DiaryEntryFatigueStateText(fatigueState: fatigueState),
           ),
         )
         .toList();
@@ -35,10 +34,9 @@ class CategoryFatigueFields extends StatelessWidget {
     final l10n = context.l10n;
 
     void onSaved() {
-      final extraFieldFatigueState = formKey
-          .currentState
-          ?.fields['extra_field_fatigue_state']
-          ?.value as DiaryEntryFatigueState?;
+      final extraFieldFatigueState =
+          formKey.currentState?.fields['extra_field_fatigue_state']?.value
+              as DiaryEntryFatigueState?;
 
       final extraFields = CreateUpdateDiaryEntryExtraFields.fatigueState(
         fatigueState: extraFieldFatigueState ?? DiaryEntryFatigueState.notTired,
@@ -51,16 +49,18 @@ class CategoryFatigueFields extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 16),
-        FormBuilderDropdown<DiaryEntryFatigueState>(
-          name: 'extra_field_fatigue_state',
-          items: _buildFatigueItems(),
-          decoration: InputDecoration(
-            labelText: l10n.diaryExtraFieldFatigueStateLabel,
+        DropdownNoHighlightTheme(
+          child: FormBuilderDropdown<DiaryEntryFatigueState>(
+            name: 'extra_field_fatigue_state',
+            items: _buildFatigueItems(),
+            decoration: InputDecoration(
+              labelText: l10n.diaryExtraFieldFatigueStateLabel,
+            ),
+            validator: FormBuilderValidators.required(),
+            initialValue: initialValues?.fatigueState,
+            autofocus: true,
+            onSaved: (_) => onSaved(),
           ),
-          validator: FormBuilderValidators.required(),
-          initialValue: initialValues?.fatigueState,
-          autofocus: true,
-          onSaved: (_) => onSaved(),
         ),
       ],
     );
