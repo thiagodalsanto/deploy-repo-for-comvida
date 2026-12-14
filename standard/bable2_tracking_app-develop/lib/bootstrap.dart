@@ -55,27 +55,34 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
     () async {
       WidgetsFlutterBinding.ensureInitialized();
 
-      final postHogConfig = PostHogConfig('phc_AtHKQXw2tsnU8dWNEdwZD2ES3EWyCBFEQNwBYQUEqQDt')
-        ..host = 'https://eu.i.posthog.com'
-        ..captureApplicationLifecycleEvents = true
-        ..debug = true
-        ..beforeSend = [
-          (event) {
-            event.properties = {...?event.properties, 'app_version': PostHogAnalytics.appVersion};
-            return event;
-          },
-        ]
-        ..logsConfig.beforeSend = [
-          (record) {
-            record.attributes = {...?record.attributes, 'app_version': PostHogAnalytics.appVersion};
-            return record;
-          },
-        ];
-      await Posthog().setup(postHogConfig);
-      try {
-        await Posthog().register('app_version', PostHogAnalytics.appVersion);
-      } catch (error, stackTrace) {
-        log('PostHog app version registration failed: $error', stackTrace: stackTrace);
+      // PostHog project token. Pass it at build time, for example:
+      //   flutter build web --dart-define=POSTHOG_PROJECT_TOKEN=phc_xxx
+      // The deploy workflow reads it from the POSTHOG_PROJECT_TOKEN secret.
+      // Without a token PostHog stays off and the app runs normally.
+      const postHogProjectToken = String.fromEnvironment('POSTHOG_PROJECT_TOKEN');
+      if (postHogProjectToken.isNotEmpty) {
+        final postHogConfig = PostHogConfig(postHogProjectToken)
+          ..host = 'https://eu.i.posthog.com'
+          ..captureApplicationLifecycleEvents = true
+          ..debug = true
+          ..beforeSend = [
+            (event) {
+              event.properties = {...?event.properties, 'app_version': PostHogAnalytics.appVersion};
+              return event;
+            },
+          ]
+          ..logsConfig.beforeSend = [
+            (record) {
+              record.attributes = {...?record.attributes, 'app_version': PostHogAnalytics.appVersion};
+              return record;
+            },
+          ];
+        await Posthog().setup(postHogConfig);
+        try {
+          await Posthog().register('app_version', PostHogAnalytics.appVersion);
+        } catch (error, stackTrace) {
+          log('PostHog app version registration failed: $error', stackTrace: stackTrace);
+        }
       }
 
       if (kDebugMode && const bool.fromEnvironment('POSTHOG_INTEGRATION_TEST')) {

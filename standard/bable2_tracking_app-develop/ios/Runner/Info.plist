@@ -25,7 +25,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>com.posthog.posthog.PROJECT_TOKEN</key>
-	<string>phc_AtHKQXw2tsnU8dWNEdwZD2ES3EWyCBFEQNwBYQUEqQDt</string>
+	<string>__POSTHOG_PROJECT_TOKEN__</string>
 	<key>com.posthog.posthog.POSTHOG_HOST</key>
 	<string>https://eu.i.posthog.com</string>
 	<key>com.posthog.posthog.CAPTURE_APPLICATION_LIFECYCLE_EVENTS</key>

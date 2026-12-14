@@ -3,15 +3,18 @@ main = "deploy/worker.js"
 compatibility_date = "2026-10-01"
 workers_dev = true
 
-# Zona thiagodalsanto.pt ativa na Cloudflare (nameservers: oswald/raphaela.ns.cloudflare.com).
-# Rotas tomam precedência sobre o DNS de origem no hostname proxied.
-routes = [
-  { pattern = "thiagodalsanto.pt", zone_name = "thiagodalsanto.pt" },
-  { pattern = "thiagodalsanto.pt/*", zone_name = "thiagodalsanto.pt" },
-  # www cai no Worker e é redirecionado (308) para o domínio pelado.
-  { pattern = "www.thiagodalsanto.pt", zone_name = "thiagodalsanto.pt" },
-  { pattern = "www.thiagodalsanto.pt/*", zone_name = "thiagodalsanto.pt" },
-]
+# Põe aqui o teu domínio e descomenta o bloco `routes`.
+# A zona tem de estar ativa na tua conta Cloudflare (nameservers da Cloudflare) e
+# o hostname tem de ter um DNS record proxied (nuvem laranja).
+# O worker redireciona www.<domínio> para <domínio>.
+# Sem `routes`, o deploy publica só em https://comvida-web.<subdomínio>.workers.dev
+#
+# routes = [
+#   { pattern = "example.com", zone_name = "example.com" },
+#   { pattern = "example.com/*", zone_name = "example.com" },
+#   { pattern = "www.example.com", zone_name = "example.com" },
+#   { pattern = "www.example.com/*", zone_name = "example.com" },
+# ]
 
 [assets]
 directory = "./deploy_assets"

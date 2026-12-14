@@ -1,5 +1,9 @@
 name: Deploy ComVida web to Cloudflare Workers
 
+# Deploy automático das duas builds Flutter web (adaptada e standard) para
+# Cloudflare Workers, mais a landing page na raiz do domínio.
+# As chaves vêm das secrets do repositório. Ver README.md na raiz.
+
 on:
   push:
     branches: [main]
@@ -10,6 +14,9 @@ on:
       - "wrangler.toml"
       - ".github/workflows/deploy-cloudflare.yml"
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-cloudflare
@@ -22,6 +29,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Falha cedo e com mensagem clara se faltar uma secret obrigatória.
+      - name: Check required secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          status=0
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Missing repository secret CLOUDFLARE_API_TOKEN. See README.md, section 'Repository secrets'."
+            status=1
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing repository secret CLOUDFLARE_ACCOUNT_ID. See README.md, section 'Repository secrets'."
+            status=1
+          fi
+          exit $status
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -29,29 +53,47 @@ jobs:
           cache: true
 
       # ---------- Versão adaptada ----------
-      - name: Build adapted (thiagodalsanto.pt/adapted)
+      - name: Build adapted app
         working-directory: adapted/bable2_tracking_app-develop
+        env:
+          POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
         run: |
           flutter pub get
           dart run build_runner build
-          flutter build web --release --base-href /adapted/ -t lib/main_production.dart
+          flutter build web --release --base-href /adapted/ -t lib/main_production.dart \
+            --dart-define=POSTHOG_PROJECT_TOKEN="$POSTHOG_PROJECT_TOKEN"
 
       # ---------- Versão standard ----------
-      - name: Build standard (thiagodalsanto.pt/standard)
+      - name: Build standard app
         working-directory: standard/bable2_tracking_app-develop
+        env:
+          POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
         run: |
           flutter pub get
           dart run build_runner build
-          flutter build web --release --base-href /standard/ -t lib/main_production.dart
+          flutter build web --release --base-href /standard/ -t lib/main_production.dart \
+            --dart-define=POSTHOG_PROJECT_TOKEN="$POSTHOG_PROJECT_TOKEN"
 
       # ---------- Prepara os assets das duas builds ----------
       - name: Stage deploy assets
+        env:
+          POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
         run: |
           mkdir -p deploy_assets/adapted deploy_assets/standard
           cp -r adapted/bable2_tracking_app-develop/build/web/* deploy_assets/adapted/
           cp -r standard/bable2_tracking_app-develop/build/web/* deploy_assets/standard/
-          # Landing page na raiz do domínio (thiagodalsanto.pt/)
+          # Landing page na raiz do domínio
           cp deploy/landing/index.html deploy_assets/index.html
+
+          # O token do PostHog do web/index.html vem da secret. Sem a secret,
+          # o placeholder fica no lugar e o PostHog não é inicializado.
+          if [ -n "$POSTHOG_PROJECT_TOKEN" ]; then
+            for file in deploy_assets/adapted/index.html deploy_assets/standard/index.html; do
+              sed -i "s|__POSTHOG_PROJECT_TOKEN__|$POSTHOG_PROJECT_TOKEN|g" "$file"
+            done
+          else
+            echo "POSTHOG_PROJECT_TOKEN is not set: PostHog stays off in the web builds."
+          fi
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3

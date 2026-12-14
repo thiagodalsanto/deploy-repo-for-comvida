@@ -54,11 +54,18 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
     () async {
       WidgetsFlutterBinding.ensureInitialized();
 
-      final postHogConfig = PostHogConfig('phc_AtHKQXw2tsnU8dWNEdwZD2ES3EWyCBFEQNwBYQUEqQDt')
-        ..host = 'https://eu.i.posthog.com'
-        ..captureApplicationLifecycleEvents = true
-        ..debug = true;
-      await Posthog().setup(postHogConfig);
+      // PostHog project token. Pass it at build time, for example:
+      //   flutter build web --dart-define=POSTHOG_PROJECT_TOKEN=phc_xxx
+      // The deploy workflow reads it from the POSTHOG_PROJECT_TOKEN secret.
+      // Without a token PostHog stays off and the app runs normally.
+      const postHogProjectToken = String.fromEnvironment('POSTHOG_PROJECT_TOKEN');
+      if (postHogProjectToken.isNotEmpty) {
+        final postHogConfig = PostHogConfig(postHogProjectToken)
+          ..host = 'https://eu.i.posthog.com'
+          ..captureApplicationLifecycleEvents = true
+          ..debug = true;
+        await Posthog().setup(postHogConfig);
+      }
 
       if (kDebugMode && const bool.fromEnvironment('POSTHOG_INTEGRATION_TEST')) {
         await Posthog().capture(

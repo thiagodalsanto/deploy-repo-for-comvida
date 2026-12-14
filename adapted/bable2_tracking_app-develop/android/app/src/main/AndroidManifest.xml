@@ -8,7 +8,7 @@
         android:icon="@mipmap/ic_launcher">
         <meta-data
             android:name="com.posthog.posthog.PROJECT_TOKEN"
-            android:value="phc_AtHKQXw2tsnU8dWNEdwZD2ES3EWyCBFEQNwBYQUEqQDt" />
+            android:value="__POSTHOG_PROJECT_TOKEN__" />
         <meta-data
             android:name="com.posthog.posthog.POSTHOG_HOST"
             android:value="https://eu.i.posthog.com" />

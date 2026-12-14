@@ -73,13 +73,19 @@
         }),
         (e.__SV = 1));
     })(document, window.posthog || []);
-    posthog.init("phc_AtHKQXw2tsnU8dWNEdwZD2ES3EWyCBFEQNwBYQUEqQDt", {
-      api_host: "https://eu.i.posthog.com",
-      defaults: "2026-05-30",
-      autocapture: false,
-      capture_pageview: false,
-      capture_pageleave: false,
-    });
+    // PostHog project token. The deploy workflow replaces this placeholder with
+    // the POSTHOG_PROJECT_TOKEN repository secret. A local build keeps the
+    // placeholder, and then PostHog stays off.
+    var posthogProjectToken = "__POSTHOG_PROJECT_TOKEN__";
+    if (posthogProjectToken.indexOf("phc_") === 0) {
+      posthog.init(posthogProjectToken, {
+        api_host: "https://eu.i.posthog.com",
+        defaults: "2026-05-30",
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+      });
+    }
   </script>
 
   <!-- iOS meta tags & icons -->
